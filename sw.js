@@ -1,0 +1,113 @@
+const CACHE = 'vuonlong-v3';
+
+const ASSETS = [
+  'index.html',
+  'manifest.webmanifest',
+  'assets/icon.svg',
+  'assets/char-sheet.jpg',
+  'assets/scene-day.jpg',
+  'assets/scene-dusk.jpg',
+  'assets/scene-evening.jpg',
+  'assets/scene-night.jpg',
+  'assets/scene-noon.jpg',
+  'assets/scene-rain.jpg',
+  'assets/scene-tet.jpg',
+  'assets/scene-tetme.jpg',
+  'assets/scene-bus.jpg',
+  'assets/scene-office.jpg',
+  'assets/scene-balcony.jpg',
+  'assets/scene-citynight.jpg',
+  'assets/scene-cafe.jpg',
+  'assets/scene-counsel.jpg',
+  'assets/scene-homecoming.jpg',
+  'assets/plant-dao-0.png',
+  'assets/plant-dao-1.png',
+  'assets/plant-dao-2.png',
+  'assets/plant-dao-3.png',
+  'assets/plant-dao-4.png',
+  'assets/plant-khe-0.png',
+  'assets/plant-khe-1.png',
+  'assets/plant-khe-2.png',
+  'assets/plant-khe-3.png',
+  'assets/plant-khe-4.png',
+  'assets/plant-lua-0.png',
+  'assets/plant-lua-1.png',
+  'assets/plant-lua-2.png',
+  'assets/plant-lua-3.png',
+  'assets/plant-lua-4.png',
+  'assets/plant-mai-0.png',
+  'assets/plant-mai-1.png',
+  'assets/plant-mai-2.png',
+  'assets/plant-mai-3.png',
+  'assets/plant-mai-4.png',
+  'assets/plant-rau-0.png',
+  'assets/plant-rau-1.png',
+  'assets/plant-rau-2.png',
+  'assets/plant-rau-3.png',
+  'assets/plant-rau-4.png',
+  'assets/plant-sen-0.png',
+  'assets/plant-sen-1.png',
+  'assets/plant-sen-2.png',
+  'assets/plant-sen-3.png',
+  'assets/plant-sen-4.png',
+  'assets/plant-tre-0.png',
+  'assets/plant-tre-1.png',
+  'assets/plant-tre-2.png',
+  'assets/plant-tre-3.png',
+  'assets/plant-tre-4.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => Promise.allSettled(ASSETS.map((u) => cache.add(u))))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('index.html', copy)); }
+          return res;
+        })
+        .catch(() => caches.match('index.html'))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      if (cached) return cached;
+      return fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => {
+          if (req.mode === 'navigate') {
+            return caches.match('index.html');
+          }
+          return Response.error();
+        });
+    })
+  );
+});
