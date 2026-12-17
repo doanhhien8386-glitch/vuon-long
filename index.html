@@ -11,7 +11,7 @@
 <meta name="claude:search" content="Vườn Lòng là một game web chữa lành bằng tiếng Việt: đọc câu chuyện mười hai chương về một bạn trẻ về quê ở với bà rồi trở lại thành phố, chọn câu trả lời, thở chậm và viết thư cho chính mình. Mỗi chương tặng một hạt giống để trồng trong khu vườn, tưới bằng những việc tự chăm sóc nhỏ mỗi ngày như thở, viết nhật ký, ghi điều biết ơn. Khung cảnh làng quê và bảy loại cây trong vườn được minh họa 2D, có chân dung nhân vật cạnh lời thoại: hiên nhà, bụi tre, đồng lúa, bến sông, trăng rằm, ngày Tết. Giống một visual novel kết hợp game trồng cây nhẹ nhàng.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#12281c;--bg2:#1b3a28;--paper:#fbf8ef;--ink:#1e2a22;--mute:#5a6a5e;--leaf:#2f6b3f;--leaf2:#3f8a52;--lotus:#b83259;--sun:#f2c14e;--line:#e3dccb}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -155,6 +155,38 @@ footer{max-width:1120px;margin:0 auto;padding:0 max(16px,3vw) 28px;font-size:13p
 @media(max-width:820px){.gwrap,.help{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){header{padding:8px 16px;gap:6px 10px}h1{font-size:22px;order:1;flex:1 1 auto;margin-right:0}h1 small{font-size:12px;margin-top:2px}.snd{order:2;width:44px;min-width:44px;padding:0;flex:none}.snd-t{display:none}nav{order:3;width:100%;flex-wrap:nowrap}nav button{flex:1;font-size:14px;padding:0 8px;white-space:nowrap}.stage svg{aspect-ratio:16/10;height:auto}.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.box{min-height:240px}.stats b{font-size:22px}.ch{grid-template-columns:auto minmax(0,1fr)}.ch em{grid-column:2;justify-self:start}}
 @media(prefers-reduced-motion:reduce){.dr,.fly,.smk{animation:none}.orb,.bar i{transition:none}}
+/* ====== Lớp trang trí (bản làm đẹp) ====== */
+body{background:radial-gradient(1200px 600px at 15% -10%,#24513a 0%,transparent 60%),radial-gradient(900px 500px at 110% 10%,#2a3f5a55 0%,transparent 60%),var(--bg);background-attachment:fixed}
+header{background:rgba(18,40,28,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+h1{font-family:Lora,Georgia,serif;font-weight:600;letter-spacing:.005em}
+h1::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.3em;vertical-align:-.06em;background:url(assets/icon.svg) center/contain no-repeat}
+nav button,.snd{transition:background .2s,border-color .2s,transform .15s}
+nav button:hover,.snd:hover{border-color:#7cb88e;transform:translateY(-1px)}
+.stage{box-shadow:0 18px 40px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.06)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(10,24,16,.35) 100%),radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(0,0,0,.25) 100%)}
+.chip{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(18,40,28,.62);border:1px solid rgba(255,255,255,.12);z-index:2}
+.box{background:linear-gradient(180deg,#fffdf6 0%,#f8f3e4 100%);box-shadow:0 -6px 24px rgba(0,0,0,.18),0 20px 40px rgba(0,0,0,.25);border:1px solid #efe6cf}
+.box::before{content:"";position:absolute;left:50%;top:8px;width:46px;height:4px;margin-left:-23px;border-radius:2px;background:#e6dcc4}
+.txt{font-family:Lora,Georgia,serif;font-size:clamp(18px,2.2vw,21px);line-height:1.7;animation:vlUp .45s ease both}
+.txt.nar{color:#4b584f}
+.spk{animation:vlUp .35s ease both}
+.who{box-shadow:0 2px 6px rgba(0,0,0,.12);letter-spacing:.01em}
+.bar{height:4px;background:#ece4d0}
+.bar i{background:linear-gradient(90deg,var(--leaf2),#7cb88e)}
+.btn{background:linear-gradient(180deg,#3a7d4c,#2f6b3f);box-shadow:0 6px 14px rgba(47,107,63,.28);transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:hover{background:linear-gradient(180deg,#46925a,#357549);transform:translateY(-1px);box-shadow:0 10px 20px rgba(47,107,63,.32)}
+.btn:active{transform:translateY(0)}
+.btn.pink{background:linear-gradient(180deg,#c94069,#a82a50)}
+.btn.alt{background:transparent;box-shadow:none}
+.opt{position:relative;padding-left:44px;border:1.5px solid #ddd3bb;background:#fffefa;box-shadow:0 2px 6px rgba(60,50,20,.05);transition:transform .15s,border-color .2s,box-shadow .2s,background .2s;animation:vlUp .4s ease both}
+.opt::before{content:"";position:absolute;left:16px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;border:2px solid #9fbfa8;background:#fff;transition:background .2s,border-color .2s}
+.opt:hover{transform:translateX(3px);box-shadow:0 6px 14px rgba(47,107,63,.12)}
+.opt:hover::before{background:var(--leaf2);border-color:var(--leaf2)}
+.opt:nth-child(2){animation-delay:.06s}.opt:nth-child(3){animation-delay:.12s}
+.picked{font-family:Lora,Georgia,serif;font-style:italic;border-left:3px solid #cfe2d3;padding-left:10px}
+textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-gradient(180deg,transparent 0 31px,#efe8d6 31px 32px);line-height:32px}
+@keyframes vlUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.txt,.spk,.opt{animation:none}.btn,.opt,nav button,.snd{transition:none}}
 </style>
 </head>
 <body>
@@ -166,6 +198,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 max(16px,3vw) 28px;font-size:13p
     <button id="nav-help" data-v="help">Góc bình yên</button>
   </nav>
   <button id="snd" class="snd" type="button" aria-pressed="false" aria-label="Âm thanh: tắt" title="Âm thanh: tắt"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path class="snd-on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="snd-off" d="M22 9l-6 6M16 9l6 6"/></svg><span class="snd-t">Âm thanh: tắt</span></button>
+  <button id="vc" class="snd" type="button" aria-pressed="true" aria-label="Giọng đọc: bật" title="Giọng đọc: bật"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path class="snd-off" d="M8 8l8 6M16 8l-8 6"/></svg><span class="snd-t">Giọng đọc: bật</span></button>
 </header>
 
 <main>
@@ -341,234 +374,254 @@ const GROW = [0, 1, 3, 6, 10];
    scene:'...'        đổi cảnh từ bước này                         */
 const CHAPTERS = [
 { title:'Cơn mưa đầu hạ', feel:'Lo âu', scene:'rain', seed:'sen', gift:'Hạt sen', steps:[
-  {w:'', t:'Sài Gòn, 2 giờ sáng. Màn hình vẫn sáng. Deadline, tin nhắn chưa trả lời, và một cảm giác nghẹn trong ngực không gọi được tên.', scene:'night'},
-  {w:'', t:'Mây quyết định về quê. Một chuyến xe đêm. Rồi con đường đất. Rồi mái nhà của bà.', scene:'rain'},
-  {w:'Bà', t:'Về rồi đó hả con. Mưa tới nơi rồi, vô hiên ngồi với bà.'},
-  {w:'Mây', t:'Con ổn mà bà. Chỉ hơi mệt chút thôi.'},
-  {w:'Bà', t:'Ừ. Mà chữ “hơi mệt” của con nghe nặng lắm đó.'},
-  {ask:'Bà hỏi: “Dạo này trong lòng con ra sao?”', o:[
-    ['Con cũng không biết nữa.','Không biết cũng được. Đôi khi mình cứ ngồi yên một lát thì lòng mới chịu lên tiếng.'],
-    ['Con sợ mình không đủ giỏi.','Nỗi sợ đó ai cũng có. Nó đâu có là con. Nó chỉ đang ghé chơi thôi.'],
-    ['Con mệt mà không dám nghỉ.','Cái cây cũng cần có mùa nghỉ mới ra hoa được con à.']]},
-  {w:'Bà', t:'Nghe mưa đi con. Hạt nào rơi xuống cũng chỉ rơi một lần. Mình thở theo nó thử.'},
+  {w:'', t:'Mây xin nghỉ phép hai tuần, về quê ở với bà. Nhưng cái laptop thì vẫn theo về, nằm mở trên bàn gỗ, cạnh rổ bông súng bà mới hái.', scene:'rain'},
+  {w:'', t:'Mười một giờ đêm. Mưa đầu mùa gõ lộp độp trên mái tôn. Điện thoại rung: “Sáng mai em sửa lại toàn bộ bản thiết kế nha. Khách không chịu.”'},
+  {w:'', t:'Mây mở nhóm chat dự án để hỏi thêm thì thấy dòng chữ xám: “Bạn đã bị xóa khỏi nhóm.” Ba phút sau, một đồng nghiệp nhắn riêng: “Anh Hưng nói em làm chậm tiến độ cả team.”'},
+  {w:'Mây', t:'(Nghĩ thầm) Vậy là xong. Người ta đâu cần mình nữa. Giờ sửa cả đêm thì có kịp không, mà kịp để làm gì…'},
+  {w:'', t:'Tim đập thình thịch. Mây gõ, xóa, rồi gõ lại. Tiếng dép lẹp xẹp sau lưng. Bà đặt một ly nước gừng ấm cạnh máy tính, không hỏi gì, kéo ghế ngồi xuống bên cạnh.', scene:'laptop'},
+  {w:'Bà', t:'Bà không rành máy móc. Bà ngồi đây chơi thôi. Con làm thì làm, mà nghỉ thì cũng được.'},
+  {ask:'Mây nhìn ly nước, rồi nhìn màn hình. Mây chọn làm gì?', o:[
+    ['Thức tới sáng, sửa cho xong.','Ừ. Vậy bà ngồi đây với con. Mà cứ một tiếng con đứng dậy uống miếng nước nghe, cái lưng nó cũng là của con đó.'],
+    ['Nhắn lại cho sếp xin thêm thời gian.','Con thấy sao khi bấm gửi? Run hả? Ừ, run mà vẫn nói được điều mình cần, vậy là giỏi rồi.'],
+    ['Gập máy lại, chưa quyết gì hết.','Gập lại một chút đâu có mất gì. Chuyện còn đó, mai nó vẫn còn. Mà con thì đang cần nghỉ ngay bây giờ.']]},
+  {w:'Bà', t:'Nghe mưa không con? Mình chưa cần nghĩ gì hết. Thở theo tiếng mưa với bà ba hơi thử coi.'},
   {breathe:3},
-  {w:'Mây', t:'Lạ thật… ngực con nhẹ hơn một chút.'},
-  {w:'Bà', t:'Lo âu giống cơn mưa vậy. Mình không cần đuổi nó đi. Mình chỉ cần một mái hiên để ngồi, đợi nó qua.'},
-  {w:'Bà', t:'Mà mái hiên đó, con tự dựng được. Bằng hơi thở, bằng một ly trà, bằng một người để kể.'},
-  {w:'', t:'Bà dúi vào tay Mây một hạt sen. “Gieo nó ở vườn sau nghe con. Sen mọc từ bùn đó.”'}]},
+  {w:'Mây', t:'Con sợ lắm bà. Con sợ người ta nghĩ con vô dụng. Mà con cũng sợ chính con nghĩ vậy.'},
+  {w:'Bà', t:'Nỗi sợ nó hay nói lớn lúc nửa đêm. Đợi trời sáng, mình nghe lại coi nó nói có đúng không.'},
+  {w:'', t:'Cuối cùng Mây chỉ sửa phần quan trọng nhất, gửi kèm một dòng: “Phần còn lại em gửi trước trưa mai.” Rồi Mây gập máy.'},
+  {w:'', t:'Lúc tắt đèn, Mây thấy bà ngồi bên ô cửa sổ, nắn nót viết gì đó vào một cuốn sổ bìa xanh đã sờn góc. Thấy Mây nhìn, bà gấp sổ lại, cười: “Chuyện của bà già, mai mốt kể.”'},
+  {w:'Bà', t:'Ngủ đi con. Hạt sen nè, mai gieo ngoài vườn sau. Sen nó lớn từ dưới bùn lên, chẳng cần ai cho phép.'}]},
 { title:'Bến sông chiều', feel:'Cô đơn', scene:'dusk', seed:'tre', gift:'Mầm tre', steps:[
-  {w:'', t:'Chiều. Bến sông vắng. Mây lướt điện thoại: ai cũng vui, ai cũng giỏi, ai cũng có nhau.'},
-  {w:'Mây', t:'Sao con thấy mình lạc lõng quá bà. Ở giữa bao nhiêu người mà vẫn một mình.'},
-  {w:'Bà', t:'Có khi mình cô đơn đâu vì thiếu người, mà vì lâu rồi mình chưa ngồi chơi với chính mình.'},
-  {ask:'Mây nhìn xuống mặt nước. Bạn muốn Mây làm gì?', o:[
-    ['Cất điện thoại đi một lúc.','Ừ, để mắt con nghỉ. Nhìn con đò kìa, nó chẳng vội đi đâu hết.'],
-    ['Nhắn cho một người bạn cũ.','Hay đó. Một tin nhắn nhỏ có khi mở ra được một cánh cửa lớn.'],
-    ['Ngồi im, không làm gì cả.','Không làm gì cũng là một cách thương mình đó con.']]},
-  {w:'Bà', t:'Hồi ông mất, bà còn trẻ lắm. Bà cũng từng nghĩ mình chẳng còn ai.'},
-  {w:'Mây', t:'Rồi bà làm sao?'},
-  {w:'Bà', t:'Bà ra trồng tre. Mỗi sáng tưới một chút. Tre lớn, bà cũng lớn theo. Rồi hàng xóm ghé xin măng, mình có bạn lúc nào không hay.'},
-  {ask:'Bà hỏi: “Ai là người con thấy dễ chịu khi ở cạnh?”', o:[
-    ['Mẹ con, dù hai mẹ con hay cãi nhau.','Thương mà hay cãi là chuyện của người nhà. Cãi xong vẫn muốn ngồi cạnh nhau, vậy là còn sợi dây.'],
-    ['Một đứa bạn hồi cấp ba.','Khi nào thấy nhẹ người, con thử nhắn cho nó một câu nghe. Bạn cũ như giếng nước, lâu không múc chứ nước vẫn còn.'],
-    ['Con chưa nghĩ ra ai hết.','Không sao. Bây giờ có bà nè. Rồi mình sẽ tìm thêm, từ từ.']]},
-  {w:'Bà', t:'Cô đơn chỉ là lòng con đang mong có người ngồi cạnh cho ấm. Chuyện đó đâu có lỗi gì ở con.'},
-  {w:'Mây', t:'Con tưởng cô đơn là do con không đủ thú vị để ai muốn ở cạnh.'},
-  {w:'Bà', t:'Bậy nè. Con người ta đâu cần thú vị mới đáng được thương.'},
-  {w:'', t:'Hoàng hôn tắt dần trên sông. Bà bẻ một mầm tre non đưa cho Mây.'}]},
-{ title:'Đêm trăng rằm', feel:'Tuyệt vọng', scene:'night', seed:'mai', gift:'Nhành mai', steps:[
-  {w:'', t:'Đêm rằm. Mây không ngủ được. Những ý nghĩ tối tăm lại quay về, như con nước lớn.'},
-  {w:'Mây', t:'Bà ơi… có lúc con thấy mọi thứ chẳng có ý nghĩa gì. Con không biết mình cố gắng để làm gì nữa.'},
-  {w:'Bà', t:'Cảm ơn con đã nói với bà. Nói ra được là can đảm lắm đó.'},
-  {w:'Bà', t:'Bà không có hết câu trả lời. Nhưng bà biết một điều: con không cần đi qua đêm này một mình.'},
-  {w:'Bà', t:'Nếu những ý nghĩ đó nặng quá, mình sẽ cùng đi gặp người có chuyên môn. Đi khám tâm lý cũng bình thường như đi khám khi bị sốt vậy con.'},
-  {ask:'Lúc này Mây muốn gì?', o:[
-    ['Kể thêm cho bà nghe.','Bà nghe đây. Không phán xét, không vội vàng. Đêm còn dài, mình có thời gian.'],
-    ['Con chỉ muốn được ôm.','Lại đây. (Bà ôm Mây thật lâu, tay vỗ nhẹ lưng như hồi Mây còn bé.)'],
-    ['Con muốn biết có ai giúp được không.','Có chứ. Mở “Góc bình yên” ở trên, có số điện thoại để con gọi bất cứ lúc nào.']]},
-  {w:'Bà', t:'Nhìn trăng kìa. Trăng cũng có đêm khuyết, đêm tròn. Đêm khuyết đâu có nghĩa là trăng mất.'},
-  {w:'Bà', t:'Đom đóm nhỏ xíu mà vẫn tự sáng được. Con cũng vậy, kể cả trong đêm tối nhất.'},
-  {write:'Con viết một câu gửi chính con của một năm sau đi. Hoặc gửi con của hôm nay cũng được.'},
-  {w:'Bà', t:'Bà sẽ giữ giùm con lá thư này. Khi nào mệt quá, mình mở ra đọc lại.'},
-  {w:'', t:'Bà đưa Mây một nhành mai nhỏ. “Mai nở giữa mùa lạnh nhất đó con.”'}]},
+  {w:'', t:'Chiều thứ Bảy. Mây lướt điện thoại và khựng lại: Linh đăng ảnh cả nhóm bạn đại học đi Đà Lạt. Mười hai người, cười rạng rỡ. Không ai rủ Mây.'},
+  {w:'Mây', t:'(Gõ cho Linh) “Vui ha. Đi mà không ai nhớ tới tui luôn.”'},
+  {ask:'Ngón tay Mây dừng trên nút gửi. Bạn chọn gì?', o:[
+    ['Gửi luôn. Mình có quyền buồn.','Gửi rồi thì thôi, đừng ngồi canh xem đã đọc chưa nghe con. Buồn là thật. Mà Linh trả lời ra sao thì cũng chưa nói hết được chuyện bên đó đâu.'],
+    ['Xóa đi. Không muốn thành người khó chịu.','Xóa cũng được. Mà đừng xóa luôn cái buồn trong bụng con. Nó cần chỗ để ngồi đó.'],
+    ['Để đó, ra bến sông cho thoáng đã.','Ừ, đi ra sông đi con. Có những câu nên để gió thổi qua một chút rồi hãy gửi.']]},
+  {w:'', t:'Bến sông vắng. Trên bậc đá có một bà cụ ngồi sẵn, ôm cái điện thoại bàn phím to bằng bàn tay. Là bà Tư, hàng xóm cách hai căn.', scene:'river'},
+  {w:'Bà Tư', t:'Cháu bà Sáu hả? Ngồi đi con. Bà ngồi đây chờ thằng Út gọi. Nó nói chủ nhật gọi mà… cái chủ nhật này là chủ nhật thứ ba rồi.'},
+  {w:'', t:'Mây ngồi xuống. Không ai nói gì thêm. Một chiếc xuồng chở dừa trôi ngang, sóng vỗ nhẹ vào chân bậc đá.'},
+  {ask:'Bà Tư nhìn ra sông. Mây muốn làm gì?', o:[
+    ['Hỏi bà có muốn mình gọi giùm không.','Thôi con. Nó bận. Mà… con ngồi đây là bà vui rồi. Có người ngồi cạnh, cái chờ nó bớt dài.','Bà Tư'],
+    ['Kể cho bà Tư chuyện bị bạn bỏ quên.','Ờ… ai cũng có lúc thấy mình bị bỏ lại. Hồi đó bà cũng giận con Út lắm. Giờ thì bà chỉ mong nghe giọng nó thôi.','Bà Tư'],
+    ['Không nói gì, chỉ ngồi đó.','(Bà Tư khẽ vỗ lên mu bàn tay Mây hai cái, rồi thôi.)','']]},
+  {w:'', t:'Hoàng hôn xuống. Điện thoại của bà Tư vẫn im. Bà đứng dậy, phủi quần: “Mai bà lại ra.” Không than một câu.'},
+  {w:'', t:'Về nhà, Mây kể với bà. Bà đang xới đất quanh bụi tre.', scene:'day'},
+  {w:'Bà', t:'Bà Tư đó, ngày nào cũng ra bến. Người ta nói bả khổ. Bà thì thấy bả biết chờ mà không oán.'},
+  {w:'Mây', t:'Con thấy mình nhỏ nhen quá bà. Có tấm ảnh thôi mà con buồn cả buổi.'},
+  {w:'Bà', t:'Buồn đâu có nhỏ nhen. Con mong được nhớ tới, đó là chuyện của người biết thương. Chỉ là đừng để cái mong đó biến thành cái cớ để mình tự đóng cửa.'},
+  {w:'', t:'Tối đó, Linh trả lời. Chỉ một câu ngắn: “Tại tui tưởng bà đang bận.” Kèm theo một nụ cười hơi gượng.'},
+  {w:'', t:'Bà bẻ một mầm tre non bọc vào lá chuối. “Tre mọc thành bụi, không cây nào đứng một mình hết con.”'}]},
+{ title:'Đêm trăng rằm', feel:'Tự trách', scene:'night', seed:'mai', gift:'Nhành mai', steps:[
+  {w:'', t:'Đêm rằm. Trăng sáng tới mức thấy cả bóng cây khế dưới sân. Mây không ngủ được, lại mở đoạn chat cũ với Khoa, người yêu ba năm, chia tay đã bốn tháng.'},
+  {w:'', t:'Mây đọc lại từ đầu. Sinh nhật Khoa, Mây nhắn “Em xin lỗi, deadline gấp quá”. Cái hôm Khoa nói “Em lúc nào cũng mệt”. Rồi tin nhắn cuối: “Mình dừng lại nha.”'},
+  {w:'Mây', t:'(Nghĩ thầm) Tại mình hết. Nếu hôm đó mình về kịp. Nếu mình bớt cáu. Nếu mình bớt mệt…'},
+  {w:'', t:'Điện thoại sáng lên. Là Khoa. Lần đầu sau bốn tháng.'},
+  {w:'', t:'“Anh thấy em về quê. Anh muốn xin lỗi vì hồi đó anh cũng không hỏi em có ổn không. Nhưng anh nghĩ mình chia tay là đúng. Mong em khỏe.”'},
+  {ask:'Mây đọc đi đọc lại. Trong lòng Mây lúc này là gì?', o:[
+    ['Muốn nhắn lại xin quay về.','Bà hiểu. Người ta vừa mở một khe cửa, mình muốn chạy tới. Nhưng con đọc lại câu cuối đi. Người ta đã nói rõ rồi, mình thương mình thì đừng đứng gõ cửa nữa.'],
+    ['Thấy nhẹ hơn, vì không chỉ mình có lỗi.','Ừ. Chuyện của hai người thì cả hai cùng có phần. Con nhận phần của con, mà đừng ôm luôn phần của người ta.'],
+    ['Lại muốn khóc, không biết vì sao.','Khóc đi con. Có khi mình khóc vì cuối cùng cũng được người ta nhìn thấy, dù đã muộn.']]},
+  {w:'', t:'Bà ra hiên từ lúc nào, tay cầm cái quạt nan, ngồi xuống cạnh Mây.'},
+  {w:'Bà', t:'Bà nghe con thở dài từ trong buồng. Chuyện thằng Khoa hả?'},
+  {w:'Mây', t:'Con cứ nghĩ, nếu con tốt hơn một chút, chắc người ta không đi.'},
+  {w:'Bà', t:'Hồi đó con đang gánh cái gì? Việc, tiền nhà, tiền gửi về cho mẹ. Con mệt vì con đang gánh nhiều quá, đâu phải vì con không biết thương.'},
+  {w:'Bà', t:'Nhìn trăng coi. Trăng có đêm khuyết đêm tròn, mình đâu có trách trăng sao không tròn hoài.'},
+  {write:'Viết một câu tha thứ cho chính mình về một chuyện cũ bạn vẫn hay tự trách. Bắt đầu bằng: “Hồi đó mình đã…”'},
+  {w:'', t:'Trước khi đi ngủ, Mây gửi một dòng cho Khoa: “Cảm ơn anh. Em cũng mong anh khỏe.” Rồi Mây tắt máy, không chờ.'},
+  {w:'', t:'Sáng ra, bà đưa Mây một nhành mai con. “Mai nở được giữa mùa lạnh. Con cũng vậy.”'}]},
 { title:'Cánh đồng nắng gắt', feel:'Giận dữ', scene:'noon', seed:'lua', gift:'Cây lúa', steps:[
-  {w:'', t:'Trưa hè. Nắng như đổ lửa. Mây đọc được tin nhắn của sếp cũ: cả dự án thất bại, và người ta đổ hết lỗi cho Mây.'},
-  {w:'Mây', t:'Con tức muốn điên lên bà ơi! Con làm cả tháng trời, giờ họ nói như con là người phá hết.'},
-  {w:'Bà', t:'Ừ, bà thấy mặt con đỏ bừng rồi. Giận là thật. Con không cần giấu nó với bà.'},
-  {ask:'Cơn giận muốn Mây làm gì ngay lúc này?', o:[
-    ['Nhắn lại thật gay gắt.','Lời nói lúc giận như nước đổ ra đồng, khó hốt lại lắm con. Mình đợi một chút rồi hãy viết.'],
-    ['Đập một cái gì đó cho hả.','Cơn giận cần một lối ra. Nhưng mình chọn lối ra không làm đau ai, kể cả con.'],
-    ['Nuốt vào, coi như không có gì.','Nuốt vào thì nó nằm trong bụng, lâu ngày thành bệnh. Mình nhìn nó, chứ đừng nhốt nó.']]},
-  {w:'Bà', t:'Ra đây, đứng dưới bóng tre với bà. Mình thở bốn nhịp. Không cốt để hết giận ngay, mà để con giữ lại mái chèo.'},
+  {w:'', t:'Hết hai tuần phép, Mây gửi đơn nghỉ việc. Trưa đó, nắng đổ lửa trên đồng. Mây đang phụ bà nhổ cỏ thì điện thoại reo. Là mẹ.'},
+  {w:'Mẹ', t:'Con nghỉ việc thiệt hả? Hai mươi hai tuổi đầu, bỏ việc ngang xương về quê ngồi nhổ cỏ? Con có biết tiền phòng tháng này ai trả không?'},
+  {w:'Mây', t:'Mẹ có bao giờ hỏi con mệt cỡ nào chưa? Lúc nào mẹ cũng chỉ hỏi tiền với việc!'},
+  {w:'Mẹ', t:'Mẹ hỏi vì mẹ lo! Con tưởng mẹ sướng lắm hả?'},
+  {w:'', t:'Mây cúp máy. Tay run tới mức làm rơi cái điện thoại xuống bờ ruộng. Bà đứng thẳng lưng lên, cái nón lá lệch qua một bên.'},
+  {ask:'Cơn giận còn nóng hổi. Mây muốn làm gì?', o:[
+    ['Gọi lại nói cho ra lẽ.','Con gọi lại bây giờ thì chỉ có lửa nói chuyện với lửa thôi. Đợi một chút, khi nào con nghe được tiếng mình nói, rồi hãy gọi.'],
+    ['Chặn số mẹ vài ngày.','Ừ, có khi mình cần một bức tường mỏng để thở. Chỉ là đừng để bức tường đó dày lên thành cái thói quen.'],
+    ['Đá văng cái giỏ cỏ cho hả.','(Cái giỏ lăn xuống mương. Bà không nói gì, lội xuống vớt lên, rồi đưa lại cho Mây.) Đá rồi đó. Đỡ hơn chút nào không con?']]},
+  {w:'Bà', t:'Vô bóng tre ngồi với bà. Mình chưa cần nói gì về mẹ con hết. Thở với bà bốn hơi đã.'},
   {breathe:4},
-  {w:'Bà', t:'Giờ con thử nhìn xem: bên dưới cơn giận đó đang giấu điều gì?'},
+  {w:'Bà', t:'Giờ bà hỏi nè: lúc mẹ con nói câu đó, chỗ nào trong con đau nhất?'},
   {ask:'Dưới cơn giận của Mây là…', o:[
-    ['Cảm giác bị oan ức.','Bị oan thì đau lắm. Con muốn người ta thấy công sức của con. Mong muốn đó chính đáng.'],
-    ['Nỗi sợ bị đánh giá là kém cỏi.','À, dưới lửa giận là nỗi sợ. Nhiều khi mình giận vì đang sợ mất một thứ quan trọng.'],
-    ['Thất vọng về chính mình.','Con đã làm hết sức rồi, vậy mà còn tự trách mình nữa. Đừng hà khắc với mình hơn cả người ngoài nghe con.']]},
-  {w:'Bà', t:'Ông bà mình trồng lúa, gặp nắng gắt thì cây lúa cúi xuống chứ không gãy. Cúi xuống đâu có thua, là để giữ sức.'},
-  {w:'Mây', t:'Vậy mai con sẽ viết thư trả lời. Bình tĩnh, rõ ràng, có đủ bằng chứng.'},
-  {w:'Bà', t:'Đó. Cơn giận đã chỉ cho con thấy điều con quý trọng. Giờ lòng dịu rồi, con giữ lấy nó cho vững.'},
-  {w:'', t:'Gió đồng thổi qua. Bà nhổ một bụi mạ non, gói vào lá chuối cho Mây.'}]},
+    ['Con sợ mẹ nói đúng, con thất bại thật.','À. Vậy là con đang giận cả mẹ lẫn chính con. Nỗi sợ đó cần được nói ra, chứ đâu cần được thắng cãi.'],
+    ['Con muốn mẹ đứng về phía con một lần.','Ai làm con cũng mong vậy hết. Mong muốn đó không sai. Chỉ là mẹ con chưa biết cách đứng đó.'],
+    ['Con thấy mình bị coi như cái máy làm ra tiền.','Câu đó nặng lắm. Bà nghe mà xót. Con là cháu bà, là con của mẹ, chứ đâu phải cái máy nào.']]},
+  {w:'', t:'Một lúc sau, bà kể, giọng nhỏ lại như sợ ai nghe.'},
+  {w:'Bà', t:'Hồi mười tám tuổi, mẹ con đậu vô trường trung cấp may ở Cần Thơ. Nhà nghèo quá, ông bệnh, mẹ con xếp cái giấy báo đậu vô hộc tủ, đi làm thuê nuôi mấy đứa em.'},
+  {w:'Mây', t:'Sao… sao con không biết chuyện này?'},
+  {w:'Bà', t:'Mẹ con không kể. Mẹ con sợ con nghèo như mẹ hồi đó, nên mẹ thúc con chạy. Mẹ lo mà mẹ không biết nói cho mềm.'},
+  {w:'Bà', t:'Bà kể không phải để con hết giận. Giận vẫn là giận. Mà con biết thêm một chút, để con chọn cách nói cho đúng cái con muốn nói.'},
+  {w:'', t:'Tối đó Mây nhắn cho mẹ: “Con xin lỗi vì cúp máy. Con chưa sẵn sàng nói chuyện tiền bạc. Mai con gọi lại.” Ba tiếng sau mẹ mới trả lời: “Ừ.”'},
+  {w:'', t:'Bà nhổ một bụi mạ non, gói vào lá chuối. “Lúa gặp nắng gắt thì cúi đầu chứ không gãy. Cúi là để giữ hạt.”'}]},
 { title:'Bữa cơm nhà', feel:'Tổn thương gia đình', scene:'evening', seed:'khe', gift:'Cây khế', steps:[
-  {w:'', t:'Chiều tối. Khói bếp bay lên mái nhà. Điện thoại reo: là mẹ.'},
-  {w:'Mẹ', t:'Sao tự nhiên bỏ việc về quê? Con nhà người ta lương cao, có nhà có xe. Còn con thì…'},
-  {w:'Mây', t:'Con… con phải đi nấu cơm với bà rồi mẹ.'},
-  {w:'', t:'Mây tắt máy. Tay run run.'},
-  {w:'Bà', t:'Mẹ con lại đem con ra so hả?'},
-  {w:'Mây', t:'Từ nhỏ tới giờ, con làm gì cũng chưa bao giờ đủ trong mắt mẹ.'},
-  {ask:'Bà hỏi: “Những lúc vậy con thấy sao?”', o:[
-    ['Con thấy mình vô dụng.','Lời người nhà nói ra nghe đau lắm. Mà câu đó là nỗi lo của mẹ trút ra, đâu có đo được con tốt xấu ra sao.'],
-    ['Con giận mẹ, rồi lại thấy có lỗi vì giận.','Thương và giận có thể ở chung một nhà. Con giận mẹ không có nghĩa là con hết thương mẹ.'],
-    ['Con chỉ muốn mẹ ôm con một lần.','Ừ. Lớn tới chừng này rồi, trong lòng con vẫn thèm cái ôm hồi nhỏ. Để bà ôm giùm mẹ trước nghe.']]},
-  {w:'Bà', t:'Mẹ con hồi nhỏ nghèo lắm. Mẹ sợ con khổ như mẹ, nên cứ thúc con chạy hoài. Mẹ thương theo cách mẹ biết.'},
-  {w:'Mây', t:'Nhưng cách đó làm con đau.'},
-  {w:'Bà', t:'Đúng. Hiểu cho mẹ đâu có nghĩa là con cứ chịu đau trong im lặng. Con có quyền nói ra.'},
-  {write:'Con viết điều muốn nói với mẹ, hoặc một người thân, mà chưa dám nói. Không cần gửi đâu, cứ viết ra cho nhẹ lòng.'},
-  {w:'Bà', t:'Khi nào sẵn sàng, mình nói bằng giọng mềm. Còn chưa sẵn sàng thì cứ để lá thư nằm đó, cũng không sao hết.'},
-  {w:'', t:'Hai bà cháu ăn cơm dưới gốc khế. Nồi canh chua nấu bằng khế ngoài vườn, chua mà ngọt hậu.'},
-  {w:'Bà', t:'Chuyện nhà đôi khi giống trái khế vậy con. Có trái chua quá, mình không cần ráng nuốt một mình. Gọt bớt chỗ chát, giữ phần vừa sức mình thôi.'}]},
+  {w:'', t:'Rằm tháng Mười, mẹ về quê. Mẹ xách theo một túi lớn: khô cá, bánh tráng, mấy hộp sữa, và một cái áo khoác mới cho Mây.'},
+  {w:'', t:'Bữa cơm chiều. Nồi canh chua khế bốc khói. Mẹ gắp cho Mây miếng cá to nhất, rồi hỏi, không ngẩng lên:'},
+  {w:'Mẹ', t:'Chừng nào con kiếm việc lại? Cái khoản mười triệu mẹ cho mượn hồi đóng tiền học thêm, mẹ không đòi, mà con cũng phải tính đường chứ.'},
+  {w:'', t:'Đũa của Mây dừng giữa chừng. Bà ngồi im, múc thêm canh cho cả hai.'},
+  {ask:'Bạn chọn cách Mây trả lời mẹ:', o:[
+    ['Im lặng, ăn tiếp cho yên chuyện.','(Bữa cơm trôi qua êm. Nhưng tối đó, Mây nằm trằn trọc, những câu chưa nói cứ dồn trong ngực.) Im cho yên nhà thì được một bữa. Mà cái nghẹn nó không tự tan đâu con.'],
+    ['Nói thẳng: “Mẹ chỉ biết đòi thôi.”','(Mẹ buông đũa, mắt đỏ lên, đứng dậy đi ra sau nhà.) Con nói thật lòng mà nói bằng giọng có gai. Giờ hai mẹ con đều đau.'],
+    ['“Mẹ ơi, cho con ăn xong rồi mình nói nha.”','(Mẹ khựng lại, rồi gật đầu. Không khí vẫn còn căng, nhưng chưa vỡ.) Xin một chút thời gian cũng là một cách nói thật đó con.']]},
+  {w:'', t:'Khuya. Mây ra sau nhà lấy nước thì thấy đèn buồng mẹ còn sáng. Qua khe cửa, Mây thấy mẹ ngồi khâu một cái áo len cũ.', scene:'sewing'},
+  {w:'', t:'Là cái áo len đỏ Mây mặc hồi lớp sáu, rách ở khuỷu tay. Mây tưởng mẹ bỏ lâu rồi.'},
+  {w:'Mây', t:'Mẹ… còn giữ cái áo này hả mẹ?'},
+  {w:'Mẹ', t:'Ừ. Bữa dọn nhà thấy nó. Mẹ tính khâu lại cho con gái con mai mốt mặc. Mẹ khâu dở chứ hồi xưa mẹ cũng được học may đó.'},
+  {w:'Mẹ', t:'Mẹ đậu trường may rồi đó con. Mà thôi, chuyện cũ.'},
+  {ask:'Mây nhìn đôi tay mẹ. Mây muốn nói gì?', o:[
+    ['“Sao mẹ chưa bao giờ kể con nghe?”','Kể chi con. Mẹ sợ con thấy mẹ dở dang. Mẹ chỉ muốn con đừng phải xếp cái giấy báo đậu nào vô hộc tủ hết.','Mẹ'],
+    ['“Con xin lỗi vì hồi chiều.”','Mẹ cũng nói khó nghe. Mẹ đâu có biết nói ngọt, con biết mà.','Mẹ'],
+    ['Ngồi xuống, cầm đầu kia của cái áo.','(Hai mẹ con không nói gì. Mẹ khâu, Mây giữ áo cho thẳng. Mũi kim đi chậm lại.)','']]},
+  {w:'', t:'Sáng hôm sau, lúc tìm cái kéo trong tủ của bà, Mây thấy lại cuốn sổ bìa xanh. Một trang đang mở, chữ bà run run:', scene:'day'},
+  {w:'', t:'“Những chuyện muốn làm: 1. Đi chợ nổi lúc mặt trời mọc, một lần thôi, không phải để bán. 2. Có đứa nào ngồi nghe kể chuyện ông. 3. Trồng lại khóm sen ông thích.”'},
+  {w:'', t:'Mây gấp sổ lại, để đúng chỗ cũ. Trong lòng có gì đó vừa ấm vừa nhói.'},
+  {write:'Viết điều bạn muốn nói với một người thân mà chưa nói được. Không cần gửi. Chỉ cần viết thật.'},
+  {w:'Bà', t:'Cây khế ngoài sân đó, trái chua mà nấu canh thì ngọt hậu. Người nhà cũng vậy, có khi phải nấu lâu mới ra vị.'}]},
 { title:'Tết về', feel:'Biết ơn và tha thứ', scene:'tet', seed:'dao', gift:'Hoa đào', steps:[
-  {w:'', t:'Gần Tết. Chợ quê đông vui. Nhà bà treo câu đối đỏ, cành đào trước sân chúm chím nụ.'},
-  {w:'', t:'Một chiếc xe dừng trước ngõ. Mẹ về.', scene:'tetme'},
-  {w:'Mẹ', t:'Mẹ… mẹ đọc đi đọc lại cái tin nhắn ngắn con gửi hôm trước Tết. Mẹ không biết con mệt tới vậy.'},
-  {w:'Mây', t:'Mẹ…'},
+  {w:'', t:'Mùng hai Tết. Nhà bà đông nghẹt họ hàng. Bánh tét, dưa hành, tiếng cụng ly và những câu hỏi quen thuộc.'},
+  {w:'', t:'“Mây giờ lương nhiêu rồi con?” “Có bồ chưa?” “Học đại học trên thành phố mà về quê làm gì?” “Con dì Năm mới mua xe hơi đó nghe.”'},
+  {ask:'Ai cũng nhìn Mây. Mây làm gì?', o:[
+    ['Cười, trả lời cho qua.','(Mây cười suốt bữa. Lúc rửa chén, hai má mỏi nhừ.) Cười cho qua cũng là một cách giữ mình, con à. Chỉ là đừng cười tới mức quên mất mình đang thấy sao.'],
+    ['Nói thật: “Con đang nghỉ để khỏe lại.”','(Cả bàn im một giây. Rồi dượng Ba nói “Ừ, khỏe là quý”, và chuyện trôi sang hướng khác.) Nói thật không làm con nhỏ đi đâu. Có khi nó còn mở đường cho người khác nói thật theo.'],
+    ['Đứng dậy, xin phép ra ngoài.','(Mây ra bờ sông sau nhà, ngồi một mình.) Rời bàn một lát đâu có hư Tết. Con biết giới hạn của mình, vậy là quý.']]},
+  {w:'', t:'Một lúc sau, có tiếng chân sau lưng. Mẹ đi ra, mang theo hai cái bánh tét và đôi dép của Mây bỏ quên.', scene:'tetme'},
+  {w:'Mẹ', t:'Mẹ biết mấy câu đó khó nghe. Hồi mẹ bằng tuổi con, người ta cũng hỏi mẹ vậy. Hỏi sao không đi học, hỏi sao còn ở nhà.'},
+  {w:'Mẹ', t:'Mẹ sợ lắm con. Mẹ sợ con cũng lỡ dở như mẹ. Nên mẹ cứ thúc, cứ hỏi. Mẹ quên mất là con đâu phải mẹ.'},
   {ask:'Mây muốn nói gì với mẹ?', o:[
-    ['Con cần mẹ tin con.','Mẹ sẽ tập. Mẹ cũng đang học cách làm mẹ, con à.','Mẹ'],
-    ['Con xin lỗi vì đã im lặng.','Không, mẹ mới là người cần xin lỗi. Mẹ chỉ lo mà quên hỏi con có vui không.','Mẹ'],
-    ['Mình ôm nhau được không mẹ?','(Mẹ ôm Mây. Lâu lắm rồi mới có cái ôm này.)','']]},
-  {w:'Bà', t:'Có những cánh cửa tưởng đóng chặt, rồi cũng hé mở khi cả hai phía cùng chịu lắng nghe nhau.'},
-  {w:'Bà', t:'Tha thứ đâu có nghĩa là quên. Là mình đặt gánh nặng xuống để đi tiếp cho nhẹ.'},
-  {w:'Bà', t:'Cuối năm rồi, con thử cảm ơn một người. Mà người đó là chính con.'},
-  {write:'Con viết một lời cảm ơn gửi chính con đi, vì đã đi qua một năm nhiều giông bão.'},
-  {w:'Mây', t:'Cảm ơn mình, vì đã không bỏ cuộc.'},
-  {w:'Bà', t:'Mưa, sông, trăng, nắng, bếp lửa… con đi qua hết rồi đó. Vườn lòng của con giờ đã có đủ mùa.'},
-  {w:'', t:'Giao thừa. Cành đào trước hiên nở bông đầu tiên. Ba thế hệ ngồi bên nhau, không ai cần phải giỏi hơn ai.'}]},
+    ['“Con không lỡ dở đâu mẹ. Con đang nghỉ để đi tiếp.”','Ừ. Mẹ sẽ tập tin con. Mẹ không hứa làm được liền, nhưng mẹ tập.','Mẹ'],
+    ['“Mẹ có còn muốn học may không?”','(Mẹ bật cười, lần đầu cười thật trong mấy tháng.) Già rồi học chi. Mà… ừ, cũng muốn.','Mẹ'],
+    ['Tựa đầu vào vai mẹ, không nói gì.','(Mẹ hơi cứng người, rồi từ từ đưa tay vỗ lưng Mây, vụng về như chưa quen.)','']]},
+  {w:'Bà', t:'Tha thứ đâu phải xong trong một bữa Tết. Có khi phải tập hoài, như tập đi xe đạp. Té rồi đứng dậy, té rồi đứng dậy.'},
+  {w:'Bà', t:'Cuối năm rồi, con thử cảm ơn một người. Mà người đó là chính con, vì đã đi qua cả một năm nhiều giông bão.'},
+  {write:'Viết một lời cảm ơn gửi chính mình vì đã đi qua năm vừa rồi. Nhớ một chuyện nhỏ bạn đã làm được.'},
+  {w:'', t:'Giao thừa. Cành đào trước hiên nở bông đầu tiên. Bà ngồi giữa, mẹ một bên, Mây một bên. Không ai cần giỏi hơn ai.'},
+  {w:'Bà', t:'Đào nở được là nhờ chịu lạnh cả mùa. Năm nay con chịu lạnh nhiều rồi. Năm tới mình nở từ từ.'}]},
 { title:'Chuyến xe trở lại', feel:'Sợ hãi và lo lắng', scene:'bus', seed:null, gift:'Tấm vé xe', steps:[
-  {w:'', t:'Mùng sáu Tết. Chuyến xe khách đêm rời bến quê, lăn bánh hướng về Sài Gòn. Dưới chân Mây là túi mứt gừng bà gói kỹ bằng hai lớp giấy báo.'},
-  {w:'', t:'Đèn đường ngoài cửa kính lướt qua từng vệt dài. Càng gần thành phố, ngực Mây lại càng thắt nhẹ, y như những ngày trước khi về quê.'},
-  {w:'Mây', t:'(Nhắn cho bà) Xe chạy rồi bà ơi. Tự nhiên con thấy run quá.'},
-  {w:'', t:'Chừng một phút sau, điện thoại sáng lên. Bà gọi tới, giọng nhỏ nhẹ vì sợ làm phiền người ngồi cạnh.'},
-  {w:'Bà', t:'Bà nghe nè con. Sợ quay lại chốn cũ hả?'},
-  {ask:'Mây thì thầm vào điện thoại. Nỗi lo lớn nhất lúc này là gì?', o:[
-    ['Con sợ quay về rồi lại mệt y như cũ.','Mệt thì có thể mệt lại, con à. Mà lần này con biết đường dừng lại nghỉ, đâu còn đi tay không như trước.'],
-    ['Con sợ ở một mình trong phòng trọ.','Phòng nhỏ chứ lòng con giờ rộng hơn xưa rồi. Với lại điện thoại bà lúc nào cũng để chuông lớn đó.'],
-    ['Con sợ những ngày ở quê chỉ là tạm bợ.','Nắng phơi vô hạt thóc rồi thì mưa xuống hạt vẫn giữ hơi ấm. Những ngày vừa qua nằm trong con hết rồi.']]},
-  {w:'Mây', t:'Con chỉ sợ giữa thành phố đông quá, con lại quên mất cách chậm lại.'},
-  {w:'Bà', t:'Quên thì nhớ lại. Cái cây đem từ vườn vô chậu, mấy bữa đầu lá cũng hơi rũ, rồi rễ nó bén đất mới lại xanh.'},
-  {w:'Bà', t:'Trước khi xe tắt đèn cho khách ngủ, hai bà cháu thở với nhau ba nhịp nghe con. Nhẹ thôi.'},
+  {w:'', t:'Mùng tám Tết. Mây lên xe giường nằm trở lại Sài Gòn. Trong ba lô là hũ mắm bà làm, cuốn sổ nhỏ, và một lời hứa với chính mình: lần này đi chậm thôi.'},
+  {w:'', t:'Xe vừa qua cầu Mỹ Thuận thì điện thoại báo email. Công ty mà Mây phỏng vấn trước Tết: “Rất tiếc, chúng tôi đã chọn ứng viên khác.”'},
+  {w:'Mây', t:'(Nghĩ thầm) Mình lên làm gì nữa. Không việc, không tiền, phòng trọ còn đúng một tháng. Hay xuống xe ở trạm dừng, đón xe về lại…'},
+  {ask:'Xe dừng ở trạm. Cửa mở. Bạn chọn gì?', o:[
+    ['Xách ba lô bước xuống.','(Mây đứng ở trạm mười phút, nhìn chiếc xe đầy người. Rồi Mây bước lên lại.) Đứng đó mười phút cũng được, con. Có khi mình phải đứng ngay cửa mới biết mình muốn đi đâu.'],
+    ['Ngồi yên, nhắn cho bà.','(Mây gõ: “Con bị từ chối rồi bà.” Bà gửi lại một tin thoại.)',''],
+    ['Nhắm mắt, đếm hơi thở.','Ừ, đếm đi con. Một, hai, ba. Xe vẫn chạy, mà con thì đang ở đây.']]},
+  {w:'Bà', t:'(Tin thoại) Bà nghe rồi. Rớt một chỗ thì còn chỗ khác. Mà con nghe bà nói nè: bà không muốn con về quê vì sợ. Con về vì nhớ thì cửa lúc nào cũng mở. Còn về vì sợ thì nỗi sợ nó theo con về luôn.'},
+  {w:'', t:'Mây nghe đi nghe lại tin thoại. Tiếng bà rè rè, lẫn tiếng gà gáy phía sau.'},
+  {w:'', t:'Người phụ nữ giường bên cạnh, chừng bốn mươi, nãy giờ im lặng, chìa qua một bịch bánh pía.'},
+  {w:'', t:'“Ăn đi con. Chị đi bán vé số trên đó mười năm rồi. Năm đầu chị khóc suốt, giờ thì chị có cái sạp nhỏ.” Chị cười, rồi quay lưng ngủ.'},
+  {w:'Bà', t:'(Tin nhắn đến sau) Thở với bà ba hơi rồi ngủ nghe con. Sáng mai tới bến, việc đầu tiên là ăn một tô hủ tiếu nóng. Mấy chuyện kia để sau.'},
   {breathe:3},
-  {w:'Mây', t:'Ngực con đỡ căng rồi bà. Tiếng máy xe nghe đều đều, bớt đáng sợ hơn.'},
-  {ask:'Trước khi cúp máy, bà khẽ hỏi: “Xuống xe sáng mai, việc nhỏ đầu tiên con muốn làm cho mình là gì?”', o:[
-    ['Ăn một tô hủ tiếu nóng rồi mới dọn đồ.','Ừ, bụng ấm thì lòng mới yên. Đừng vội lao vô dọn dẹp liền nghe con.'],
-    ['Mở cửa sổ phòng cho gió vô, rồi gọi báo bà.','Hay quá. Cho nắng sớm vô nhà trước, chuyện gì tính sau.'],
-    ['Ngủ bù một giấc thiệt sâu.','Đúng rồi. Đi đường xa, cho thân mình nghỉ trước hết.']]},
-  {w:'Bà', t:'Ngủ đi con. Tới bến nhớ nhắn cho bà một chữ “tới” là được rồi.'},
-  {w:'', t:'Mây gấp tấm vé xe nhét gọn vào ngăn ví. Ngoài kia trời đêm vẫn rộng, mà trong tay Mây đã có một ngọn đèn nhỏ mang theo từ quê.'}]},
+  {w:'Mây', t:'(Trả lời bà) Dạ. Con sợ, mà con vẫn đi.'},
+  {w:'', t:'Mây kẹp tấm vé xe vào cuốn sổ nhỏ. Ngoài cửa kính, đèn đường lướt qua từng vệt dài. Mây ngủ lúc nào không hay.'}]},
 { title:'Ngày đầu đi làm', feel:'Áp lực và so sánh', scene:'office', seed:null, gift:'Tờ giấy nhớ', steps:[
-  {w:'', t:'Chín giờ sáng. Văn phòng mới nằm trên tầng tám, máy lạnh phà hơi mát rượi, tiếng bàn phím gõ đều tăm tắp.'},
-  {w:'', t:'Quanh Mây, ai cũng nói chuyện rành rọt, tay lướt màn hình thoăn thoắt. Mây nhìn bảng công việc đầu tiên mà hai vai tự lúc nào đã gồng cứng.'},
-  {w:'Mây', t:'(Nghĩ thầm) Mình chậm quá. Mới ngày đầu mà đã thấy mình kém hơn mọi người rồi…'},
-  {w:'', t:'Giờ nghỉ trưa, Mây mang ly trà nóng ra đứng gần khung cửa kính, gửi một tin nhắn thoại ngắn cho bà.'},
-  {w:'Mây', t:'Bà ơi, chỗ làm mới ai cũng giỏi quá. Con cứ sợ người ta phát hiện ra con không đủ tốt.'},
-  {w:'', t:'Lát sau bà gọi video tới. Trên màn hình nhỏ, sau lưng bà là giàn mướp đang đón nắng trưa.'},
-  {w:'Bà', t:'Thả hai cái vai xuống trước đã con. Bà nhìn qua điện thoại còn thấy vai con nhô lên tới mang tai kìa.'},
-  {ask:'Bà cười hiền: “Lúc thấy người ta chạy nhanh quá, trong đầu con hay tự nói câu gì?”', o:[
-    ['Mình quá chậm, chắc sắp bị tụt lại rồi.','Con nhìn ngoài đồng thử coi: lúa ngắn ngày với cây xoài lâu năm, có cây nào thi chạy với cây nào đâu.'],
-    ['Mình không được phép sai một lỗi nào hết.','Mới bước vô sân lạ, vấp chân một cái là chuyện thường. Sai thì sửa, đâu có ai sinh ra đã rành hết mọi thứ.'],
-    ['Người ta giỏi thật, còn mình chỉ gặp may thôi.','Con đi phỏng vấn bằng sức con, ngồi đây bằng công sức con. Đừng tự thu nhỏ mình lại vậy nghe con.']]},
-  {w:'Bà', t:'Mình chỉ nhìn thấy lúc người ta đang chạy bon bon, đâu có thấy mấy ngày đầu người ta cũng từng lúng túng như con.'},
-  {w:'Mây', t:'Con biết vậy, mà cứ vào họp là tim con đập nhanh lắm.'},
-  {ask:'Trước khi quay lại bàn làm việc, Mây chọn cách nào để đi qua buổi chiều?', o:[
-    ['Làm từng việc nhỏ một, không ôm hết cùng lúc.','Ừ, ăn từng muỗng cơm mới no, nuốt một lần sao nổi.'],
-    ['Chỗ nào chưa rõ thì mạnh dạn hỏi đồng nghiệp.','Hỏi đâu có làm mình kém đi. Hỏi là cách mình mở cửa cho người ta lại gần đó con.'],
-    ['Hẹn giờ cứ một tiếng đứng dậy uống một ngụm nước.','Khéo quá. Nhắc thân mình nghỉ một chút, đầu óc cũng sáng ra theo.']]},
-  {w:'Bà', t:'Con lấy một tờ giấy nhỏ, ghi một câu dịu dàng nhắc chính con chiều nay đi.'},
-  {write:'Viết một câu ngắn nhắc chính mình khi thấy áp lực hay so sánh bản thân với người khác.'},
-  {w:'', t:'Mây dán tờ giấy nhớ nhỏ lên góc màn hình. Tiếng bàn phím vẫn rào rào quanh phòng, nhưng lần này Mây gõ theo đúng nhịp thở của mình.'}]},
+  {w:'', t:'Ba tuần sau, Mây được nhận vào một công ty nhỏ, vị trí thiết kế tập sự. Lương thấp hơn chỗ cũ gần một nửa.'},
+  {w:'', t:'Giờ nghỉ trưa, Mây lướt điện thoại. Bạn đại học khoe xe mới. Một đứa khác check-in ở Nhật. Mây tắt màn hình, úp xuống bàn.'},
+  {w:'', t:'Buổi họp chiều, trưởng nhóm khen Thảo, cô bé mới hai mươi tuổi, trước cả phòng: “Thảo làm nhanh, ý tưởng sáng. Mấy bạn học hỏi nha.”'},
+  {w:'Mây', t:'(Nghĩ thầm) Hai mươi hai tuổi, đi làm hai năm, giờ ngồi học hỏi một đứa hai mươi. Mình đang làm cái gì với đời mình vậy.'},
+  {ask:'Cái cảm giác thua kém dâng lên. Mây làm gì?', o:[
+    ['Ở lại tăng ca để chứng minh.','(Mây ở lại tới chín giờ tối. Bản thiết kế đẹp hơn, nhưng về tới phòng thì không còn sức ăn cơm.) Cố thêm thì được việc, mà con nhớ đừng lấy cơm tối của mình ra đổi.'],
+    ['Nhắn cho bà than một câu.','(Bà gửi hình con gà mái đang ấp trứng, kèm câu “Gà nhà mình ấp hai mươi mốt ngày mới nở, nó có so với gà nhà ai đâu”.)',''],
+    ['Đi pha một ly trà, đứng ở cửa sổ một lát.','Ừ, đứng đó một lát. Cái đầu nóng quá thì cho nó hóng gió chút.']]},
+  {w:'', t:'Bảy giờ tối, phòng làm việc vắng. Mây đi lấy nước thì thấy Thảo ngồi ở góc pantry, ăn ổ bánh mì, mắt đỏ hoe.'},
+  {w:'Thảo', t:'Chị Mây hả… em xin lỗi, em ngồi chút rồi đi. Tám giờ em còn ca phục vụ ở quán cà phê. Em đang nợ tiền học kỳ trước, phải làm hai chỗ.'},
+  {w:'Thảo', t:'Hồi chiều anh khen mà em run muốn xỉu. Em sợ lắm, sợ người ta biết em không giỏi như vậy đâu.'},
+  {ask:'Mây nhìn Thảo, nhớ lại mình hai năm trước. Mây nói gì?', o:[
+    ['“Chị cũng từng vậy. Em ăn đi, chị ngồi với em.”','Dạ… cảm ơn chị. Tự nhiên em thấy mình bớt một mình.','Thảo'],
+    ['“Chị tưởng em có cuộc sống dễ dàng lắm.”','Ai cũng tưởng vậy hết chị. Em đăng hình đẹp lắm mà.','Thảo'],
+    ['Lặng lẽ để lại ly trà nóng cạnh Thảo.','(Thảo nhìn ly trà, rồi cười, lần đầu Mây thấy con bé cười không gồng.)','']]},
+  {w:'', t:'Trên đường về, Mây thấy Linh đăng một bài vào nhóm mua bán: “Pass gấp máy ảnh, đàn guitar, giá rẻ.” Ngay dưới là một bài khác của Linh trong nhóm tìm việc.'},
+  {w:'Mây', t:'(Nghĩ thầm) Linh… hồi giờ đăng toàn ảnh đi chơi mà.'},
+  {w:'', t:'Mây gõ một tin hỏi thăm, rồi lại xóa. Mây chưa biết nói sao cho Linh khỏi ngại.'},
+  {write:'Viết một câu nhắc chính mình lần tới khi bạn thấy mình thua kém người khác. So với chính bạn của năm ngoái, bạn đã đi được tới đâu?'},
+  {w:'', t:'Sáng hôm sau, Mây dán một tờ giấy nhớ lên góc màn hình. Mây chỉ viết cho mình đọc.'}]},
 { title:'Ban công nhỏ', feel:'Tự chăm sóc mình', scene:'balcony', seed:null, gift:'Chậu trầu bà', steps:[
-  {w:'', t:'Sáng thứ Bảy. Nắng xiên qua lan can ban công nhỏ xíu, vừa đủ kê một chiếc ghế xếp và hai đôi dép.'},
-  {w:'', t:'Mây mới ghé tiệm cây đầu hẻm, ôm về một chậu trầu bà lá xanh mướt. Mây đặt điện thoại lên bàn, gọi video khoe bà.'},
-  {w:'Bà', t:'Ôi chao, chậu trầu bà mập mạp quá ha. Lá nó xanh mướt giống vườn sau nhà mình ghê.'},
-  {w:'Mây', t:'Con tập tự chăm một góc nhỏ trong phòng bà ạ. Hồi xưa cuối tuần con toàn nằm lướt mạng tới chiều, người cứ rã rời.'},
-  {w:'Bà', t:'Chăm cái cây nhỏ cũng là tập chăm chính mình đó con. Nó cần nắng, cần nước, cần đất thoáng. Con cũng y vậy.'},
-  {ask:'Hôm nay được nghỉ trọn một ngày, Mây muốn chiều bản thân bằng điều gì trước?', o:[
-    ['Tự nấu một nồi canh đơn giản, ăn chậm rãi.','Ừ, khói bếp ấm nhà lắm. Nấu cho một mình mình ăn cũng đáng bày biện đàng hoàng nghe con.'],
-    ['Tắt thông báo công việc tới sáng mai.','Để cái đầu nghỉ ngơi một bữa. Ruộng cày quanh năm không nghỉ đất cũng bạc màu đó con.'],
-    ['Ngồi ngoài ban công đọc mấy trang sách, không nhìn đồng hồ.','Nghe đã thấy mát bụng rồi. Cho thời gian trôi chậm lại một bữa đi con.']]},
-  {w:'Mây', t:'Có lúc con vẫn hơi áy náy khi không làm gì ra tiền hay ra kết quả, bà ạ.'},
-  {w:'Bà', t:'Con nhìn chậu cây đi. Lúc nó nằm im hứng nắng, nó đâu có đứng yên đâu. Bên trong nó đang lớn từng chút một đó.'},
-  {w:'Bà', t:'Nghỉ ngơi cũng là một phần của việc đi đường dài. Đừng đợi tới lúc cạn kiệt mới chịu ngồi xuống nghe con.'},
-  {w:'Bà', t:'Sáng nay nắng đẹp quá, hai bà cháu thở chậm ba nhịp trước khi tưới cây đi con.'},
+  {w:'', t:'Ngày nhận lương đầu tiên. Mây ngồi chia tiền: tiền phòng, tiền điện nước, tiền gửi về cho mẹ trả bớt khoản mười triệu. Còn lại một triệu hai cho hai mươi tám ngày.'},
+  {w:'', t:'Tuần đó tăng ca liên tục. Quần áo chất trên ghế, mì gói xếp góc bàn. Chậu trầu bà mang từ quê lên vàng hết ba lá.'},
+  {w:'', t:'Mây mở ứng dụng mua sắm. Một cái đèn ngủ hình mặt trăng, ba trăm tám mươi nghìn. Mây bấm vào giỏ hàng, rồi thoát ra, rồi lại vào.'},
+  {ask:'Mây có mua cái đèn không?', o:[
+    ['Mua. Mình xứng đáng được thưởng.','(Cái đèn đẹp thật. Nhưng hai tuần cuối tháng Mây ăn cơm với trứng.) Thưởng cho mình là đúng. Lần sau mình thưởng vừa túi tiền hơn chút nghe con.'],
+    ['Không mua. Thấy có lỗi khi tiêu cho mình.','Con để dành là giỏi. Mà con coi lại cái cảm giác “có lỗi” đó. Lo cho mình đâu phải là tội.'],
+    ['Đóng app, đi tưới chậu trầu bà trước đã.','Ừ, cái cây nó chờ con lâu rồi đó.']]},
+  {w:'', t:'Sáng thứ Bảy, Mây tắt điện thoại ba mươi phút. Gom quần áo đi giặt. Cắt mấy lá vàng của chậu trầu bà, thay nước, đặt ra chỗ có nắng.'},
+  {w:'', t:'Mây nấu một nồi canh bí đỏ, kiểu bà hay nấu. Bày ra cái tô đàng hoàng, không ăn trong hộp nhựa. Ngồi ăn ngoài ban công, nhìn dây phơi đồ nhà đối diện bay phất phơ.'},
+  {w:'', t:'Bật lại điện thoại, Mây gọi video cho bà. Bà đang ngồi lặt rau ngoài hiên.'},
+  {w:'Bà', t:'Ủa, nồi canh bí của ai mà nhìn ngon vậy? Con nấu hả? Giỏi dữ.'},
+  {w:'Mây', t:'Có nồi canh thôi mà bà. Mà con thấy vui lắm. Lâu lắm rồi con mới ăn một bữa không nhìn điện thoại.'},
+  {w:'Bà', t:'Thương mình đâu cần tốn tiền nhiều. Nồi canh, cái giường thẳng thớm, nửa tiếng không ai gọi. Mấy cái đó nhỏ mà nó giữ mình khỏi rơi.'},
+  {w:'Bà', t:'À, bà mới trồng lại khóm sen ngoài ao rồi đó. Mấy hạt con gieo hồi hè, giờ có lá rồi.'},
+  {w:'Mây', t:'(Nghĩ thầm) Khóm sen ông thích. Điều thứ ba trong cuốn sổ của bà.'},
+  {w:'Bà', t:'Ngồi ngoài nắng thở với bà ba hơi rồi đi phơi đồ con.'},
   {breathe:3},
-  {ask:'Tưới nước cho chậu trầu bà xong, Mây nhìn những giọt nước đọng trên lá. Lòng Mây lúc này giống điều gì nhất?', o:[
-    ['Một buổi sáng không vội vã.','Giữ lấy cảm giác này nghe con. Khi nào giữa tuần rối quá, cứ nhớ lại sáng thứ Bảy hôm nay.'],
-    ['Một căn phòng nhỏ nhưng ấm cúng.','Nhà đâu đo bằng rộng hay hẹp, đo bằng chỗ đó có cho con thở nhẹ hay không.'],
-    ['Mình đang dần trở thành bạn tốt của chính mình.','Câu đó bà thương nhất đó. Có mình làm bạn rồi, đi đâu cũng bớt chông chênh.']]},
-  {w:'', t:'Ngoài ban công, chậu trầu bà rung nhẹ trong gió sớm. Giữa thành phố đông đúc, Mây vừa tự dựng cho mình một mái hiên đầu tiên.'}]},
+  {w:'', t:'Chậu trầu bà ngoài ban công rung nhẹ trong gió. Lá mới đang nhú ra, xanh non như chưa từng biết héo.'}]},
 { title:'Đêm mất ngủ', feel:'Suy nghĩ quẩn', scene:'citynight', seed:null, gift:'Cuốn sổ nhỏ', steps:[
-  {w:'', t:'Một giờ sáng. Phòng trọ tắt đèn, ngoài cửa sổ ánh đèn thành phố vẫn sáng lấp lánh. Mây trở mình mấy lượt, trong đầu cứ quay vòng bao nhiêu lo lắng không tên.'},
-  {w:'', t:'Mây đã thử thở chậm, đã uống nước ấm, nhưng mấy đêm liền giấc ngủ vẫn chập chờn. Những suy nghĩ quẩn cứ nối đuôi nhau không chịu dừng.'},
-  {w:'Mây', t:'(Nghĩ thầm) Mình đã học cách thở, đã trồng cây rồi mà sao vẫn có đêm thế này? Lẽ nào mình đang thụt lùi?'},
-  {w:'', t:'Sáng hôm sau, Mây dậy sớm với hai mắt hơi nặng, bấm gọi cho bà trước giờ đi làm.'},
-  {w:'Bà', t:'Trời cũng có mùa nắng rồi bất chợt trở gió, đâu có nghĩa là khu vườn hư đâu con. Có mấy đêm khó ngủ là chuyện thường thôi.'},
-  {ask:'Bà dịu giọng hỏi: “Mấy đêm suy nghĩ quẩn như vậy, con thấy mình đang cần điều gì nhất?”', o:[
-    ['Con cần ai đó có chuyên môn lắng nghe và giúp con gỡ rối.','Ừ, chuyện nào nặng quá sức mình, mình tìm người có chuyên môn cùng gỡ. Đi gặp nhà tham vấn tâm lý cũng bình thường như đi khám khi bị cảm lâu ngày vậy.'],
-    ['Con cần biết mình không đơn độc giữa đêm.','Con không một mình đâu. Ngoài bà với bạn bè, còn có nhà tham vấn tâm lý nữa. Họ học để lắng nghe và đi cùng mình qua mấy đoạn rối đó con.'],
-    ['Con muốn đặt mấy suy nghĩ quẩn này ra khỏi đầu.','Đặt xuống giấy cho đầu con nhẹ bớt. Mà nếu nó cứ quay lại hoài, con thử hẹn một buổi gặp nhà tham vấn tâm lý xem sao nghe con.']]},
-  {w:'Mây', t:'Con cũng định chủ động đặt lịch gặp nhà tham vấn thử. Chỉ hơi ngại, không biết tới đó bắt đầu từ đâu.'},
-  {w:'Bà', t:'Ngại là tự nhiên thôi. Con cứ ghi sẵn vài dòng điều gần đây làm con nặng đầu, mang theo cho đỡ lúng túng.'},
-  {write:'Viết vài dòng ngắn về điều gần đây làm con thấy nặng đầu hay khó ngủ. Không cần trau chuốt, cứ viết thật.'},
-  {w:'', t:'Cuối tuần đó, Mây chủ động tới buổi tham vấn đầu tiên. Căn phòng nhỏ yên tĩnh, có ánh nắng nhẹ qua rèm, ghế êm và ly nước ấm đặt sẵn trên bàn.', scene:'counsel'},
-  {w:'Chị An', t:'Chào Mây. Cảm ơn em đã đến hôm nay. Ở đây không có đúng sai hay bài kiểm tra nào hết, em kể tới đâu chị nghe tới đó.'},
-  {ask:'Ngồi trước chị An — nhà tham vấn tâm lý với giọng nói ấm áp — Mây muốn mở lời thế nào?', o:[
-    ['Gần đây em hay mất ngủ và suy nghĩ quẩn, dù em đã thử tự thư giãn.','Cảm ơn em đã chia sẻ thẳng thắn. Mấy tuần qua hẳn em đã cố gắng nhiều lắm. Mình cùng nhìn chậm lại xem những dòng suy nghĩ đó hay ghé tới lúc nào nhé.','Chị An'],
-    ['Em hơi lo chuyện của mình không đủ nghiêm trọng để đi gặp chuyên gia.','Không cần đợi tới lúc kiệt sức mới tìm người đồng hành đâu em. Chăm sóc sức khỏe tinh thần sớm luôn là một lựa chọn rất đáng quý.','Chị An'],
-    ['Lúc đặt lịch em hơi sợ người khác nghĩ mình yếu đuối.','Biết mình đang mệt và chủ động bước tới tìm sự hỗ trợ thật ra cần rất nhiều bản lĩnh đó Mây.','Chị An']]},
-  {w:'', t:'Một tiếng trôi qua nhẹ nhàng hơn Mây tưởng. Chị An lắng nghe không phán xét, không bắt Mây cố vui ngay, chỉ cùng Mây gỡ từng nút nhỏ và ghi lại hai việc đơn giản cho tuần mới.'},
-  {w:'', t:'Chiều về ngồi ngoài ban công, Mây cầm cuốn sổ nhỏ mới ghi chú, gọi video kể cho bà nghe.', scene:'balcony'},
-  {w:'Bà', t:'Nghe giọng con nhẹ hẳn rồi đó. Cây non gặp gió lớn cũng cần cọc chống với đất tốt. Biết tìm người giúp là con đang thương mình đúng cách đó con.'}]},
-{ title:'Người bạn cũ', feel:'Kết nối và lắng nghe', scene:'cafe', seed:null, gift:'Tách trà hoa cúc', steps:[
-  {w:'', t:'Chiều Chủ nhật. Một quán cà phê nhỏ nằm sâu trong con hẻm mát bóng cây. Mây hẹn gặp Linh, cô bạn thân hồi cấp ba đã hơn một năm chưa gặp mặt.'},
-  {w:'', t:'Linh đến với quầng mắt hơi thâm, hai tay xoay xoay tách trà hoa cúc đã nguội. Nụ cười của bạn thoáng qua rồi chùng xuống rất nhanh.'},
-  {w:'Linh', t:'Xin lỗi Mây nha, tự nhiên hẹn ra gặp mà mình cứ ỉu xìu. Dạo này công việc rối tung, về nhà lại chẳng nói chuyện được với ai.'},
-  {w:'Mây', t:'Không cần xin lỗi đâu Linh. Mình cũng mới đi qua một quãng dài mệt mỏi y như vậy.'},
-  {ask:'Nhìn mắt Linh hoe đỏ, Mây muốn đáp lại bạn thế nào?', o:[
-    ['Cậu cứ kể đi, mình ngồi nghe, không vội về đâu.','Cảm ơn Mây… Lâu rồi mới có người không bảo mình cố lên đi, mà chịu ngồi im nghe mình nói.','Linh'],
-    ['Cậu đang thấy nặng nhất ở chỗ nào?','Chắc là cảm giác mình cố cỡ nào cũng không đủ. Nói ra tự nhiên thấy đỡ nghẹn một chút.','Linh'],
-    ['Nếu chưa muốn kể ngay, mình cứ ngồi uống trà im lặng một lát cũng được.','Ừ, ngồi vậy thôi mà tự nhiên mình thấy dễ thở hơn hẳn.','Linh']]},
-  {w:'', t:'Linh kể chậm rãi suốt gần một tiếng đồng hồ. Lần này Mây không vội đưa ra lời khuyên, không ngắt lời, chỉ gật đầu và đẩy cho bạn tờ khăn giấy.'},
-  {w:'Linh', t:'Mây khác hồi xưa ghê. Hồi trước hai đứa mình hay tự gồng, giấu hết không dám nói với nhau. Giờ ngồi với Mây thấy ấm quá.'},
-  {w:'Mây', t:'Mình học từ bà ngoại đó. Với lại nếu dạo này cậu thấy nặng quá, cậu thử nói chuyện thêm với nhà tham vấn tâm lý giống mình xem sao.'},
-  {w:'Linh', t:'Thật hả? Mây cũng đi rồi sao? Nghe cậu nói vậy tự nhiên mình cũng bớt sợ.'},
-  {w:'', t:'Chia tay Linh ở đầu hẻm, lòng Mây vừa ấm vì kết nối lại với bạn, vừa hơi lắng lại vì nỗi buồn bạn vừa gửi gắm. Về phòng, Mây gọi cho bà.'},
-  {w:'Bà', t:'Con biết ngồi yên nghe bạn vậy là quý lắm đó. Mà nghe chuyện buồn của người thương, lòng mình cũng thấm một chút mệt. Thở ba nhịp cho dịu lại nghe con.'},
+  {w:'', t:'Thứ Năm. Mây gửi nhầm bản thiết kế cũ cho khách. Khách phàn nàn với sếp. Chiều đó Mây bị gọi vào phòng họp nhỏ.'},
+  {w:'', t:'Sếp không la. Chỉ nói: “Lần sau em kiểm tra kỹ nha.” Nhưng cả buổi tối, câu đó cứ vang trong đầu Mây như tiếng còi.'},
+  {w:'', t:'Một giờ sáng. Phòng tối. Mây nằm nhìn trần nhà.'},
+  {w:'Mây', t:'(Nghĩ thầm) Mình lúc nào cũng làm phiền người khác. Ở công ty cũ, ở nhà, giờ ở đây. Có mình hay không có mình chắc cũng vậy…'},
+  {w:'', t:'Bạn đọc tới đây mà thấy nặng lòng thì dừng lại một chút cũng được. Uống một ngụm nước, đặt tay lên ngực, thở chậm với Mây.'},
   {breathe:3},
-  {ask:'Bà hỏi khẽ: “Ngồi nghe bạn hôm nay, con nhận ra điều gì về chính mình?”', o:[
-    ['Mình có thể ở bên người khác mà không cần gánh thay họ.','Đúng rồi con. Mình cầm dù che chung một đoạn đường, đâu có gánh luôn cơn mưa giùm người ta được.'],
-    ['Hóa ra chia sẻ thật lòng giúp hai người gần nhau hơn.','Cái giếng cũ lâu không múc, giờ khơi lại thấy nước vẫn trong lành vậy đó.'],
-    ['Mình đã biết dịu dàng hơn, với bạn và với cả mình.','Khi trong vườn con có nước, con mới có nước tưới sang bên cạnh. Bà mừng cho con lắm.']]},
-  {w:'', t:'Tối đó, điện thoại báo tin nhắn của Linh: “Cảm ơn Mây hôm nay nhiều lắm. Tuần sau mình đi uống trà tiếp nha.” Mây mỉm cười, thấy thành phố bớt rộng và bớt lạnh đi nhiều.'}]},
-{ title:'Gửi về quê', feel:'Trưởng thành và bình yên', scene:'homecoming', seed:null, gift:'Bức ảnh hai bà cháu', steps:[
-  {w:'', t:'Một sáng cuối tuần nắng sớm. Con đường đất dẫn vào nhà bà vẫn thơm mùi cỏ ướt sương. Khói bếp bay mỏng lên nền trời xanh.'},
-  {w:'', t:'Mây đẩy cánh cổng gỗ. Lần này bước chân nhẹ tênh — Mây không về để trốn chạy cơn mệt như ngày đầu hạ năm ngoái, mà về vì nhớ bà.'},
-  {w:'Bà', t:'Ơi, về sớm dữ vậy con! Vô đây, bà mới pha ấm trà nóng, vừa vặn con về tới ngõ.'},
-  {w:'Mây', t:'Con mang ít bánh với hộp trà nhỏ ở Sài Gòn về biếu bà nè. Mẹ cũng gửi lời hỏi thăm bà nữa.'},
-  {w:'', t:'Hai bà cháu ngồi lại đúng góc hiên cũ. Nhìn ra vườn sau, khóm sen, bụi tre, cây lúa, cây khế, cành mai, cành đào đều đã xanh tươi đón nắng.'},
-  {w:'Bà', t:'Nhìn mặt con hôm nay khác hồi mới về năm ngoái nhiều lắm đó. Mắt con có nắng rồi.'},
-  {ask:'Ngồi dưới hiên nhà bà, nhìn lại cả một chặng đường từ quê ra phố, Mây thấy mình đã khác ở điểm nào nhất?', o:[
-    ['Con không còn sợ mỗi lần mình thấy buồn hay lo nữa.','Ừ, mưa tới thì mình ngồi hiên, nắng lên thì mình đi tiếp. Mùa nào cũng có chỗ của nó.'],
-    ['Con đã biết mở lời nhờ người khác giúp khi thấy nặng.','Biết gọi tên nỗi mệt, biết nắm lấy bàn tay đưa ra, vậy là con vững vàng lắm rồi.'],
-    ['Con học được cách đối xử dịu dàng với chính mình hơn.','Thương được mình rồi thì đi đâu lòng cũng có chỗ dựa con à.']]},
-  {w:'Mây', t:'Thật ra ở thành phố con vẫn có ngày mệt, vẫn có lúc chênh vênh bà ạ. Không có ngày nào hoàn hảo hết.'},
-  {w:'Bà', t:'Đời người đâu cần hoàn hảo mới đẹp. Cái vườn cũng có hôm sâu lá, hôm gió táp, mình cứ thong thả chăm từng chút một thôi.'},
-  {w:'Bà', t:'Trước khi hai bà cháu ra vườn hái rau nấu cơm trưa, con viết một dòng nhỏ gửi chính con của những ngày sắp tới đi.'},
-  {write:'Viết một lời nhắn nhỏ gửi chính mình cho chặng đường phía trước. Dù nắng hay mưa, bạn muốn nhớ điều gì nhất?'},
-  {ask:'Bà giơ điện thoại lên, cười móm mém: “Chụp chung với bà một tấm hình để con mang ra phố nghe?”', o:[
-    ['Dạ, hai bà cháu mình đứng sát vườn hoa nha bà!','Chụp đi con, cho đủ cả nắng lẫn cây trong hình luôn.'],
-    ['Con ôm bà một cái thật chặt rồi mới chụp.','Lại đây. Lớn cỡ nào về tới đây cũng là cháu nhỏ của bà hết.'],
-    ['Chụp xong con gửi cho mẹ xem nữa nha bà.','Ừ, gửi cho mẹ con vui. Cả nhà mình giờ nói chuyện dễ hơn xưa nhiều rồi đó.']]},
-  {w:'Bà', t:'Mai mốt ra lại thành phố, nhớ giữ mái hiên nhỏ trong lòng nghe con. Lúc nào mỏi chân thì ghé về, cửa nhà bà lúc nào cũng mở.'},
-  {w:'', t:'Nắng sớm tràn khắp sân. Mây cất tấm ảnh hai bà cháu vào điện thoại, nghe tiếng gió xào xạc qua bụi tre. Con đường phía trước vẫn còn dài, nhưng Mây biết mình sẽ không đi một mình nữa.'}]}
+  {w:'', t:'Mây mở tin nhắn với Linh. Gõ: “Linh ơi, tui thấy mình vô dụng quá.” Rồi xóa. Sợ làm phiền. Linh cũng đang khó khăn mà.'},
+  {w:'', t:'Mây nhớ tới tấm danh thiếp Thảo đưa tuần trước: “Chị An, tham vấn tâm lý. Em đi gặp chị ấy hồi học kỳ trước, đỡ nhiều lắm.”'},
+  {ask:'Một giờ mười lăm sáng. Mây làm gì?', o:[
+    ['Nhắn đặt lịch hẹn với chị An.','(Mây gõ tin nhắn đặt lịch. Tay run, nhưng gửi được.) Gửi rồi đó. Bước khó nhất là bước đầu tiên, con đã đi rồi.'],
+    ['Gọi cho bà, dù biết bà đang ngủ.','(Chuông đổ ba tiếng. “Alo… con hả? Bà nghe nè.” Giọng bà ngái ngủ mà không chút khó chịu.) Con gọi lúc nào bà cũng nghe. Đó là việc của bà mà.'],
+    ['Mở “Góc bình yên”, đọc số đường dây hỗ trợ.','(Mây lưu số vào điện thoại.) Lưu sẵn đó con. Không cần đợi tới lúc tệ nhất mới được gọi.']]},
+  {w:'', t:'Thứ Bảy, Mây đến buổi tham vấn đầu tiên. Căn phòng nhỏ có hai cái ghế bành, một chậu lan ý, và hộp khăn giấy đặt sẵn trên bàn.', scene:'counsel'},
+  {w:'Chị An', t:'Chào Mây. Ở đây không có câu trả lời đúng hay sai. Em kể tới đâu chị nghe tới đó. Em muốn dừng lúc nào cũng được.'},
+  {w:'Mây', t:'Em… em thấy mình là gánh nặng. Làm gì cũng hỏng, ở đâu cũng làm phiền người ta.'},
+  {w:'Chị An', t:'Cảm ơn em đã nói ra. Chị nghe thấy em đang rất mệt. Chị muốn hỏi một chuyện: tuần này em gửi nhầm một file. Còn trong cả năm qua, em đã làm được những gì?'},
+  {ask:'Mây im lặng một lúc lâu. Rồi Mây kể:', o:[
+    ['“Em tự xin nghỉ khi biết mình không ổn.”','Đó là một quyết định cần rất nhiều can đảm. Nhiều người đợi tới lúc kiệt sức hẳn mới dám dừng.','Chị An'],
+    ['“Em làm lành được với mẹ, một chút.”','Một chút là rất nhiều với những mối quan hệ khó. Em có thấy mình vừa kể một chuyện rất đáng quý không?','Chị An'],
+    ['“Em… không nghĩ ra.”','Không sao. Mình không cần tìm ra ngay. Hôm nay em đã tới đây, chị coi đó là một việc làm được rồi.','Chị An']]},
+  {w:'Chị An', t:'Gửi nhầm một file là một sự cố. Nó không nói lên em là người như thế nào. Tuần này mình chỉ thử một việc: mỗi tối ghi một điều nhỏ em đã làm được. Không cần lớn.'},
+  {w:'Chị An', t:'Và nếu có đêm nào những ý nghĩ đó nặng quá, em đừng ở một mình với nó. Gọi cho chị, cho người em tin, hoặc đường dây hỗ trợ. Em không làm phiền ai hết.'},
+  {write:'Viết một điều nhỏ bạn đã làm được hôm nay. Chỉ một điều thôi, nhỏ cỡ nào cũng được.'},
+  {w:'', t:'Chiều đó Mây ngồi ngoài ban công, viết dòng đầu tiên vào cuốn sổ mới. Rồi Mây gọi cho bà, kể hết. Bà nghe, không ngắt lời câu nào.', scene:'balcony'},
+  {w:'Bà', t:'Con biết đi tìm người giúp, là con đang thương mình đúng cách rồi đó. Bà mừng.'}]},
+{ title:'Người bạn cũ', feel:'Kết nối và lắng nghe', scene:'cafe', seed:null, gift:'Tách trà hoa cúc', steps:[
+  {w:'', t:'Linh nhắn: “Chiều mai đi cà phê hông?” Lần đầu tiên sau mấy tháng. Hai đứa hẹn ở quán nhỏ trong hẻm, chỗ hồi đại học hay ngồi ôn thi.'},
+  {w:'', t:'Linh tới trễ mười phút, cười tươi như trong ảnh. Gọi trà hoa cúc. Kể chuyện Đà Lạt, chuyện mấy đứa bạn. Rồi tự nhiên im bặt giữa câu.'},
+  {w:'Linh', t:'Thật ra… tui mất việc ba tháng rồi. Tui với anh Tùng cũng chia tay. Tui bán máy ảnh, bán đàn để trả tiền phòng. Tui không dám nói với ai hết.'},
+  {w:'Linh', t:'Chuyến Đà Lạt đó tui đi bằng tiền mượn. Tui chỉ muốn có một tấm ảnh cho người ta thấy tui vẫn ổn.'},
+  {ask:'Mây nghe mà thấy nóng ruột. Mây phản ứng sao?', o:[
+    ['“Linh phải mạnh mẽ lên! Gửi CV đi, tui chỉ chỗ này…”','(Linh gật gật, nhưng mắt nhìn xuống ly trà. Một lúc sau Linh nói khẽ: “Tui biết mà. Tui chỉ… muốn có người nghe thôi.”)','Linh'],
+    ['“Sao Linh không nói với tui sớm hơn?”','Tại tui sợ làm phiền. Mà hồi đó bà cũng đang khổ, tui đâu nỡ.','Linh'],
+    ['Đưa khăn giấy, im lặng chờ Linh kể tiếp.','(Linh kể. Chậm rãi. Có chỗ khóc, có chỗ bật cười vì chính mình. Mây chỉ gật đầu.)','']]},
+  {w:'', t:'Mây chợt nhận ra cái giọng “phải mạnh mẽ lên” của mình nghe quen quá. Đó là giọng của mẹ, những lần Mây khóc hồi nhỏ.'},
+  {w:'Mây', t:'Linh ơi, tui xin lỗi. Tui vừa định sửa nỗi buồn của Linh thay vì ngồi nghe. Linh kể tiếp đi, tui không vội đâu.'},
+  {w:'Linh', t:'Bà khác hồi xưa ghê. Hồi xưa hai đứa mình gồng dữ lắm, gặp nhau toàn khoe.'},
+  {w:'Mây', t:'Tui cũng đang không ổn nè. Tui đi gặp nhà tham vấn được hai buổi rồi. Hông có gì xấu hổ đâu.'},
+  {w:'Linh', t:'Thiệt hả? Vậy… cho tui xin số chị đó được không?'},
+  {w:'', t:'Hai đứa ngồi tới lúc quán lên đèn. Không ai giải quyết được chuyện của ai. Nhưng lúc về, Linh ôm Mây một cái thật lâu.'},
+  {w:'', t:'Về tới phòng, Mây thấy lòng nặng. Nghe chuyện buồn của người mình thương, mình cũng thấm mệt theo.', scene:'balcony'},
+  {breathe:3},
+  {w:'', t:'Rồi Mây gọi cho mẹ. Không phải để hỏi tiền hay việc. Chỉ hỏi: “Hôm nay mẹ ăn cơm chưa?”'},
+  {ask:'Đầu dây bên kia, mẹ im một giây. Rồi:', o:[
+    ['“Ăn rồi. Con sao, có mệt không?”','(Lần đầu tiên mẹ hỏi câu đó trước.) Mây ôm điện thoại, cười mà mắt cay cay.',''],
+    ['“Ăn rồi. Mà con gọi chi vậy, có chuyện gì hả?”','(Mây bật cười.) “Hông có gì mẹ. Con nhớ mẹ thôi.” Mẹ im một lúc, rồi nói khẽ: “Ừ… mẹ cũng nhớ.”',''],
+    ['“Mẹ mới đăng ký lớp may buổi tối ở phường đó con.”','(Mây suýt làm rơi điện thoại.) “Thiệt hả mẹ?” “Ừ. Học cho vui. Bà ngoại xúi đó.”','']]},
+  {w:'', t:'Tối đó Linh nhắn: “Cảm ơn bà vì không bảo tui cố lên.” Mây đặt điện thoại xuống, thấy thành phố bớt rộng đi một chút.'}]},
+{ title:'Buổi sáng không cần vội', feel:'Trưởng thành và bình yên', scene:'homecoming', seed:null, gift:'Cuốn sổ bìa xanh', steps:[
+  {w:'', t:'Gần một năm sau ngày cơn mưa đầu hạ. Mây xin nghỉ ba ngày, về quê. Không phải để trốn. Lần này về vì nhớ.'},
+  {w:'', t:'Mây vẫn chưa giàu. Việc vẫn là việc tập sự, lương vừa đủ. Khoa đã có người yêu mới. Linh vẫn đang tìm việc. Nhưng Mây không còn giấu ai những ngày khó nữa.'},
+  {w:'Bà', t:'Ơi, về rồi hả con! Vô đây, bà mới pha ấm trà. Coi vườn nè, cây của con lớn hết rồi.'},
+  {w:'', t:'Khóm sen nở hai bông. Bụi tre cao quá đầu người. Nhành mai, cây khế, ruộng lúa con, cành đào. Mỗi cây gắn với một đêm Mây tưởng không qua nổi.'},
+  {ask:'Đứng giữa vườn, Mây thấy mình khác nhất ở chỗ nào?', o:[
+    ['Con không còn sợ những ngày buồn nữa.','Buồn vẫn tới con à. Mà giờ con biết ngồi chờ nó qua, như ngồi chờ mưa dưới hiên.'],
+    ['Con biết mở miệng nhờ người khác giúp.','Biết nhờ là biết mình không đi một mình. Cái đó quý hơn giỏi giang nhiều.'],
+    ['Con thôi đòi mình phải hoàn hảo.','Ừ. Cây trong vườn có cây nào hoàn hảo đâu, mà cây nào cũng đẹp.']]},
+  {w:'', t:'Tối đó, Mây ngồi cạnh bà dưới đèn. Mây lấy hết can đảm, hỏi về cuốn sổ bìa xanh.', scene:'night'},
+  {w:'Bà', t:'À… con thấy rồi hả. Mấy chuyện vặt của bà thôi. Già rồi, viết ra cho đỡ quên.'},
+  {w:'Mây', t:'Bà kể con nghe chuyện ông đi bà. Con muốn nghe.'},
+  {w:'', t:'Bà kể. Chuyện ông chèo xuồng chở bà đi coi hát. Chuyện ông trồng khóm sen đầu tiên. Bà kể tới khuya, Mây ngồi nghe, không nhìn điện thoại lần nào. Điều thứ hai trong sổ.'},
+  {w:'', t:'Bốn giờ rưỡi sáng hôm sau, Mây gõ cửa buồng bà. “Bà ơi, dậy đi chợ nổi. Con mượn được xuồng của bà Tư rồi.”', scene:'dusk'},
+  {w:'Bà', t:'Trời đất… con đọc sổ của bà hả? (Bà cười, mắt rưng rưng.) Đi. Đi chứ.'},
+  {w:'', t:'Mặt trời lên từ phía cuối sông. Chợ nổi đông ghe, tiếng rao lanh lảnh. Hai bà cháu không mua gì nhiều, chỉ hai ly cà phê đá và một ổ bánh mì chia đôi.', scene:'market'},
+  {w:'Bà', t:'Sống gần tám chục năm, giờ bà mới đi chợ mà không phải để bán. Ngồi coi người ta thôi. Sướng ghê.'},
+  {write:'Viết một điều bạn muốn làm “không cần vội” trong năm tới. Một điều nhỏ, chỉ để vui.'},
+  {w:'', t:'Về nhà, bà lấy cuốn sổ bìa xanh ra, gạch hai điều. Rồi bà đưa cho Mây.'},
+  {w:'Bà', t:'Còn mấy trang trống đó. Con giữ đi, viết mấy chuyện con muốn làm. Viết từ từ. Không cần vội.'},
+  {w:'', t:'Sáng đó, Mây pha hai ly nước gừng, một cho bà, một cho mình. Mở trang trống đầu tiên. Ngoài vườn, nắng lên chậm rãi trên mấy lá sen.', scene:'homecoming'}]}
 ];
 
 /* ====== CẢNH ====== */
@@ -589,9 +642,10 @@ const SCENES = {
 };
 SCENES.tetme = {...SCENES.tet, show:['tet','me']};
 SCENES.counsel = {...SCENES.balcony};
+SCENES.laptop = {...SCENES.rain}; SCENES.river = {...SCENES.dusk}; SCENES.sewing = {...SCENES.night}; SCENES.market = {...SCENES.dusk};
 /* Ảnh cảnh do Gemini vẽ (thư mục assets). Thiếu ảnh nào thì game tự dùng hình SVG vẽ tay ở trên. */
 const ART = {bad:{},pre:{}};
-['day','rain','dusk','night','noon','evening','tet','tetme','bus','office','balcony','citynight','cafe','counsel','homecoming'].forEach(k=>{ART[k]='assets/scene-'+k+'.jpg'});
+['day','rain','dusk','night','noon','evening','tet','tetme','bus','office','balcony','citynight','cafe','counsel','homecoming','laptop','river','sewing','market'].forEach(k=>{ART[k]='assets/scene-'+k+'.jpg'});
 function preloadScene(k){if(!k||!ART[k]||ART.pre[k]||ART.bad[k])return;ART.pre[k]=1;const i=new Image();i.src=ART[k]}
 /* Chân dung cắt từ assets/char-sheet.jpg: [x, y] tâm khuôn mặt trong ảnh gốc 1344×756 */
 const FACE = {'Mây':[348,112],'Bà':[672,168],'Mẹ':[996,118]};
@@ -802,7 +856,7 @@ const BG=(()=>{
   let ctx=null, master=null, bufs=null, on=false, wanted='day';
   let active=null, activeName='', stopT=0, visT=0, hidden=document.hidden, armed=false;
 
-  const norm=n=>n==='tetme'?'tet':(n==='bus'||n==='office'||n==='citynight'||n==='cafe'||n==='counsel'?'calm':(n==='balcony'||n==='homecoming'?'day':(SCENES[n]||n==='calm'?n:'day')));
+  const norm=n=>n==='laptop'?'rain':n==='river'||n==='market'?'dusk':n==='sewing'?'night':n==='tetme'?'tet':(n==='bus'||n==='office'||n==='citynight'||n==='cafe'||n==='counsel'?'calm':(n==='balcony'||n==='homecoming'?'day':(SCENES[n]||n==='calm'?n:'day')));
   const rnd=(a,b)=>a+Math.random()*(b-a);
 
   /* Cập nhật nút bật/tắt âm thanh trên header */
@@ -1098,6 +1152,17 @@ const BG=(()=>{
   return {init,set,onVis};
 })();
 
+/* ====== GIỌNG ĐỌC (Gemini thu sẵn) ====== */
+const VOICE=(()=>{
+  const K='vuonlong.voice';let on=true,a=null,last='';
+  try{on=localStorage.getItem(K)!=='0'}catch(e){}
+  function sync(){const b=$('vc');if(!b)return;const l=on?'Giọng đọc: bật':'Giọng đọc: tắt';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',l);b.title=l;const t=b.querySelector('.snd-t');if(t)t.textContent=l}
+  function stop(){if(a){try{a.pause()}catch(e){}a.removeAttribute('src');a=null}}
+  function play(id){stop();last=id||'';if(!on||!id)return;a=new Audio('assets/voice/'+id+'.m4a');a.onerror=()=>{};const p=a.play();if(p&&p.catch)p.catch(()=>{})}
+  function init(){sync();const b=$('vc');if(b)b.onclick=()=>{on=!on;try{localStorage.setItem(K,on?'1':'0')}catch(e){}sync();if(on&&last)play(last);else stop()}}
+  return {init,play,stop};
+})();
+
 /* ====== HƠI THỞ ====== */
 function breath(host,cycles,done){
   clearT();
@@ -1135,7 +1200,7 @@ function giftSvg(i){
 }
 
 function renderStory(moveFocus){
-  clearT();
+  clearT();VOICE.stop();
   const box=$('box'),chip=$('chip');
   if(S.mode==='menu'){
     paint('day');
@@ -1163,6 +1228,8 @@ function renderStory(moveFocus){
   const st=c.steps[S.step], pct=Math.round(S.step/n*100);
   let h=`<div class="bar"><i style="width:${pct}%"></i></div>`;
   const next=()=>{S.step++;S.sub=null;save();renderStory(true)};
+  const vid=`c${S.ch}-s${S.step}`;
+  VOICE.play(st.ask?(S.sub==null?vid+'-q':vid+'-o'+S.sub):st.write?vid+'-w':st.breathe?'':vid);
   if(st.ask){
     if(S.sub==null){
       h+=`<p class="txt nar">${st.ask}</p><div class="opts">${st.o.map((o,i)=>`<button class="opt" data-o="${i}">${o[0]}</button>`).join('')}</div>`;
@@ -1391,7 +1458,7 @@ $('h-breathe').onclick=breatheModal;
 /* ====== ĐIỀU HƯỚNG ====== */
 function show(v){
   if(!['story','garden','help'].includes(v))v='story';
-  clearT();S.view=v;save();
+  clearT();VOICE.stop();S.view=v;save();
   ['story','garden','help'].forEach(k=>{$('v-'+k).hidden=k!==v;$('nav-'+k).setAttribute('aria-current',k===v)});
   if(v==='story')renderStory(false);
   if(v==='garden')renderGarden();
@@ -1411,7 +1478,7 @@ function start(data){
   try{const raw=data&&Object.keys(data).length?data:JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&typeof raw==='object'&&!Array.isArray(raw))S={...S,...raw}}catch(e){}
   sanitizeState();
   syncDay();
-  BG.init();
+  BG.init();VOICE.init();
   save();renderCTA();show(S.view||'story');
 }
 window.claude?.hot?.snapshot?.(()=>S);
