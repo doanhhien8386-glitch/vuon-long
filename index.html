@@ -183,6 +183,7 @@ nav button:hover,.snd:hover{border-color:#7cb88e;transform:translateY(-1px)}
 .opt:hover{transform:translateX(3px);box-shadow:0 6px 14px rgba(47,107,63,.12)}
 .opt:hover::before{background:var(--leaf2);border-color:var(--leaf2)}
 .opt:nth-child(2){animation-delay:.06s}.opt:nth-child(3){animation-delay:.12s}
+.nhoday{font-size:14px;color:#6b7a5e;margin:-4px 0 14px}.nhoday::before{content:"❧ ";color:var(--leaf2)}
 .picked{font-family:Lora,Georgia,serif;font-style:italic;border-left:3px solid #cfe2d3;padding-left:10px}
 textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-gradient(180deg,transparent 0 31px,#efe8d6 31px 32px);line-height:32px}
 @keyframes vlUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -331,10 +332,11 @@ textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-grad
       <h2>Bạn không phải đi qua chuyện này một mình.</h2>
       <p>Nếu bạn đang nghĩ đến việc làm hại bản thân, hoặc thấy mọi thứ quá sức chịu đựng, hãy gọi ngay cho một người. Mở lời lúc đang đau là điều không dễ, cứ gọi nhé.</p>
       <div class="lines">
-        <a class="line" href="tel:0963061414"><div><b>096 306 1414</b><span>Đường dây nóng Ngày Mai, hỗ trợ người trầm cảm</span></div><i>Gọi</i></a>
+        <a class="line" href="tel:0963061414"><div><b>096 306 1414</b><span>Đường dây nóng Ngày Mai, hỗ trợ người trầm cảm. Thường trực thứ Tư đến Chủ nhật, 13:00–20:30</span></div><i>Gọi</i></a>
         <a class="line" href="tel:115"><div><b>115</b><span>Cấp cứu y tế, khi có nguy hiểm ngay lúc này</span></div><i>Gọi</i></a>
-        <a class="line" href="tel:111"><div><b>111</b><span>Tổng đài quốc gia bảo vệ trẻ em, miễn phí</span></div><i>Gọi</i></a>
+        <a class="line" href="tel:111"><div><b>111</b><span>Tổng đài quốc gia bảo vệ trẻ em, miễn phí, 24/7</span></div><i>Gọi</i></a>
       </div>
+      <p style="margin:10px 0 0"><b>Đang là đêm khuya, gọi không ai bắt máy?</b> Đừng ở một mình. Đánh thức một người bạn tin, hoặc gọi 115 nếu thấy mình không an toàn.</p>
       <p style="font-size:14px;margin:8px 0 0">Ở nước ngoài? Gọi số cấp cứu của nơi bạn đang sống. Bạn cũng có thể nhắn cho một người bạn tin tưởng: “Mình đang không ổn, bạn ở bên mình một lát được không?”</p>
     </div>
     <div class="hcard">
@@ -410,7 +412,9 @@ const CHAPTERS = [
   {w:'Bà', t:'Bà Tư đó, ngày nào cũng ra bến. Người ta nói bả khổ. Bà thì thấy bả biết chờ mà không oán.'},
   {w:'Mây', t:'Con thấy mình nhỏ nhen quá bà. Có tấm ảnh thôi mà con buồn cả buổi.'},
   {w:'Bà', t:'Buồn đâu có nhỏ nhen. Con mong được nhớ tới, đó là chuyện của người biết thương. Chỉ là đừng để cái mong đó biến thành cái cớ để mình tự đóng cửa.'},
-  {w:'', t:'Tối đó, Linh trả lời. Chỉ một câu ngắn: “Tại tui tưởng bà đang bận.” Kèm theo một nụ cười hơi gượng.'},
+  {w:'', t:'Tối đó, Linh trả lời. Chỉ một câu ngắn: “Tại tui tưởng bà đang bận.” Kèm theo một nụ cười hơi gượng.', nho:'c1-s2', v:[null,
+    ['','Tối đó, Linh nhắn trước: “Ê, tui tưởng bà đang bận nên không dám rủ.” Kèm theo một nụ cười hơi gượng.'],
+    ['','Tối đó, chưa kịp gửi gì thì Linh nhắn trước: “Tui tưởng bà đang bận nên không dám rủ.” Kèm theo một nụ cười hơi gượng.']]},
   {w:'', t:'Bà bẻ một mầm tre non bọc vào lá chuối. “Tre mọc thành bụi, không cây nào đứng một mình hết con.”'}]},
 { title:'Đêm trăng rằm', feel:'Tự trách', scene:'night', seed:'mai', gift:'Nhành mai', steps:[
   {w:'', t:'Đêm rằm. Trăng sáng tới mức thấy cả bóng cây khế dưới sân. Mây không ngủ được, lại mở đoạn chat cũ với Khoa, người yêu ba năm, chia tay đã bốn tháng.'},
@@ -486,6 +490,10 @@ const CHAPTERS = [
     ['Đứng dậy, xin phép ra ngoài.','(Mây ra bờ sông sau nhà, ngồi một mình.) Rời bàn một lát đâu có hư Tết. Con biết giới hạn của mình, vậy là quý.']]},
   {w:'', t:'Một lúc sau, có tiếng chân sau lưng. Mẹ đi ra, mang theo hai cái bánh tét và đôi dép của Mây bỏ quên.', scene:'tetme'},
   {w:'Mẹ', t:'Mẹ biết mấy câu đó khó nghe. Hồi mẹ bằng tuổi con, người ta cũng hỏi mẹ vậy. Hỏi sao không đi học, hỏi sao còn ở nhà.'},
+  {vid:'n-me', nho:'c4-s4', v:[
+    ['Mẹ','Bữa cơm hôm rằm, con im ru, mẹ biết con giận. Mẹ nằm hoài không ngủ được, mà không biết mở lời làm sao.'],
+    ['Mẹ','Bữa cơm hôm rằm, con nói mẹ chỉ biết đòi. Mẹ đau, mà về mẹ nghĩ hoài. Chắc con cũng đau nên mới nói vậy.'],
+    ['Mẹ','Bữa cơm hôm rằm, con xin ăn xong rồi hãy nói. Mẹ mới hay là mình hỏi không đúng lúc.']]},
   {w:'Mẹ', t:'Mẹ sợ lắm con. Mẹ sợ con cũng lỡ dở như mẹ. Nên mẹ cứ thúc, cứ hỏi. Mẹ quên mất là con đâu phải mẹ.'},
   {ask:'Mây muốn nói gì với mẹ?', o:[
     ['“Con không lỡ dở đâu mẹ. Con đang nghỉ để đi tiếp.”','Ừ. Mẹ sẽ tập tin con. Mẹ không hứa làm được liền, nhưng mẹ tập.','Mẹ'],
@@ -517,6 +525,10 @@ const CHAPTERS = [
   {w:'', t:'Giờ nghỉ trưa, Mây lướt điện thoại. Bạn đại học khoe xe mới. Một đứa khác check-in ở Nhật. Mây tắt màn hình, úp xuống bàn.'},
   {w:'', t:'Buổi họp chiều, trưởng nhóm khen Thảo, cô bé mới hai mươi tuổi, trước cả phòng: “Thảo làm nhanh, ý tưởng sáng. Mấy bạn học hỏi nha.”'},
   {w:'Mây', t:'(Nghĩ thầm) Hai mươi hai tuổi, đi làm hai năm, giờ ngồi học hỏi một đứa hai mươi. Mình đang làm cái gì với đời mình vậy.'},
+  {vid:'n-viec', nho:'c0-s6', v:[
+    ['','Mây nhớ cái đêm mưa ở quê, thức tới sáng sửa bài. Sáng ra mắt cay xè, mà người ta cũng chỉ trả lời một chữ “Ok”.'],
+    ['','Mây nhớ cái đêm mưa ở quê, run run bấm gửi tin xin thêm thời gian. Trời đâu có sập. Mình từng nói được điều mình cần rồi mà.'],
+    ['','Mây nhớ cái đêm mưa ở quê, gập máy lại rồi ngồi nghe mưa với bà. Sáng hôm sau chuyện vẫn còn đó, chỉ là mình đỡ sợ hơn.']]},
   {ask:'Cái cảm giác thua kém dâng lên. Mây làm gì?', o:[
     ['Ở lại tăng ca để chứng minh.','(Mây ở lại tới chín giờ tối. Bản thiết kế đẹp hơn, nhưng về tới phòng thì không còn sức ăn cơm.) Cố thêm thì được việc, mà con nhớ đừng lấy cơm tối của mình ra đổi.'],
     ['Nhắn cho bà than một câu.','(Bà gửi hình con gà mái đang ấp trứng, kèm câu “Gà nhà mình ấp hai mươi mốt ngày mới nở, nó có so với gà nhà ai đâu”.)',''],
@@ -556,6 +568,10 @@ const CHAPTERS = [
   {w:'', t:'Thứ Năm. Mây gửi nhầm bản thiết kế cũ cho khách. Khách phàn nàn với sếp. Chiều đó Mây bị gọi vào phòng họp nhỏ.'},
   {w:'', t:'Sếp không la. Chỉ nói: “Lần sau em kiểm tra kỹ nha.” Nhưng cả buổi tối, câu đó cứ vang trong đầu Mây như tiếng còi.'},
   {w:'', t:'Một giờ sáng. Phòng tối. Mây nằm nhìn trần nhà.'},
+  {vid:'n-den', nho:'c8-s3', v:[
+    ['','Trên kệ, cái đèn mặt trăng hắt một vệt vàng nhỏ lên tường. Ít ra đêm nay phòng không tối hẳn.'],
+    ['','Trong giỏ hàng, cái đèn mặt trăng vẫn nằm đó. Mây chưa bao giờ cho phép mình mua nó.'],
+    ['','Ngoài ban công, chậu trầu bà Mây tưới mỗi sáng đã ra thêm hai lá. Mây nhìn cái bóng lá lay nhẹ trên rèm.']]},
   {w:'Mây', t:'(Nghĩ thầm) Mình lúc nào cũng làm phiền người khác. Ở công ty cũ, ở nhà, giờ ở đây. Có mình hay không có mình chắc cũng vậy…'},
   {w:'', t:'Bạn đọc tới đây mà thấy nặng lòng thì dừng lại một chút cũng được. Uống một ngụm nước, đặt tay lên ngực, thở chậm với Mây.'},
   {breathe:3},
@@ -583,6 +599,10 @@ const CHAPTERS = [
   {w:'', t:'Linh tới trễ mười phút, cười tươi như trong ảnh. Gọi trà hoa cúc. Kể chuyện Đà Lạt, chuyện mấy đứa bạn. Rồi tự nhiên im bặt giữa câu.'},
   {w:'Linh', t:'Thật ra… tui mất việc ba tháng rồi. Tui với anh Tùng cũng chia tay. Tui bán máy ảnh, bán đàn để trả tiền phòng. Tui không dám nói với ai hết.'},
   {w:'Linh', t:'Chuyến Đà Lạt đó tui đi bằng tiền mượn. Tui chỉ muốn có một tấm ảnh cho người ta thấy tui vẫn ổn.'},
+  {vid:'n-linh', nho:'c1-s2', v:[
+    ['Linh','Bữa bà nhắn “không ai nhớ tới tui”, tui đọc mà khóc. Tui nhớ chứ. Tui chỉ không dám kể là tui phải mượn tiền để đi.'],
+    ['Linh','Bữa đó tui thấy bà gõ hoài rồi thôi. Tui cũng gõ, rồi cũng xóa. Hai đứa mình giống nhau ghê.'],
+    ['Linh','Bữa đó bà không nói gì, tui biết là bà buồn. Tui định hỏi, mà sợ hỏi rồi lộ ra là tui cũng không ổn.']]},
   {ask:'Mây nghe mà thấy nóng ruột. Mây phản ứng sao?', o:[
     ['“Linh phải mạnh mẽ lên! Gửi CV đi, tui chỉ chỗ này…”','(Linh gật gật, nhưng mắt nhìn xuống ly trà. Một lúc sau Linh nói khẽ: “Tui biết mà. Tui chỉ… muốn có người nghe thôi.”)','Linh'],
     ['“Sao Linh không nói với tui sớm hơn?”','Tại tui sợ làm phiền. Mà hồi đó bà cũng đang khổ, tui đâu nỡ.','Linh'],
@@ -605,6 +625,10 @@ const CHAPTERS = [
   {w:'', t:'Gần một năm sau ngày cơn mưa đầu hạ. Mây xin nghỉ ba ngày, về quê. Không phải để trốn. Lần này về vì nhớ.'},
   {w:'', t:'Mây vẫn chưa giàu. Việc vẫn là việc tập sự, lương vừa đủ. Khoa đã có người yêu mới. Linh vẫn đang tìm việc. Nhưng Mây không còn giấu ai những ngày khó nữa.'},
   {w:'Bà', t:'Ơi, về rồi hả con! Vô đây, bà mới pha ấm trà. Coi vườn nè, cây của con lớn hết rồi.'},
+  {vid:'n-ba', nho:'c9-s8', v:[
+    ['Bà','Bữa con kể con dám nhắn hẹn gặp cô An, bà khoe với bà Tư hoài. Bà nói cháu tui gan lắm.'],
+    ['Bà','Cái bữa con gọi bà lúc một giờ sáng đó, cúp máy rồi bà ngồi tới sáng. Mà bà mừng. Con chịu gọi là bà mừng.'],
+    ['Bà','Bữa con kể con lưu sẵn số người ta giúp, bà cũng nhờ người chép lại, dán lên tủ lạnh. Ai mà không có lúc cần, phải không con.']]},
   {w:'', t:'Khóm sen nở hai bông. Bụi tre cao quá đầu người. Nhành mai, cây khế, ruộng lúa con, cành đào. Mỗi cây gắn với một đêm Mây tưởng không qua nổi.'},
   {ask:'Đứng giữa vườn, Mây thấy mình khác nhất ở chỗ nào?', o:[
     ['Con không còn sợ những ngày buồn nữa.','Buồn vẫn tới con à. Mà giờ con biết ngồi chờ nó qua, như ngồi chờ mưa dưới hiên.'],
@@ -619,8 +643,12 @@ const CHAPTERS = [
   {w:'', t:'Mặt trời lên từ phía cuối sông. Chợ nổi đông ghe, tiếng rao lanh lảnh. Hai bà cháu không mua gì nhiều, chỉ hai ly cà phê đá và một ổ bánh mì chia đôi.', scene:'market'},
   {w:'Bà', t:'Sống gần tám chục năm, giờ bà mới đi chợ mà không phải để bán. Ngồi coi người ta thôi. Sướng ghê.'},
   {write:'Viết một điều bạn muốn làm “không cần vội” trong năm tới. Một điều nhỏ, chỉ để vui.'},
-  {w:'', t:'Về nhà, bà lấy cuốn sổ bìa xanh ra, gạch hai điều. Rồi bà đưa cho Mây.'},
+  {w:'', t:'Về nhà, bà lấy cuốn sổ bìa xanh ra, gạch hai điều. Rồi bà đưa cho Mây.', scene:'homecoming'},
   {w:'Bà', t:'Còn mấy trang trống đó. Con giữ đi, viết mấy chuyện con muốn làm. Viết từ từ. Không cần vội.'},
+  {vid:'n-ket', scene:'homecoming', nho:'ket', v:[
+    ['','Trong vườn có mấy cây mọc cao mà thân gầy, như Mây những ngày gồng một mình. Bà đã cắm thêm cọc tre bên cạnh. “Cây nào cũng có lúc cần dựa, con.”'],
+    ['','Trong vườn, mấy bụi cây mọc sát vào nhau, cành này đỡ cành kia, như những lần Mây chịu mở lời. Bà nói: “Biết nương nhau thì gió lớn cũng đứng được.”'],
+    ['','Khu vườn của Mây lớn chậm hơn vườn nhà người ta, mà rễ bám sâu. Bà nói: “Cây biết nghỉ mùa đông thì mùa xuân mới có sức ra bông.”']]},
   {w:'', t:'Sáng đó, Mây pha hai ly nước gừng, một cho bà, một cho mình. Mở trang trống đầu tiên. Ngoài vườn, nắng lên chậm rãi trên mấy lá sen.', scene:'homecoming'}]}
 ];
 
@@ -775,7 +803,7 @@ function isCrisis(t){
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const yday=()=>{const d=new Date();const y=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);return y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0')};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S={mode:'menu',ch:0,step:0,sub:null,done:[],plants:{rau:0},drops:3,lastDay:'',streak:0,mood:'',moodDay:'',journal:[],got:{},view:'story'};
+let S={mode:'menu',ch:0,step:0,sub:null,done:[],plants:{rau:0},drops:3,lastDay:'',streak:0,mood:'',moodDay:'',journal:[],got:{},pick:{},view:'story'};
 let jrLimit=30,jrFilter='all';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let timers=[];
@@ -822,6 +850,8 @@ function sanitizeState(){
   S.journal=Array.isArray(S.journal)?S.journal.filter(j=>j&&typeof j==='object'&&typeof j.t==='string').map(j=>({d:typeof j.d==='string'?j.d:today(),k:typeof j.k==='string'?j.k:'Nhật ký',t:j.t})).slice(0,200):[];
   S.got=S.got&&typeof S.got==='object'&&!Array.isArray(S.got)?S.got:{};
   S.view=VIEWS.includes(S.view)?S.view:'story';
+  const pk={};if(S.pick&&typeof S.pick==='object')for(const k in NEO){const v=S.pick[k];if(v===0||v===1||v===2)pk[k]=v}
+  S.pick=pk;
 }
 
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),3200)}
@@ -1227,6 +1257,17 @@ function giftSvg(i){
   return `<svg viewBox="0 0 72 72" aria-hidden="true">${icons[i]||'<circle cx="36" cy="36" r="22" fill="#dbead7" stroke="#2f6b3f" stroke-width="2.5"/>'}</svg>`;
 }
 
+/* Câu chuyện nhớ lựa chọn: S.pick['c{chương}-s{bước}'] = lựa chọn. 0 gồng, 1 chia sẻ, 2 lắng lại */
+const NEO={'c0-s6':[0,1,2],'c1-s2':[1,0,2],'c4-s4':[0,1,2],'c5-s2':[0,1,2],'c6-s3':[0,1,2],'c7-s4':[0,1,2],'c8-s3':0,'c9-s8':[1,1,1],'c10-s4':[0,1,2]};
+const sid=(ch,k)=>{const st=CHAPTERS[ch].steps;if(st[k].vid)return st[k].vid;let n=0;for(let i=0;i<k;i++)if(!st[i].vid)n++;return `c${ch}-s${n}`};
+function tone(){const t=[0,0,0];for(const k in NEO){const p=S.pick[k];if(NEO[k]&&p!=null)t[NEO[k][p]]++}
+  const m=Math.max(...t);return m?[1,2,0].find(i=>t[i]===m):null}
+/* Trả về {w,t,id} của một bước lời thoại; null nếu bước nhớ lựa chọn mà người chơi chưa từng chọn */
+function lineOf(ch,k){
+  const st=CHAPTERS[ch].steps[k],id=sid(ch,k);
+  if(st.nho){const p=st.nho==='ket'?tone():S.pick[st.nho],v=p!=null&&st.v[p];if(v)return {w:v[0],t:v[1],id:id+'-v'+p}}
+  return st.t?{w:st.w,t:st.t,id}:null;
+}
 function renderStory(moveFocus){
   clearT();VOICE.stop();
   const box=$('box'),chip=$('chip');
@@ -1248,6 +1289,7 @@ function renderStory(moveFocus){
     return;
   }
   const c=CHAPTERS[S.ch]||CHAPTERS[0], n=c.steps.length;
+  while(S.step<n&&c.steps[S.step].vid&&!lineOf(S.ch,S.step)){S.step++;S.sub=null}
   chip.innerHTML=`<b>Chương ${S.ch+1} · ${c.title}</b> · ${c.feel}`;
   if(S.step>=n) return renderEnd(c,moveFocus);
   const curSc=sceneFor(c,S.step);
@@ -1257,19 +1299,19 @@ function renderStory(moveFocus){
   const st=c.steps[S.step], pct=Math.round(S.step/n*100);
   let h=`<div class="bar"><i style="width:${pct}%"></i></div>`;
   const next=()=>{S.step++;S.sub=null;save();renderStory(true)};
-  const vid=`c${S.ch}-s${S.step}`;
-  const vidOf=(x,k)=>!x?'':x.ask?`c${S.ch}-s${k}-q`:x.write?`c${S.ch}-s${k}-w`:x.breathe?'tho':`c${S.ch}-s${k}`;
-  VOICE.next(st.ask&&S.sub==null?'':vidOf(c.steps[S.step+1],S.step+1));
-  VOICE.play(st.ask?(S.sub==null?vid+'-q':vid+'-o'+S.sub):st.write?vid+'-w':st.breathe?'tho':vid);
+  const vid=sid(S.ch,S.step), ln=lineOf(S.ch,S.step);
+  const vidOf=k=>{const x=c.steps[k];if(!x)return '';const id=sid(S.ch,k);return x.ask?id+'-q':x.write?id+'-w':x.breathe?'tho':(lineOf(S.ch,k)||{}).id};
+  VOICE.next(st.ask&&S.sub==null?'':vidOf(S.step+1));
+  VOICE.play(st.ask&&S.sub!=null?vid+'-o'+S.sub:vidOf(S.step));
   if(st.ask){
     if(S.sub==null){
       h+=`<p class="txt nar">${st.ask}</p><div class="opts">${st.o.map((o,i)=>`<button class="opt" data-o="${i}">${o[0]}</button>`).join('')}</div>`;
       box.innerHTML=h+backLink();
-      box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.sub=+b.dataset.o;save();renderStory(true)});
+      box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.sub=+b.dataset.o;if(vid in NEO)S.pick[vid]=S.sub;save();renderStory(true)});
       if(moveFocus){const f=box.querySelector('.opt')||box;f.focus()}
     }else{
       const o=st.o[S.sub]||st.o[0], w=o[2]===undefined?'Bà':o[2];
-      h+=`<p class="picked">${o[0].startsWith("“")?"Mây: ":"Bạn chọn: "}${o[0]}</p>${w?spk(w):''}<p class="txt${w?'':' nar'}">${o[1]}</p><div class="acts"><button class="btn" id="go">Tiếp tục</button></div>`;
+      h+=`<p class="picked">${o[0].startsWith("“")?"Mây: ":"Bạn chọn: "}${o[0]}</p>${w?spk(w):''}<p class="txt${w?'':' nar'}">${o[1]}</p>${vid in NEO?'<p class="nhoday">Câu chuyện sẽ nhớ điều này.</p>':''}<div class="acts"><button class="btn" id="go">Tiếp tục</button></div>`;
       box.innerHTML=h+backLink();$('go').onclick=next;if(moveFocus)$('go').focus();
     }
   }else if(st.breathe){
@@ -1286,7 +1328,7 @@ function renderStory(moveFocus){
     $('skip').onclick=next;
     if(moveFocus)$('wt').focus();
   }else{
-    h+=`${st.w?spk(st.w):''}<p class="txt${st.w?'':' nar'}">${st.t}</p><div class="acts"><button class="btn" id="go">Tiếp tục</button></div>`;
+    h+=`${ln.w?spk(ln.w):''}<p class="txt${ln.w?'':' nar'}">${ln.t}</p><div class="acts"><button class="btn" id="go">Tiếp tục</button></div>`;
     box.innerHTML=h+backLink();$('go').onclick=next;
     if(moveFocus)$('go').focus();
   }
@@ -1467,8 +1509,8 @@ document.addEventListener('keydown',e=>{
 
 function support(after){
   openModal(`<h2 id="m-title">Bà nghe thấy con đang rất đau</h2><p>Cảm ơn con đã viết ra. Những ý nghĩ này quá nặng để con gánh một mình. Con gọi cho một người ngay bây giờ được không?</p>
-  <div class="lines" style="margin:12px 0"><a class="line" style="background:#fde7ee" href="tel:0963061414"><div><b>096 306 1414</b><span>Đường dây nóng Ngày Mai</span></div><i>Gọi</i></a><a class="line" style="background:#fde7ee" href="tel:115"><div><b>115</b><span>Cấp cứu, khi có nguy hiểm ngay lúc này</span></div><i>Gọi</i></a><a class="line" style="background:#fde7ee" href="tel:111"><div><b>111</b><span>Tổng đài quốc gia bảo vệ trẻ em, miễn phí</span></div><i>Gọi</i></a></div>
-  <p style="font-size:15px">Hoặc nhắn cho một người con tin: “Mình đang không ổn, ở bên mình một lát được không?”</p>
+  <div class="lines" style="margin:12px 0"><a class="line" style="background:#fde7ee" href="tel:0963061414"><div><b>096 306 1414</b><span>Đường dây nóng Ngày Mai, thứ Tư đến Chủ nhật, 13:00–20:30</span></div><i>Gọi</i></a><a class="line" style="background:#fde7ee" href="tel:115"><div><b>115</b><span>Cấp cứu, khi có nguy hiểm ngay lúc này</span></div><i>Gọi</i></a><a class="line" style="background:#fde7ee" href="tel:111"><div><b>111</b><span>Tổng đài quốc gia bảo vệ trẻ em, miễn phí, 24/7</span></div><i>Gọi</i></a></div>
+  <p style="font-size:15px">Ngoài giờ trực, con đừng ở một mình: gọi 115 nếu thấy không an toàn, hoặc nhắn cho một người con tin: “Mình đang không ổn, ở bên mình một lát được không?”</p>
   <div class="acts"><button class="btn" id="m-help">Mở Góc bình yên</button><button class="link" id="m-go">${after?'Đóng lại, quay về câu chuyện':'Để sau, con muốn nghỉ một chút'}</button></div>`,{onClose:after});
   $('m-help').onclick=()=>{closeModal({skipOnClose:true,noRestore:true});if(after)after();show('help')};
   $('m-go').onclick=()=>closeModal();
