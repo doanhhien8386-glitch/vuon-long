@@ -216,6 +216,7 @@ textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-grad
 .in-l{background:none;border:0;color:#23402d;text-decoration:underline;text-underline-offset:3px;min-height:44px;font-size:15px;padding:0 8px}
 #cd-i{display:block;width:auto;max-width:100%;max-height:52vh;margin:6px auto 10px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2)}#cd-i[hidden],.cd-b[hidden]{display:none}
 .cd-b{display:inline-flex;align-items:center;text-decoration:none;color:#fff}
+@media(min-width:601px) and (max-width:1320px){.snd{width:44px;min-width:44px;padding:0;flex:none}.snd-t{display:none}}
 @media (prefers-reduced-motion:reduce){#bgimg,#bgold,#bgimg.in,.in-bg,.in-c>*{animation:none}}
 </style>
 </head>
@@ -226,7 +227,7 @@ textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-grad
     <h2 id="in-h">Vườn Lòng</h2>
     <p class="in-s">Có những ngày mệt quá, mình chỉ muốn về nhà.</p>
     <div class="in-a"><button class="btn" id="in-go">Bắt đầu</button><button class="in-l" id="in-list" hidden>Danh sách chương</button></div>
-    <p class="in-n">Đeo tai nghe để nghe trọn câu chuyện. Khoảng 5 phút một chương.</p>
+    <p class="in-n">Đeo tai nghe để nghe trọn câu chuyện. Khoảng 3–5 phút một chương.</p>
     <button class="in-l" id="in-help">Mình đang rất không ổn, cần người giúp ngay</button>
   </div>
 </div>
@@ -327,7 +328,7 @@ textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-grad
       </g>
       <path data-k="ground" d="M0 398 C160 388 300 404 460 394 C600 386 720 398 800 392 V450 H0Z"/>
       <g data-k="ground" opacity=".7"><path d="M40 404 l6 -18 l4 18Z"/><path d="M210 400 l5 -14 l4 14Z"/><path d="M520 396 l6 -16 l4 16Z"/><path d="M700 398 l5 -15 l4 15Z"/></g>
-      <image id="bgold" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice" style="display:none"/>
+      <image id="bgold" href="assets/scene-cover.jpg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
       <image id="bgimg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice" style="display:none"/>
       <g id="rain" stroke="#e8f0f2" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"></g>
     </svg>
