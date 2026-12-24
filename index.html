@@ -1143,24 +1143,50 @@ const BG=(()=>{
   }
 
   function init(){
-    try{on=localStorage.getItem(SKEY)==='1'}catch(e){on=false}
+    try{on=localStorage.getItem(SKEY)!=='0'}catch(e){on=true}
     syncBtn();
     const b=$('snd');if(b)b.onclick=toggle;
     if(on)armFirstGesture();
   }
 
-  return {init,set,onVis};
+  /* Hạ nhỏ nhạc nền khi có giọng đọc */
+  function duck(d){if(on&&ctx&&!hidden)ramp(master.gain,d?VOL*.4:VOL,.5)}
+
+  return {init,set,onVis,duck};
 })();
 
 /* ====== GIỌNG ĐỌC (Gemini thu sẵn) ====== */
 const VOICE=(()=>{
-  const K='vuonlong.voice';let on=true,a=null,last='';
+  const K='vuonlong.voice';let on=true,last='',wait=false;
+  const a=new Audio();a.preload='auto';
+  const pre=new Audio();pre.preload='auto';pre.muted=true;
+  const url=id=>'assets/voice/'+id+'.m4a';
   try{on=localStorage.getItem(K)!=='0'}catch(e){}
   function sync(){const b=$('vc');if(!b)return;const l=on?'Giọng đọc: bật':'Giọng đọc: tắt';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',l);b.title=l;const t=b.querySelector('.snd-t');if(t)t.textContent=l}
-  function stop(){if(a){try{a.pause()}catch(e){}a.removeAttribute('src');a=null}}
-  function play(id){stop();last=id||'';if(!on||!id)return;a=new Audio('assets/voice/'+id+'.m4a');a.onerror=()=>{};const p=a.play();if(p&&p.catch)p.catch(()=>{})}
-  function init(){sync();const b=$('vc');if(b)b.onclick=()=>{on=!on;try{localStorage.setItem(K,on?'1':'0')}catch(e){}sync();if(on&&last)play(last);else stop()}}
-  return {init,play,stop};
+  a.onplaying=()=>BG.duck(true);
+  a.onended=a.onpause=a.onerror=()=>BG.duck(false);
+  function stop(){wait=false;last='';a.pause()}
+  function start(){
+    a.src=url(last);
+    const p=a.play();
+    // Trình duyệt chặn tiếng khi vừa mở trang: đọc ngay ở lần chạm đầu tiên
+    if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError')wait=true});
+  }
+  function play(id){a.pause();wait=false;last=id||'';if(on&&last)start()}
+  function next(id){if(on&&id)pre.src=url(id)}
+  function again(){if(!on){on=true;save_();sync()}if(last)start()}
+  function save_(){try{localStorage.setItem(K,on?'1':'0')}catch(e){}}
+  function init(){
+    sync();
+    const b=$('vc');if(b)b.onclick=()=>{on=!on;save_();sync();wait=false;if(on&&last)start();else a.pause()};
+    document.addEventListener('click',e=>{
+      if(!wait)return;wait=false;
+      if(e.target.closest&&e.target.closest('button,a'))return; // nút sẽ tự đọc câu mới
+      if(on&&last)start();
+    });
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause()});
+  }
+  return {init,play,stop,next,again};
 })();
 
 /* ====== HƠI THỞ ====== */
@@ -1172,9 +1198,11 @@ function breath(host,cycles,done){
     if(c>=cycles){bt.innerHTML='Xong rồi<small>Bạn vừa cho mình một khoảng lặng.</small>';orb.style.transitionDuration='1s';orb.style.transform='scale(.7)';timers.push(setTimeout(done,1200));return}
     c++;
     orb.style.transitionDuration='4s';orb.style.transform='scale(1)';
+    VOICE.play('hit');
     bt.innerHTML=`Hít vào…<small>Nhịp ${c}/${cycles}, chậm, bằng mũi</small>`;
     timers.push(setTimeout(()=>{
       orb.style.transitionDuration='6s';orb.style.transform='scale(.45)';
+      VOICE.play('thora');
       bt.innerHTML=`Thở ra…<small>Nhịp ${c}/${cycles}, dài hơn lúc hít vào</small>`;
       timers.push(setTimeout(step,6000));
     },4000));
@@ -1205,6 +1233,7 @@ function renderStory(moveFocus){
   if(S.mode==='menu'){
     paint('day');
     chip.innerHTML='<b>Vườn Lòng</b>';
+    if(!S.done.length)VOICE.play('chao');
     const chBtn=(c,i)=>{const ok=unlocked(i),d=S.done.includes(i);return `<button class="ch" data-ch="${i}" ${ok?'':'disabled'}><span class="n">${i+1}</span><div><b>${c.title}</b><span>${c.feel} · ${c.seed?'nhận '+c.gift.toLowerCase():'kỷ vật: '+c.gift.toLowerCase()}</span></div><em class="${ok?'':'lock'}">${d?'Đã đi qua':ok?'Bắt đầu':'Chưa mở'}</em></button>`};
     const p1=CHAPTERS.slice(0,6).map((c,i)=>chBtn(c,i)).join('');
     const p2=CHAPTERS.slice(6).map((c,i)=>chBtn(c,i+6)).join('');
@@ -1229,7 +1258,9 @@ function renderStory(moveFocus){
   let h=`<div class="bar"><i style="width:${pct}%"></i></div>`;
   const next=()=>{S.step++;S.sub=null;save();renderStory(true)};
   const vid=`c${S.ch}-s${S.step}`;
-  VOICE.play(st.ask?(S.sub==null?vid+'-q':vid+'-o'+S.sub):st.write?vid+'-w':st.breathe?'':vid);
+  const vidOf=(x,k)=>!x?'':x.ask?`c${S.ch}-s${k}-q`:x.write?`c${S.ch}-s${k}-w`:x.breathe?'tho':`c${S.ch}-s${k}`;
+  VOICE.next(st.ask&&S.sub==null?'':vidOf(c.steps[S.step+1],S.step+1));
+  VOICE.play(st.ask?(S.sub==null?vid+'-q':vid+'-o'+S.sub):st.write?vid+'-w':st.breathe?'tho':vid);
   if(st.ask){
     if(S.sub==null){
       h+=`<p class="txt nar">${st.ask}</p><div class="opts">${st.o.map((o,i)=>`<button class="opt" data-o="${i}">${o[0]}</button>`).join('')}</div>`;
@@ -1238,7 +1269,7 @@ function renderStory(moveFocus){
       if(moveFocus){const f=box.querySelector('.opt')||box;f.focus()}
     }else{
       const o=st.o[S.sub]||st.o[0], w=o[2]===undefined?'Bà':o[2];
-      h+=`<p class="picked">Mây: “${o[0]}”</p>${w?spk(w):''}<p class="txt${w?'':' nar'}">${o[1]}</p><div class="acts"><button class="btn" id="go">Tiếp tục</button></div>`;
+      h+=`<p class="picked">${o[0].startsWith("“")?"Mây: ":"Bạn chọn: "}${o[0]}</p>${w?spk(w):''}<p class="txt${w?'':' nar'}">${o[1]}</p><div class="acts"><button class="btn" id="go">Tiếp tục</button></div>`;
       box.innerHTML=h+backLink();$('go').onclick=next;if(moveFocus)$('go').focus();
     }
   }else if(st.breathe){
@@ -1261,7 +1292,7 @@ function renderStory(moveFocus){
   }
   const bk=$('bk');if(bk)bk.onclick=()=>{S.mode='menu';save();renderStory(true)};
 }
-const backLink=()=>`<p class="note" style="margin-top:10px"><button class="link" id="bk" style="padding:0">Về danh sách chương</button></p>`;
+const backLink=()=>`<p class="note" style="margin-top:10px"><button class="link" id="bk" style="padding:0">Về danh sách chương</button> · <button class="link" onclick="VOICE.again()" style="padding:0">Nghe lại câu này</button></p>`;
 
 function renderEnd(c,moveFocus){
   paint(sceneFor(c,c.steps.length-1));
@@ -1290,6 +1321,7 @@ function renderEnd(c,moveFocus){
   <div class="reward">${rewArt}<div>${rewTxt}</div></div>
   <div class="acts"><button class="btn" id="e-g">Ra vườn xem</button>${last?'':`<button class="btn alt" id="e-n">${nextLabel}</button>`}<button class="link" id="e-m">Danh sách chương</button></div>
   <p class="note">${ch}</p>`;
+  VOICE.play('het-'+S.ch);
   $('e-g').onclick=()=>show('garden');
   if(!last)$('e-n').onclick=()=>{S.ch++;S.step=0;S.sub=null;S.mode='play';save();renderStory(true)};
   $('e-m').onclick=()=>{S.mode='menu';save();renderStory(true)};
