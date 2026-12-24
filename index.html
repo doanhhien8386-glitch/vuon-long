@@ -931,6 +931,21 @@ const BG=(()=>{
   const norm=n=>n==='moon'||n==='notebook'?'night':n==='bamboo'?'noon':n==='stranger'||n==='pantry'?'calm':n==='soup'||n==='morning'||n==='cover'?'day':n==='laptop'?'rain':n==='river'||n==='market'?'dusk':n==='sewing'?'night':n==='tetme'?'tet':(n==='bus'||n==='office'||n==='citynight'||n==='cafe'||n==='counsel'?'calm':(n==='balcony'||n==='homecoming'?'day':(SCENES[n]||n==='calm'?n:'day')));
   const rnd=(a,b)=>a+Math.random()*(b-a);
 
+  /* Nhạc Gemini viết: bản ngày và bản đêm, phát qua cùng nút Âm thanh */
+  const TOI=new Set(['night','rain','evening','calm']), NHAC=2.6, tr={};
+  function track(k){
+    if(tr[k])return tr[k];
+    const a=new Audio('assets/nhac/'+k+'.m4a');a.loop=true;a.preload='auto';
+    const g=ctx.createGain();g.gain.value=0;ctx.createMediaElementSource(a).connect(g);g.connect(master);
+    return tr[k]={a,g,t:0};
+  }
+  function music(name,fade){
+    const k=TOI.has(name)?'dem':'ngay';
+    for(const j in tr)if(j!==k){const o=tr[j];ramp(o.g.gain,0,fade);clearTimeout(o.t);o.t=setTimeout(()=>o.a.pause(),fade*1000+200)}
+    const m=track(k);clearTimeout(m.t);const p=m.a.play();if(p&&p.catch)p.catch(()=>{});ramp(m.g.gain,NHAC,Math.max(fade,2.5));
+  }
+  function musicOff(){for(const j in tr){clearTimeout(tr[j].t);tr[j].a.pause()}}
+
   /* Cập nhật nút bật/tắt âm thanh trên header */
   function syncBtn(){
     const b=$('snd');if(!b)return;
@@ -1151,6 +1166,7 @@ const BG=(()=>{
   function switchTo(name,fade){
     if(!ctx||!on)return;
     const k=norm(name);
+    music(k,fade+1);
     if(active&&!active.dead&&activeName===k)return;
     if(active)killLayer(active,fade);
     active=build(k);activeName=k;
@@ -1188,6 +1204,7 @@ const BG=(()=>{
         ramp(master.gain,0,.45);
         stopT=setTimeout(()=>{
           if(on)return;
+          musicOff();
           if(active){killLayer(active,.05);active=null;activeName=''}
           if(ctx.state==='running')ctx.suspend().catch(()=>{});
         },500);
@@ -1206,11 +1223,11 @@ const BG=(()=>{
     if(!ctx||!on)return;
     if(isHidden){
       ramp(master.gain,0,.15);
-      visT=setTimeout(()=>{if(hidden&&ctx&&ctx.state==='running')ctx.suspend().catch(()=>{})},180);
+      visT=setTimeout(()=>{if(hidden)musicOff();if(hidden&&ctx&&ctx.state==='running')ctx.suspend().catch(()=>{})},180);
     }else{
       ctx.resume().catch(()=>{});
       ramp(master.gain,VOL,.8);
-      if(!active||active.dead||activeName!==wanted)switchTo(wanted,FADE);
+      if(!active||active.dead||activeName!==wanted)switchTo(wanted,FADE);else music(activeName,1);
     }
   }
 

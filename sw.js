@@ -1,4 +1,4 @@
-const CACHE = 'vuonlong-v9';
+const CACHE = 'vuonlong-v10';
 
 const ASSETS = [
   'index.html',
@@ -103,6 +103,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Tiếng: Safari/iPhone xin từng khúc (Range) và chỉ phát khi nhận đúng mã 206
+  if (url.pathname.endsWith('.m4a')) { event.respondWith(audio(req, url)); return; }
+
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
@@ -123,3 +126,26 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+async function audio(req, url) {
+  try {
+    const key = url.origin + url.pathname;
+    let full = await caches.match(key);
+    if (!full) {
+      const res = await fetch(key);
+      if (res.status !== 200) return res;
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(key, copy)).catch(() => {});
+      full = res;
+    }
+    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+    if (!m || (!m[1] && !m[2])) return full;
+    const buf = await full.arrayBuffer(), n = buf.byteLength;
+    const start = m[1] ? Number(m[1]) : Math.max(0, n - Number(m[2]));
+    const end = m[1] && m[2] ? Math.min(Number(m[2]), n - 1) : n - 1;
+    if (start >= n || end < start) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${n}` } });
+    return new Response(buf.slice(start, end + 1), { status: 206, headers: {
+      'Content-Type': full.headers.get('Content-Type') || 'audio/mp4', 'Accept-Ranges': 'bytes',
+      'Content-Range': `bytes ${start}-${end}/${n}`, 'Content-Length': String(end - start + 1) } });
+  } catch (e) { return Response.error(); }
+}
