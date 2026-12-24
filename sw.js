@@ -1,4 +1,4 @@
-const CACHE = 'vuonlong-v7';
+const CACHE = 'vuonlong-v8';
 
 const ASSETS = [
   'index.html',
@@ -24,6 +24,14 @@ const ASSETS = [
   'assets/scene-river.jpg',
   'assets/scene-sewing.jpg',
   'assets/scene-market.jpg',
+  'assets/scene-moon.jpg',
+  'assets/scene-notebook.jpg',
+  'assets/scene-bamboo.jpg',
+  'assets/scene-stranger.jpg',
+  'assets/scene-pantry.jpg',
+  'assets/scene-soup.jpg',
+  'assets/scene-morning.jpg',
+  'assets/scene-cover.jpg',
   'assets/plant-dao-0.png',
   'assets/plant-dao-1.png',
   'assets/plant-dao-2.png',

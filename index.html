@@ -6,7 +6,15 @@
 <title>Vườn Lòng</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2f6b3f">
-<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="Truyện tương tác và khu vườn nhỏ cho những ngày mệt. Có giọng đọc, chơi miễn phí trên trình duyệt.">
+<meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Vườn Lòng: về quê ở với bà, chậm lại và thương mình">
+<meta property="og:description" content="Có những ngày mệt quá, mình chỉ muốn về nhà. 12 chương truyện có giọng đọc, chơi miễn phí.">
+<meta property="og:url" content="https://doanhhien8386-glitch.github.io/vuon-long/"><meta property="og:image" content="https://doanhhien8386-glitch.github.io/vuon-long/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="claude:search" content="Vườn Lòng là một game web chữa lành bằng tiếng Việt: đọc câu chuyện mười hai chương về một bạn trẻ về quê ở với bà rồi trở lại thành phố, chọn câu trả lời, thở chậm và viết thư cho chính mình. Mỗi chương tặng một hạt giống để trồng trong khu vườn, tưới bằng những việc tự chăm sóc nhỏ mỗi ngày như thở, viết nhật ký, ghi điều biết ơn. Khung cảnh làng quê và bảy loại cây trong vườn được minh họa 2D, có chân dung nhân vật cạnh lời thoại: hiên nhà, bụi tre, đồng lúa, bến sông, trăng rằm, ngày Tết. Giống một visual novel kết hợp game trồng cây nhẹ nhàng.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -188,9 +196,40 @@ nav button:hover,.snd:hover{border-color:#7cb88e;transform:translateY(-1px)}
 textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-gradient(180deg,transparent 0 31px,#efe8d6 31px 32px);line-height:32px}
 @keyframes vlUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.txt,.spk,.opt{animation:none}.btn,.opt,nav button,.snd{transition:none}}
+/* ====== Màn mở đầu, chuyển cảnh, thiệp ====== */
+#bgimg,#bgold{transform-box:fill-box;transform-origin:50% 45%;animation:vlPan 26s ease-in-out infinite alternate}
+#bgimg.in{animation:vlPan 26s ease-in-out infinite alternate,vlFade .9s ease both}
+@keyframes vlPan{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes vlFade{from{opacity:0}to{opacity:1}}
+.has-intro{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:100;display:grid;justify-items:center;align-items:start;overflow:auto;background:#f6dcc0;transition:opacity .65s ease}
+#intro.out{opacity:0;pointer-events:none}
+.in-bg{position:fixed;inset:0;background:url(assets/scene-cover.jpg) 44% 100%/cover no-repeat;transform-origin:44% 80%;animation:vlPan 26s ease-in-out infinite alternate}
+.in-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,244,226,.82) 0%,rgba(255,244,226,.6) 42%,rgba(255,244,226,0) 66%)}
+.in-c{position:relative;text-align:center;padding:clamp(28px,8vh,90px) 22px 30px;max-width:620px;color:#23402d}
+.in-c>*{animation:vlUp .9s ease both}.in-c>:nth-child(2){animation-delay:.25s}.in-c>:nth-child(3){animation-delay:.5s}.in-c>:nth-child(n+4){animation-delay:.7s}
+#in-h{font:600 clamp(52px,12vw,92px)/1.05 Lora,Georgia,serif;margin:0;color:#24563a}
+.in-s{font:italic 400 clamp(19px,3.6vw,25px)/1.5 Lora,Georgia,serif;margin:12px 0 22px}
+.in-a{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center}
+.in-a .btn{min-height:54px;padding:0 34px;font-size:18px;border-radius:28px}
+.in-n{font-size:15px;margin:16px 0 0;color:#33503d}
+.in-l{background:none;border:0;color:#23402d;text-decoration:underline;text-underline-offset:3px;min-height:44px;font-size:15px;padding:0 8px}
+#cd-i{display:block;width:auto;max-width:100%;max-height:52vh;margin:6px auto 10px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2)}#cd-i[hidden],.cd-b[hidden]{display:none}
+.cd-b{display:inline-flex;align-items:center;text-decoration:none;color:#fff}
+@media (prefers-reduced-motion:reduce){#bgimg,#bgold,#bgimg.in,.in-bg,.in-c>*{animation:none}}
 </style>
 </head>
 <body>
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="in-h">
+  <div class="in-bg" aria-hidden="true"></div>
+  <div class="in-c">
+    <h2 id="in-h">Vườn Lòng</h2>
+    <p class="in-s">Có những ngày mệt quá, mình chỉ muốn về nhà.</p>
+    <div class="in-a"><button class="btn" id="in-go">Bắt đầu</button><button class="in-l" id="in-list" hidden>Danh sách chương</button></div>
+    <p class="in-n">Đeo tai nghe để nghe trọn câu chuyện. Khoảng 5 phút một chương.</p>
+    <button class="in-l" id="in-help">Mình đang rất không ổn, cần người giúp ngay</button>
+  </div>
+</div>
 <header>
   <h1>Vườn Lòng<small>Về quê ở với bà, chậm lại và thương mình</small></h1>
   <nav>
@@ -288,6 +327,7 @@ textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-grad
       </g>
       <path data-k="ground" d="M0 398 C160 388 300 404 460 394 C600 386 720 398 800 392 V450 H0Z"/>
       <g data-k="ground" opacity=".7"><path d="M40 404 l6 -18 l4 18Z"/><path d="M210 400 l5 -14 l4 14Z"/><path d="M520 396 l6 -16 l4 16Z"/><path d="M700 398 l5 -15 l4 15Z"/></g>
+      <image id="bgold" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice" style="display:none"/>
       <image id="bgimg" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice" style="display:none"/>
       <g id="rain" stroke="#e8f0f2" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"></g>
     </svg>
@@ -426,7 +466,7 @@ const CHAPTERS = [
     ['Muốn nhắn lại xin quay về.','Bà hiểu. Người ta vừa mở một khe cửa, mình muốn chạy tới. Nhưng con đọc lại câu cuối đi. Người ta đã nói rõ rồi, mình thương mình thì đừng đứng gõ cửa nữa.'],
     ['Thấy nhẹ hơn, vì không chỉ mình có lỗi.','Ừ. Chuyện của hai người thì cả hai cùng có phần. Con nhận phần của con, mà đừng ôm luôn phần của người ta.'],
     ['Lại muốn khóc, không biết vì sao.','Khóc đi con. Có khi mình khóc vì cuối cùng cũng được người ta nhìn thấy, dù đã muộn.']]},
-  {w:'', t:'Bà ra hiên từ lúc nào, tay cầm cái quạt nan, ngồi xuống cạnh Mây.'},
+  {w:'', t:'Bà ra hiên từ lúc nào, tay cầm cái quạt nan, ngồi xuống cạnh Mây.', scene:'moon'},
   {w:'Bà', t:'Bà nghe con thở dài từ trong buồng. Chuyện thằng Khoa hả?'},
   {w:'Mây', t:'Con cứ nghĩ, nếu con tốt hơn một chút, chắc người ta không đi.'},
   {w:'Bà', t:'Hồi đó con đang gánh cái gì? Việc, tiền nhà, tiền gửi về cho mẹ. Con mệt vì con đang gánh nhiều quá, đâu phải vì con không biết thương.'},
@@ -444,7 +484,7 @@ const CHAPTERS = [
     ['Gọi lại nói cho ra lẽ.','Con gọi lại bây giờ thì chỉ có lửa nói chuyện với lửa thôi. Đợi một chút, khi nào con nghe được tiếng mình nói, rồi hãy gọi.'],
     ['Chặn số mẹ vài ngày.','Ừ, có khi mình cần một bức tường mỏng để thở. Chỉ là đừng để bức tường đó dày lên thành cái thói quen.'],
     ['Đá văng cái giỏ cỏ cho hả.','(Cái giỏ lăn xuống mương. Bà không nói gì, lội xuống vớt lên, rồi đưa lại cho Mây.) Đá rồi đó. Đỡ hơn chút nào không con?']]},
-  {w:'Bà', t:'Vô bóng tre ngồi với bà. Mình chưa cần nói gì về mẹ con hết. Thở với bà bốn hơi đã.'},
+  {w:'Bà', t:'Vô bóng tre ngồi với bà. Mình chưa cần nói gì về mẹ con hết. Thở với bà bốn hơi đã.', scene:'bamboo'},
   {breathe:4},
   {w:'Bà', t:'Giờ bà hỏi nè: lúc mẹ con nói câu đó, chỗ nào trong con đau nhất?'},
   {ask:'Dưới cơn giận của Mây là…', o:[
@@ -456,8 +496,8 @@ const CHAPTERS = [
   {w:'Mây', t:'Sao… sao con không biết chuyện này?'},
   {w:'Bà', t:'Mẹ con không kể. Mẹ con sợ con nghèo như mẹ hồi đó, nên mẹ thúc con chạy. Mẹ lo mà mẹ không biết nói cho mềm.'},
   {w:'Bà', t:'Bà kể không phải để con hết giận. Giận vẫn là giận. Mà con biết thêm một chút, để con chọn cách nói cho đúng cái con muốn nói.'},
-  {w:'', t:'Tối đó Mây nhắn cho mẹ: “Con xin lỗi vì cúp máy. Con chưa sẵn sàng nói chuyện tiền bạc. Mai con gọi lại.” Ba tiếng sau mẹ mới trả lời: “Ừ.”'},
-  {w:'', t:'Bà nhổ một bụi mạ non, gói vào lá chuối. “Lúa gặp nắng gắt thì cúi đầu chứ không gãy. Cúi là để giữ hạt.”'}]},
+  {w:'', t:'Tối đó Mây nhắn cho mẹ: “Con xin lỗi vì cúp máy. Con chưa sẵn sàng nói chuyện tiền bạc. Mai con gọi lại.” Ba tiếng sau mẹ mới trả lời: “Ừ.”', scene:'night'},
+  {w:'', t:'Bà nhổ một bụi mạ non, gói vào lá chuối. “Lúa gặp nắng gắt thì cúi đầu chứ không gãy. Cúi là để giữ hạt.”', scene:'noon'}]},
 { title:'Bữa cơm nhà', feel:'Tổn thương gia đình', scene:'evening', seed:'khe', gift:'Cây khế', steps:[
   {w:'', t:'Rằm tháng Mười, mẹ về quê. Mẹ xách theo một túi lớn: khô cá, bánh tráng, mấy hộp sữa, và một cái áo khoác mới cho Mây.'},
   {w:'', t:'Bữa cơm chiều. Nồi canh chua khế bốc khói. Mẹ gắp cho Mây miếng cá to nhất, rồi hỏi, không ngẩng lên:'},
@@ -514,7 +554,7 @@ const CHAPTERS = [
     ['Nhắm mắt, đếm hơi thở.','Ừ, đếm đi con. Một, hai, ba. Xe vẫn chạy, mà con thì đang ở đây.']]},
   {w:'Bà', t:'(Tin thoại) Bà nghe rồi. Rớt một chỗ thì còn chỗ khác. Mà con nghe bà nói nè: bà không muốn con về quê vì sợ. Con về vì nhớ thì cửa lúc nào cũng mở. Còn về vì sợ thì nỗi sợ nó theo con về luôn.'},
   {w:'', t:'Mây nghe đi nghe lại tin thoại. Tiếng bà rè rè, lẫn tiếng gà gáy phía sau.'},
-  {w:'', t:'Người phụ nữ giường bên cạnh, chừng bốn mươi, nãy giờ im lặng, chìa qua một bịch bánh pía.'},
+  {w:'', t:'Người phụ nữ giường bên cạnh, chừng bốn mươi, nãy giờ im lặng, chìa qua một bịch bánh pía.', scene:'stranger'},
   {w:'', t:'“Ăn đi con. Chị đi bán vé số trên đó mười năm rồi. Năm đầu chị khóc suốt, giờ thì chị có cái sạp nhỏ.” Chị cười, rồi quay lưng ngủ.'},
   {w:'Bà', t:'(Tin nhắn đến sau) Thở với bà ba hơi rồi ngủ nghe con. Sáng mai tới bến, việc đầu tiên là ăn một tô hủ tiếu nóng. Mấy chuyện kia để sau.'},
   {breathe:3},
@@ -533,18 +573,18 @@ const CHAPTERS = [
     ['Ở lại tăng ca để chứng minh.','(Mây ở lại tới chín giờ tối. Bản thiết kế đẹp hơn, nhưng về tới phòng thì không còn sức ăn cơm.) Cố thêm thì được việc, mà con nhớ đừng lấy cơm tối của mình ra đổi.'],
     ['Nhắn cho bà than một câu.','(Bà gửi hình con gà mái đang ấp trứng, kèm câu “Gà nhà mình ấp hai mươi mốt ngày mới nở, nó có so với gà nhà ai đâu”.)',''],
     ['Đi pha một ly trà, đứng ở cửa sổ một lát.','Ừ, đứng đó một lát. Cái đầu nóng quá thì cho nó hóng gió chút.']]},
-  {w:'', t:'Bảy giờ tối, phòng làm việc vắng. Mây đi lấy nước thì thấy Thảo ngồi ở góc pantry, ăn ổ bánh mì, mắt đỏ hoe.'},
+  {w:'', t:'Bảy giờ tối, phòng làm việc vắng. Mây đi lấy nước thì thấy Thảo ngồi ở góc pantry, ăn ổ bánh mì, mắt đỏ hoe.', scene:'pantry'},
   {w:'Thảo', t:'Chị Mây hả… em xin lỗi, em ngồi chút rồi đi. Tám giờ em còn ca phục vụ ở quán cà phê. Em đang nợ tiền học kỳ trước, phải làm hai chỗ.'},
   {w:'Thảo', t:'Hồi chiều anh khen mà em run muốn xỉu. Em sợ lắm, sợ người ta biết em không giỏi như vậy đâu.'},
   {ask:'Mây nhìn Thảo, nhớ lại mình hai năm trước. Mây nói gì?', o:[
     ['“Chị cũng từng vậy. Em ăn đi, chị ngồi với em.”','Dạ… cảm ơn chị. Tự nhiên em thấy mình bớt một mình.','Thảo'],
     ['“Chị tưởng em có cuộc sống dễ dàng lắm.”','Ai cũng tưởng vậy hết chị. Em đăng hình đẹp lắm mà.','Thảo'],
     ['Lặng lẽ để lại ly trà nóng cạnh Thảo.','(Thảo nhìn ly trà, rồi cười, lần đầu Mây thấy con bé cười không gồng.)','']]},
-  {w:'', t:'Trên đường về, Mây thấy Linh đăng một bài vào nhóm mua bán: “Pass gấp máy ảnh, đàn guitar, giá rẻ.” Ngay dưới là một bài khác của Linh trong nhóm tìm việc.'},
+  {w:'', t:'Trên đường về, Mây thấy Linh đăng một bài vào nhóm mua bán: “Pass gấp máy ảnh, đàn guitar, giá rẻ.” Ngay dưới là một bài khác của Linh trong nhóm tìm việc.', scene:'citynight'},
   {w:'Mây', t:'(Nghĩ thầm) Linh… hồi giờ đăng toàn ảnh đi chơi mà.'},
   {w:'', t:'Mây gõ một tin hỏi thăm, rồi lại xóa. Mây chưa biết nói sao cho Linh khỏi ngại.'},
   {write:'Viết một câu nhắc chính mình lần tới khi bạn thấy mình thua kém người khác. So với chính bạn của năm ngoái, bạn đã đi được tới đâu?'},
-  {w:'', t:'Sáng hôm sau, Mây dán một tờ giấy nhớ lên góc màn hình. Mây chỉ viết cho mình đọc.'}]},
+  {w:'', t:'Sáng hôm sau, Mây dán một tờ giấy nhớ lên góc màn hình. Mây chỉ viết cho mình đọc.', scene:'office'}]},
 { title:'Ban công nhỏ', feel:'Tự chăm sóc mình', scene:'balcony', seed:null, gift:'Chậu trầu bà', steps:[
   {w:'', t:'Ngày nhận lương đầu tiên. Mây ngồi chia tiền: tiền phòng, tiền điện nước, tiền gửi về cho mẹ trả bớt khoản mười triệu. Còn lại một triệu hai cho hai mươi tám ngày.'},
   {w:'', t:'Tuần đó tăng ca liên tục. Quần áo chất trên ghế, mì gói xếp góc bàn. Chậu trầu bà mang từ quê lên vàng hết ba lá.'},
@@ -554,7 +594,7 @@ const CHAPTERS = [
     ['Không mua. Thấy có lỗi khi tiêu cho mình.','Con để dành là giỏi. Mà con coi lại cái cảm giác “có lỗi” đó. Lo cho mình đâu phải là tội.'],
     ['Đóng app, đi tưới chậu trầu bà trước đã.','Ừ, cái cây nó chờ con lâu rồi đó.']]},
   {w:'', t:'Sáng thứ Bảy, Mây tắt điện thoại ba mươi phút. Gom quần áo đi giặt. Cắt mấy lá vàng của chậu trầu bà, thay nước, đặt ra chỗ có nắng.'},
-  {w:'', t:'Mây nấu một nồi canh bí đỏ, kiểu bà hay nấu. Bày ra cái tô đàng hoàng, không ăn trong hộp nhựa. Ngồi ăn ngoài ban công, nhìn dây phơi đồ nhà đối diện bay phất phơ.'},
+  {w:'', t:'Mây nấu một nồi canh bí đỏ, kiểu bà hay nấu. Bày ra cái tô đàng hoàng, không ăn trong hộp nhựa. Ngồi ăn ngoài ban công, nhìn dây phơi đồ nhà đối diện bay phất phơ.', scene:'soup'},
   {w:'', t:'Bật lại điện thoại, Mây gọi video cho bà. Bà đang ngồi lặt rau ngoài hiên.'},
   {w:'Bà', t:'Ủa, nồi canh bí của ai mà nhìn ngon vậy? Con nấu hả? Giỏi dữ.'},
   {w:'Mây', t:'Có nồi canh thôi mà bà. Mà con thấy vui lắm. Lâu lắm rồi con mới ăn một bữa không nhìn điện thoại.'},
@@ -634,7 +674,7 @@ const CHAPTERS = [
     ['Con không còn sợ những ngày buồn nữa.','Buồn vẫn tới con à. Mà giờ con biết ngồi chờ nó qua, như ngồi chờ mưa dưới hiên.'],
     ['Con biết mở miệng nhờ người khác giúp.','Biết nhờ là biết mình không đi một mình. Cái đó quý hơn giỏi giang nhiều.'],
     ['Con thôi đòi mình phải hoàn hảo.','Ừ. Cây trong vườn có cây nào hoàn hảo đâu, mà cây nào cũng đẹp.']]},
-  {w:'', t:'Tối đó, Mây ngồi cạnh bà dưới đèn. Mây lấy hết can đảm, hỏi về cuốn sổ bìa xanh.', scene:'night'},
+  {w:'', t:'Tối đó, Mây ngồi cạnh bà dưới đèn. Mây lấy hết can đảm, hỏi về cuốn sổ bìa xanh.', scene:'notebook'},
   {w:'Bà', t:'À… con thấy rồi hả. Mấy chuyện vặt của bà thôi. Già rồi, viết ra cho đỡ quên.'},
   {w:'Mây', t:'Bà kể con nghe chuyện ông đi bà. Con muốn nghe.'},
   {w:'', t:'Bà kể. Chuyện ông chèo xuồng chở bà đi coi hát. Chuyện ông trồng khóm sen đầu tiên. Bà kể tới khuya, Mây ngồi nghe, không nhìn điện thoại lần nào. Điều thứ hai trong sổ.'},
@@ -649,7 +689,7 @@ const CHAPTERS = [
     ['','Trong vườn có mấy cây mọc cao mà thân gầy, như Mây những ngày gồng một mình. Bà đã cắm thêm cọc tre bên cạnh. “Cây nào cũng có lúc cần dựa, con.”'],
     ['','Trong vườn, mấy bụi cây mọc sát vào nhau, cành này đỡ cành kia, như những lần Mây chịu mở lời. Bà nói: “Biết nương nhau thì gió lớn cũng đứng được.”'],
     ['','Khu vườn của Mây lớn chậm hơn vườn nhà người ta, mà rễ bám sâu. Bà nói: “Cây biết nghỉ mùa đông thì mùa xuân mới có sức ra bông.”']]},
-  {w:'', t:'Sáng đó, Mây pha hai ly nước gừng, một cho bà, một cho mình. Mở trang trống đầu tiên. Ngoài vườn, nắng lên chậm rãi trên mấy lá sen.', scene:'homecoming'}]}
+  {w:'', t:'Sáng đó, Mây pha hai ly nước gừng, một cho bà, một cho mình. Mở trang trống đầu tiên. Ngoài vườn, nắng lên chậm rãi trên mấy lá sen.', scene:'morning'}]}
 ];
 
 /* ====== CẢNH ====== */
@@ -671,9 +711,10 @@ const SCENES = {
 SCENES.tetme = {...SCENES.tet, show:['tet','me']};
 SCENES.counsel = {...SCENES.balcony};
 SCENES.laptop = {...SCENES.rain}; SCENES.river = {...SCENES.dusk}; SCENES.sewing = {...SCENES.night}; SCENES.market = {...SCENES.dusk};
+SCENES.moon = {...SCENES.night}; SCENES.notebook = {...SCENES.night}; SCENES.bamboo = {...SCENES.noon}; SCENES.stranger = {...SCENES.bus}; SCENES.pantry = {...SCENES.office}; SCENES.soup = {...SCENES.balcony}; SCENES.morning = {...SCENES.homecoming}; SCENES.cover = {...SCENES.homecoming};
 /* Ảnh cảnh do Gemini vẽ (thư mục assets). Thiếu ảnh nào thì game tự dùng hình SVG vẽ tay ở trên. */
 const ART = {bad:{},pre:{}};
-['day','rain','dusk','night','noon','evening','tet','tetme','bus','office','balcony','citynight','cafe','counsel','homecoming','laptop','river','sewing','market'].forEach(k=>{ART[k]='assets/scene-'+k+'.jpg'});
+['day','rain','dusk','night','noon','evening','tet','tetme','bus','office','balcony','citynight','cafe','counsel','homecoming','laptop','river','sewing','market','moon','notebook','bamboo','stranger','pantry','soup','morning','cover'].forEach(k=>{ART[k]='assets/scene-'+k+'.jpg'});
 function preloadScene(k){if(!k||!ART[k]||ART.pre[k]||ART.bad[k])return;ART.pre[k]=1;const i=new Image();i.src=ART[k]}
 /* Chân dung cắt từ assets/char-sheet.jpg: [x, y] tâm khuôn mặt trong ảnh gốc 1344×756 */
 const FACE = {'Mây':[348,112],'Bà':[672,168],'Mẹ':[996,118]};
@@ -875,7 +916,7 @@ function paint(name){
   $('g-me').style.display=sh('me')?'':'none';
   $('rain').innerHTML=sh('rain')?rainG(80,820,460):'';
   const bg=$('bgimg'), f=ART[name];
-  if(f&&!ART.bad[name]){ART.pre[name]=1;bg.setAttribute('href',f);bg.style.display='';bg.onerror=()=>{ART.bad[name]=1;bg.style.display='none'}}else bg.style.display='none';
+  if(f&&!ART.bad[name]){ART.pre[name]=1;const was=bg.getAttribute('href');if(was!==f){if(was&&bg.style.display!=='none'){const o=$('bgold');o.setAttribute('href',was);o.style.display=''}bg.setAttribute('href',f);bg.classList.remove('in');void bg.getBoundingClientRect();bg.classList.add('in')}bg.style.display='';bg.onerror=()=>{ART.bad[name]=1;bg.style.display='none'}}else bg.style.display='none';
   BG.set(name);
 }
 
@@ -886,7 +927,7 @@ const BG=(()=>{
   let ctx=null, master=null, bufs=null, on=false, wanted='day';
   let active=null, activeName='', stopT=0, visT=0, hidden=document.hidden, armed=false;
 
-  const norm=n=>n==='laptop'?'rain':n==='river'||n==='market'?'dusk':n==='sewing'?'night':n==='tetme'?'tet':(n==='bus'||n==='office'||n==='citynight'||n==='cafe'||n==='counsel'?'calm':(n==='balcony'||n==='homecoming'?'day':(SCENES[n]||n==='calm'?n:'day')));
+  const norm=n=>n==='moon'||n==='notebook'?'night':n==='bamboo'?'noon':n==='stranger'||n==='pantry'?'calm':n==='soup'||n==='morning'||n==='cover'?'day':n==='laptop'?'rain':n==='river'||n==='market'?'dusk':n==='sewing'?'night':n==='tetme'?'tet':(n==='bus'||n==='office'||n==='citynight'||n==='cafe'||n==='counsel'?'calm':(n==='balcony'||n==='homecoming'?'day':(SCENES[n]||n==='calm'?n:'day')));
   const rnd=(a,b)=>a+Math.random()*(b-a);
 
   /* Cập nhật nút bật/tắt âm thanh trên header */
@@ -1272,7 +1313,7 @@ function renderStory(moveFocus){
   clearT();VOICE.stop();
   const box=$('box'),chip=$('chip');
   if(S.mode==='menu'){
-    paint('day');
+    paint('cover');
     chip.innerHTML='<b>Vườn Lòng</b>';
     if(!S.done.length)VOICE.play('chao');
     const chBtn=(c,i)=>{const ok=unlocked(i),d=S.done.includes(i);return `<button class="ch" data-ch="${i}" ${ok?'':'disabled'}><span class="n">${i+1}</span><div><b>${c.title}</b><span>${c.feel} · ${c.seed?'nhận '+c.gift.toLowerCase():'kỷ vật: '+c.gift.toLowerCase()}</span></div><em class="${ok?'':'lock'}">${d?'Đã đi qua':ok?'Bắt đầu':'Chưa mở'}</em></button>`};
@@ -1361,10 +1402,11 @@ function renderEnd(c,moveFocus){
   $('box').innerHTML=`<div class="bar"><i style="width:100%"></i></div>
   <p class="txt">${endMsg}</p>
   <div class="reward">${rewArt}<div>${rewTxt}</div></div>
-  <div class="acts"><button class="btn" id="e-g">Ra vườn xem</button>${last?'':`<button class="btn alt" id="e-n">${nextLabel}</button>`}<button class="link" id="e-m">Danh sách chương</button></div>
+  <div class="acts"><button class="btn" id="e-g">Ra vườn xem</button>${last?'':`<button class="btn alt" id="e-n">${nextLabel}</button>`}${last||isPart1End?'<button class="btn alt" id="e-c">Nhận thiệp</button>':''}<button class="link" id="e-m">Danh sách chương</button></div>
   <p class="note">${ch}</p>`;
   VOICE.play('het-'+S.ch);
   $('e-g').onclick=()=>show('garden');
+  if($('e-c'))$('e-c').onclick=openCard;
   if(!last)$('e-n').onclick=()=>{S.ch++;S.step=0;S.sub=null;S.mode='play';save();renderStory(true)};
   $('e-m').onclick=()=>{S.mode='menu';save();renderStory(true)};
   if(moveFocus)$('e-g').focus();
@@ -1553,7 +1595,51 @@ function start(data){
   sanitizeState();
   syncDay();
   BG.init();VOICE.init();
-  save();renderCTA();show(S.view||'story');
+  save();renderCTA();openIntro();
+}
+function openIntro(){
+  const el=$('intro'),rest=[document.querySelector('header'),document.querySelector('main')];
+  const mid=S.mode==='play'&&(S.step>0||S.ch>0||S.done.length), fresh=!mid&&!S.done.length;
+  $('in-go').textContent=mid?`Đi tiếp chương ${S.ch+1}`:fresh?'Bắt đầu':'Vào vườn';
+  $('in-list').hidden=!mid;
+  rest.forEach(x=>{if(x)x.inert=true});document.body.classList.add('has-intro');
+  const close=f=>{rest.forEach(x=>{if(x)x.inert=false});document.body.classList.remove('has-intro');el.classList.add('out');setTimeout(()=>el.remove(),700);f()};
+  $('in-go').onclick=()=>close(()=>{if(mid)show('story');else if(fresh){S.mode='play';S.ch=0;S.step=0;S.sub=null;show('story')}else show('garden')});
+  $('in-list').onclick=()=>close(()=>{S.mode='menu';show('story')});
+  $('in-help').onclick=()=>close(()=>show('help'));
+  $('in-go').focus({preventScroll:true});
+}
+
+/* ====== THIỆP LƯU LẠI ======  Không đưa nhật ký hay thông tin riêng vào thiệp */
+const LOI=['Mình từng gồng một mình.|Giờ mình biết dựa vào ai đó.','Mình đã dám mở lời.|Và có người ở lại nghe.','Mình đã cho phép mình nghỉ.|Vườn vẫn ở đó, chờ mình.'];
+const imgOf=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+async function makeCard(){
+  try{await Promise.all([document.fonts.load('600 80px Lora','Vườn'),document.fonts.load('italic 400 46px Lora','Mình')])}catch(e){}
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#fbf5e6';x.fillRect(0,0,W,H);
+  const bg=await imgOf('assets/scene-'+(S.done.length>=CHAPTERS.length?'cover':'moon')+'.jpg');
+  if(bg){const h=760,w=h*bg.naturalWidth/bg.naturalHeight;x.drawImage(bg,(W-w)/2+(S.done.length>=CHAPTERS.length?90:60),0,w,h);
+    const g=x.createLinearGradient(0,560,0,762);g.addColorStop(0,'rgba(251,245,230,0)');g.addColorStop(1,'#fbf5e6');x.fillStyle=g;x.fillRect(0,560,W,204)}
+  x.textAlign='center';x.fillStyle='#2f6b3f';x.font='600 84px Lora, Georgia, serif';x.fillText('Vườn Lòng',W/2,850);
+  const t=tone(),L=(t==null?'Mình đang đi cùng Mây,|từng chương một.':LOI[t]).split('|');
+  x.fillStyle='#2b3a30';x.font='italic 400 46px Lora, Georgia, serif';L.forEach((l,i)=>x.fillText(l,W/2,936+i*62));
+  const own=PLANTS.filter(p=>S.plants[p.id]!=null).slice(0,7),n=own.length,cw=Math.min(136,900/Math.max(1,n));
+  const im=await Promise.all(own.map(p=>imgOf(`assets/plant-${p.id}-4.png`)));
+  im.forEach((i,k)=>{if(!i)return;const m=Math.min(cw/i.naturalWidth,136/i.naturalHeight),w=i.naturalWidth*m,h=i.naturalHeight*m;x.drawImage(i,W/2-n*cw/2+k*cw+(cw-w)/2,1184-h,w,h)});
+  x.font='400 32px "Be Vietnam Pro", sans-serif';x.fillStyle='#5a6a5e';
+  x.fillText(`${n} loài cây · ${S.done.length}/${CHAPTERS.length} chương đã đi qua`,W/2,1244);
+  if(location.hostname.endsWith('github.io'))x.fillText((location.host+location.pathname).replace(/(index\.html)?$/,''),W/2,1294);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',.92));
+}
+async function openCard(){
+  openModal(`<h2 id="m-title">Tấm thiệp của bạn</h2><p id="cd-w">Đang vẽ thiệp…</p><img id="cd-i" alt="Thiệp Vườn Lòng với những cây bạn đã trồng" hidden><p class="note">Thiệp không có nhật ký hay thông tin riêng của bạn.</p><div class="acts"><a class="btn cd-b" id="cd-d" download="vuon-long.jpg" hidden>Lưu ảnh</a><button class="btn alt" id="cd-s" hidden>Chia sẻ</button><button class="link" id="cd-x">Đóng</button></div>`);
+  $('cd-x').onclick=()=>closeModal();
+  let b=null;try{b=await makeCard()}catch(e){}
+  const im=$('cd-i');if(!im)return;
+  if(!b){$('cd-w').textContent='Chưa vẽ được thiệp, bạn thử lại sau nhé.';return}
+  $('cd-w').remove();im.src=$('cd-d').href=URL.createObjectURL(b);im.hidden=false;$('cd-d').hidden=false;
+  const f=new File([b],'vuon-long.jpg',{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){$('cd-s').hidden=false;$('cd-s').onclick=()=>navigator.share({files:[f],title:'Vườn Lòng'}).catch(()=>{})}
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
