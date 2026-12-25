@@ -1,4 +1,4 @@
-const CACHE = 'vuonlong-v13';
+const CACHE = 'vuonlong-v17';
 
 const ASSETS = [
   'index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   'assets/scene-hospital.jpg',
   'assets/scene-sewing2.jpg',
   'assets/scene-rooftop.jpg',
+  'assets/scene-benbac.jpg','assets/scene-demkhuya.jpg','assets/scene-phonglinh.jpg',
   'assets/scene-day.jpg',
   'assets/scene-dusk.jpg',
   'assets/scene-evening.jpg',
@@ -108,6 +109,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Tiếng: Safari/iPhone xin từng khúc (Range) và chỉ phát khi nhận đúng mã 206
+  if (url.pathname.includes('/assets/ngu/')) return; // chuyện ngủ dài: để trình duyệt vừa tải vừa phát
   if (url.pathname.endsWith('.m4a')) { event.respondWith(audio(req, url)); return; }
 
   event.respondWith(

@@ -108,6 +108,11 @@ textarea:focus{border-color:var(--leaf2)}
 .act span{font-size:13px;color:var(--leaf);font-weight:700;white-space:nowrap}
 .act.got span{color:var(--mute);font-weight:400}
 .gstage{border-radius:20px;overflow:hidden}
+.tay{margin:4px 0 6px}.tay-v{display:block;width:100%;max-width:460px;height:auto;aspect-ratio:2/1;margin:0 auto;border-radius:16px;background:#eef3ea center/cover;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}canvas.tay-v{aspect-ratio:64/30}.tay-n{text-align:center;color:#5a6a5e;font-size:15px;margin:0 0 12px}.tay-n.txt{color:inherit;font-size:clamp(17px,2vw,19px)}
+.ke{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:0 0 18px}.ke button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:96px;padding:8px 4px;border-radius:14px;border:1px solid #d9d2bf;background:#fff;color:#1e2a22;font-size:13px;line-height:1.25}.ke svg{width:50px;height:50px}.ke .lock{background:transparent;color:#5a6a5e;border-style:dashed}.ke .lock b{font-size:26px;line-height:50px}.kv-o svg{width:120px;height:120px;display:block;margin:0 auto 6px}
+.tp{position:fixed;inset:0;z-index:400;background:#fbf5e6;color:#23402d;overflow:auto}.tp[hidden]{display:none}.tp img{display:block;width:100%;height:min(46vh,420px);object-fit:cover;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}.tp-c{max-width:520px;margin:0 auto;padding:6px 24px 32px;text-align:center}.tp h2{margin:0 0 12px;font-size:17px;font-weight:600;color:#2f6b3f}.tp .tp-t{margin:0 0 22px;font-family:Lora,Georgia,serif;font-size:clamp(23px,6vw,30px);line-height:1.45}.tp .acts{justify-content:center}.tp .note{color:#5a6a5e}
+.gui-c{border:1px solid #d9d2bf;border-radius:16px;overflow:hidden;background:#fffdf6}.gui-c img{display:block;width:100%;height:150px;object-fit:cover}.gui-c p{margin:0;padding:14px 16px;min-height:104px;font-family:Lora,Georgia,serif;font-size:19px;line-height:1.5;color:#1e2a22}.gui-d{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 12px}.gui-d button{min-height:44px}.gui-l{display:block;font-size:15px;margin:0 0 12px}.gui-l input{display:block;width:100%;box-sizing:border-box;min-height:48px;margin-top:6px;padding:10px 12px;border:1px solid #bdb59e;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:#1e2a22}
+.ngu{position:fixed;inset:0;z-index:90;background:#0b1118;color:#c9c2ae;overflow:auto;padding:max(24px,env(safe-area-inset-top)) 20px 32px}.ngu[hidden]{display:none}.ngu-t{max-width:460px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:12px;transition:opacity 2.5s}.ngu h2{margin:0;font-size:26px;color:#e2d9c0}.ngu p{margin:0;font-size:16px;line-height:1.55}.ngu button{min-height:52px;border-radius:14px;border:1px solid #33404c;background:#141d27;color:#d8cfb8;font:inherit;font-size:16px;padding:12px 16px;text-align:left;cursor:pointer}.ngu button b{display:block;font-size:18px;color:#ece3ca}.ngu .ngu-x{text-align:center}.ngu .ngu-n{display:flex;gap:10px}.ngu .ngu-n button{flex:1;text-align:center}.ngu.toi{background:#000;overflow:hidden;cursor:none}.ngu.toi .ngu-t{opacity:0;pointer-events:none}
 .gstage{position:relative}.gstage svg{display:block;width:100%;height:auto;position:relative}.gbg{position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;object-fit:cover}#garden .vec{display:none}#garden.ve .vec{display:block}
 .fly{animation:fly 3.6s ease-in-out infinite}@keyframes fly{50%{opacity:.1;transform:translate(6px,-9px)}}
 .loiba{background:var(--paper);color:#1e2a22;border-radius:18px;padding:14px 16px;margin:12px 0 0}.loiba h3{margin:0 0 6px;font-size:15px;color:#2f6b3f}.loiba p{margin:0;font-family:Lora,Georgia,serif;font-size:18px;line-height:1.55}.loiba button{margin-top:4px;min-height:44px;padding:0;color:#2f6b3f}
@@ -230,7 +235,7 @@ textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-grad
   <div class="in-c">
     <h2 id="in-h">Vườn Lòng</h2>
     <p class="in-s">Có những ngày mệt quá, mình chỉ muốn về nhà.</p>
-    <div class="in-a"><button class="btn" id="in-go">Bắt đầu</button><button class="in-l" id="in-list" hidden>Danh sách chương</button></div>
+    <div class="in-a"><button class="btn" id="in-go">Bắt đầu</button><button class="in-l" id="in-list" hidden>Danh sách chương</button><button class="in-l" id="in-im">Vào, tắt tiếng</button></div>
     <p class="in-n">Đeo tai nghe để nghe trọn câu chuyện. Khoảng 3–5 phút một chương.</p>
     <button class="in-l" id="in-help">Mình đang rất không ổn, cần người giúp ngay</button>
   </div>
@@ -347,6 +352,8 @@ textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-grad
       <div class="gstage"><img class="gbg" src="assets/scene-vuon.jpg" alt="" onerror="this.remove();document.getElementById('garden').classList.add('ve')"><svg id="garden" viewBox="0 0 800 450" role="group" aria-label="Khu vườn sau nhà với các luống cây"></svg>
         <p class="hint">Bấm vào một cây để tưới, mỗi lần tốn 1 giọt nước. Đi qua các chương để nhận thêm hạt giống.</p></div>
       <div class="loiba"><h3>Lời bà hôm nay</h3><p id="lb-t"></p><button class="link" id="lb-n">Nghe bà nói</button></div>
+      <div class="loiba"><h3>Bà gửi giùm</h3><p>Có ai lâu rồi chưa hỏi thăm? Lựa một câu, bà nói giùm cho.</p><button class="link" id="gui-mo">Lựa một câu để gửi</button></div>
+      <div class="loiba ngu-the"><h3>Đêm khó ngủ</h3><p>Nằm xuống, bà kể cho nghe một chuyện không có gì xảy ra hết.</p><button class="link" data-ngu>Nghe bà kể</button></div>
       <div class="plist" id="plist" aria-label="Danh sách cây trong vườn"></div>
     </div>
     <div class="gside">
@@ -364,6 +371,8 @@ textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-grad
         <button class="act" id="a-write" data-a="write">Viết nhật ký cảm xúc<span></span></button>
         <button class="act" id="a-thank" data-a="thank">Một điều biết ơn<span></span></button>
       </div>
+      <h3>Kệ kỷ vật</h3>
+      <div class="ke" id="ke"></div>
       <h3 id="jr-h" tabindex="-1">Nhật ký của bạn</h3>
       <div class="jtools" id="jtools" hidden></div>
       <div class="jr" id="jr"></div>
@@ -396,7 +405,7 @@ textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-grad
         <li><b>2</b>Nhận ra 2 mùi hương quanh bạn.</li>
         <li><b>1</b>Nói với mình một câu tử tế, ví dụ “Mình đang cố gắng, vậy là đủ.”</li>
       </ol>
-      <div class="acts" style="margin-top:14px"><button class="btn" id="h-breathe">Thở cùng bà 30 giây</button></div>
+      <div class="acts" style="margin-top:14px"><button class="btn" id="h-breathe">Thở cùng bà 30 giây</button><button class="btn alt" data-ngu>Đêm khó ngủ, nghe bà kể</button></div>
       <p class="note">Vườn Lòng là người bạn đồng hành, không thay thế bác sĩ hay nhà tham vấn tâm lý. Đi khám tâm lý cũng bình thường như đi khám khi bị sốt.</p>
     </div>
   </div>
@@ -406,6 +415,8 @@ textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-grad
 <footer>Mọi tiến độ và nhật ký chỉ lưu trong trình duyệt của bạn.</footer>
 
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="m-title" id="mbox"></div></div>
+<div class="tp" id="tp" role="dialog" aria-modal="true" aria-labelledby="tp-h" hidden></div>
+<div class="ngu" id="ngu" role="dialog" aria-modal="true" aria-label="Đêm khó ngủ" hidden></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -438,6 +449,7 @@ const CHAPTERS = [
   {w:'Mây', t:'Con sợ lắm bà. Con sợ người ta nghĩ con vô dụng. Mà con cũng sợ chính con nghĩ vậy.'},
   {w:'Bà', t:'Nỗi sợ nó hay nói lớn lúc nửa đêm. Đợi trời sáng, mình nghe lại coi nó nói có đúng không.'},
   {w:'', t:'Cuối cùng Mây chỉ sửa phần quan trọng nhất, gửi kèm một dòng: “Phần còn lại em gửi trước trưa mai.” Rồi Mây gập máy.'},
+  {vid:'tay-may', tay:'may', w:'', t:'Máy còn sáng một vệt ở mép. Bạn vuốt xuống, gập nó lại hẳn giùm Mây.', xong:'Đèn tắt. Trong phòng chỉ còn tiếng mưa.'},
   {w:'', t:'Lúc tắt đèn, Mây thấy bà ngồi bên ô cửa sổ, nắn nót viết gì đó vào một cuốn sổ bìa xanh đã sờn góc. Thấy Mây nhìn, bà gấp sổ lại, cười: “Chuyện của bà già, mai mốt kể.”'},
   {w:'Bà', t:'Ngủ đi con. Hạt sen nè, mai gieo ngoài vườn sau. Sen nó lớn từ dưới bùn lên, chẳng cần ai cho phép.'}]},
 { title:'Bến sông chiều', feel:'Cô đơn', scene:'dusk', seed:'tre', gift:'Mầm tre', steps:[
@@ -551,7 +563,7 @@ const CHAPTERS = [
   {write:'Viết một lời cảm ơn gửi chính mình vì đã đi qua năm vừa rồi. Nhớ một chuyện nhỏ bạn đã làm được.'},
   {w:'', t:'Giao thừa. Cành đào trước hiên nở bông đầu tiên. Bà ngồi giữa, mẹ một bên, Mây một bên. Không ai cần giỏi hơn ai.'},
   {w:'Bà', t:'Đào nở được là nhờ chịu lạnh cả mùa. Năm nay con chịu lạnh nhiều rồi. Năm tới mình nở từ từ.'}]},
-{ title:'Chuyến xe trở lại', feel:'Sợ hãi và lo lắng', scene:'bus', seed:null, gift:'Tấm vé xe', steps:[
+{ title:'Chuyến xe trở lại', feel:'Sợ hãi và lo lắng', scene:'bus', seed:null, gift:'Tấm vé xe', kv:['Mây','Tấm vé này ghi sai tên con, thành “Mai”. Con không sửa. Hôm đó, con cũng có chắc mình là ai đâu.'], steps:[
   {w:'', t:'Mùng tám Tết. Mây lên xe giường nằm trở lại Sài Gòn. Trong ba lô là hũ mắm bà làm, cuốn sổ nhỏ, và một lời hứa với chính mình: lần này đi chậm thôi.'},
   {w:'', t:'Xe vừa qua cầu Mỹ Thuận thì điện thoại báo email. Công ty mà Mây phỏng vấn trước Tết: “Rất tiếc, chúng tôi đã chọn ứng viên khác.”'},
   {w:'Mây', t:'(Nghĩ thầm) Mình lên làm gì nữa. Không việc, không tiền, phòng trọ còn đúng một tháng. Hay xuống xe ở trạm dừng, đón xe về lại…'},
@@ -561,13 +573,14 @@ const CHAPTERS = [
     ['Nhắm mắt, đếm hơi thở.','Ừ, đếm đi con. Một, hai, ba. Xe vẫn chạy, mà con thì đang ở đây.']]},
   {w:'Bà', t:'(Tin thoại) Bà nghe rồi. Rớt một chỗ thì còn chỗ khác. Mà con nghe bà nói nè: bà không muốn con về quê vì sợ. Con về vì nhớ thì cửa lúc nào cũng mở. Còn về vì sợ thì nỗi sợ nó theo con về luôn.'},
   {w:'', t:'Mây nghe đi nghe lại tin thoại. Tiếng bà rè rè, lẫn tiếng gà gáy phía sau.'},
+  {vid:'tay-kinh', tay:'lau', sau:'citynight', w:'', t:'Kính xe mờ hơi nước. Bạn lau giùm Mây một khoảng, coi ngoài đó có gì.', xong:'Ngoài kia còn mấy ô cửa sáng đèn. Đâu phải chỉ mình Mây chưa ngủ.'},
   {w:'', t:'Người phụ nữ giường bên cạnh, chừng bốn mươi, nãy giờ im lặng, chìa qua một bịch bánh pía.', scene:'stranger'},
   {w:'', t:'“Ăn đi con. Chị đi bán vé số trên đó mười năm rồi. Năm đầu chị khóc suốt, giờ thì chị có cái sạp nhỏ.” Chị cười, rồi quay lưng ngủ.'},
   {w:'Bà', t:'(Tin nhắn đến sau) Thở với bà ba hơi rồi ngủ nghe con. Sáng mai tới bến, việc đầu tiên là ăn một tô hủ tiếu nóng. Mấy chuyện kia để sau.'},
   {breathe:3},
   {w:'Mây', t:'(Trả lời bà) Dạ. Con sợ, mà con vẫn đi.'},
   {w:'', t:'Mây kẹp tấm vé xe vào cuốn sổ nhỏ. Ngoài cửa kính, đèn đường lướt qua từng vệt dài. Mây ngủ lúc nào không hay.'}]},
-{ title:'Ngày đầu đi làm', feel:'Áp lực và so sánh', scene:'office', seed:null, gift:'Tờ giấy nhớ', steps:[
+{ title:'Ngày đầu đi làm', feel:'Áp lực và so sánh', scene:'office', seed:null, gift:'Tờ giấy nhớ', kv:['Mây','Tờ giấy này rớt xuống ba lần rồi. Lần nào cũng có người dán lại giùm. Mãi sau con mới biết là Thảo.'], steps:[
   {w:'', t:'Ba tuần sau, Mây được nhận vào một công ty nhỏ, vị trí thiết kế tập sự. Lương thấp hơn chỗ cũ gần một nửa.'},
   {w:'', t:'Giờ nghỉ trưa, Mây lướt điện thoại. Bạn đại học khoe xe mới. Một đứa khác check-in ở Nhật. Mây tắt màn hình, úp xuống bàn.'},
   {w:'', t:'Buổi họp chiều, trưởng nhóm khen Thảo, cô bé mới hai mươi tuổi, trước cả phòng: “Thảo làm nhanh, ý tưởng sáng. Mấy bạn học hỏi nha.”'},
@@ -592,7 +605,7 @@ const CHAPTERS = [
   {w:'', t:'Mây gõ một tin hỏi thăm, rồi lại xóa. Mây chưa biết nói sao cho Linh khỏi ngại.'},
   {write:'Viết một câu nhắc chính mình lần tới khi bạn thấy mình thua kém người khác. So với chính bạn của năm ngoái, bạn đã đi được tới đâu?'},
   {w:'', t:'Sáng hôm sau, Mây dán một tờ giấy nhớ lên góc màn hình. Mây chỉ viết cho mình đọc.', scene:'office'}]},
-{ title:'Ban công nhỏ', feel:'Tự chăm sóc mình', scene:'balcony', seed:null, gift:'Chậu trầu bà', steps:[
+{ title:'Ban công nhỏ', feel:'Tự chăm sóc mình', scene:'balcony', seed:null, gift:'Chậu trầu bà', kv:['Bà','Trầu bà dễ sống lắm con. Quên nó vài bữa, nó cũng không giận. Nhớ lại thì tưới thôi.'], steps:[
   {w:'', t:'Ngày nhận lương đầu tiên. Mây ngồi chia tiền: tiền phòng, tiền điện nước, tiền gửi về cho mẹ trả bớt khoản mười triệu. Còn lại một triệu hai cho hai mươi tám ngày.'},
   {w:'', t:'Tuần đó tăng ca liên tục. Quần áo chất trên ghế, mì gói xếp góc bàn. Chậu trầu bà mang từ quê lên vàng hết ba lá.'},
   {w:'', t:'Mây mở ứng dụng mua sắm. Một cái đèn ngủ hình mặt trăng, ba trăm tám mươi nghìn. Mây bấm vào giỏ hàng, rồi thoát ra, rồi lại vào.'},
@@ -610,8 +623,9 @@ const CHAPTERS = [
   {w:'Mây', t:'(Nghĩ thầm) Khóm sen ông thích. Điều thứ ba trong cuốn sổ của bà.'},
   {w:'Bà', t:'Ngồi ngoài nắng thở với bà ba hơi rồi đi phơi đồ con.'},
   {breathe:3},
+  {vid:'tay-ao', tay:'gap', w:'', t:'Chiều, quần áo khô, còn thơm mùi nắng. Bạn gấp giùm Mây một cái áo. Méo cũng được.', xong:'Xong một cái. Còn mười một cái nữa. Mà thôi, bữa nay một cái là được rồi.'},
   {w:'', t:'Chậu trầu bà ngoài ban công rung nhẹ trong gió. Lá mới đang nhú ra, xanh non như chưa từng biết héo.'}]},
-{ title:'Đêm mất ngủ', feel:'Suy nghĩ quẩn', scene:'citynight', seed:null, gift:'Cuốn sổ nhỏ', steps:[
+{ title:'Đêm mất ngủ', feel:'Suy nghĩ quẩn', scene:'citynight', seed:null, gift:'Cuốn sổ nhỏ', kv:['Mây','Trang đầu con viết: hôm nay đã gội đầu. Hồi đó, vậy là nhiều lắm rồi.'], steps:[
   {w:'', t:'Thứ Năm. Mây gửi nhầm bản thiết kế cũ cho khách. Khách phàn nàn với sếp. Chiều đó Mây bị gọi vào phòng họp nhỏ.'},
   {w:'', t:'Sếp không la. Chỉ nói: “Lần sau em kiểm tra kỹ nha.” Nhưng cả buổi tối, câu đó cứ vang trong đầu Mây như tiếng còi.'},
   {w:'', t:'Một giờ sáng. Phòng tối. Mây nằm nhìn trần nhà.'},
@@ -641,7 +655,7 @@ const CHAPTERS = [
   {write:'Viết một điều nhỏ bạn đã làm được hôm nay. Chỉ một điều thôi, nhỏ cỡ nào cũng được.'},
   {w:'', t:'Chiều đó Mây ngồi ngoài ban công, viết dòng đầu tiên vào cuốn sổ mới. Rồi Mây gọi cho bà, kể hết. Bà nghe, không ngắt lời câu nào.', scene:'balcony'},
   {w:'Bà', t:'Con biết đi tìm người giúp, là con đang thương mình đúng cách rồi đó. Bà mừng.'}]},
-{ title:'Người bạn cũ', feel:'Kết nối và lắng nghe', scene:'cafe', seed:null, gift:'Tách trà hoa cúc', steps:[
+{ title:'Người bạn cũ', feel:'Kết nối và lắng nghe', scene:'cafe', seed:null, gift:'Tách trà hoa cúc', kv:['Linh','Tui vẫn nhớ ly trà bữa đó nha. Ngồi lâu tới nỗi chủ quán cho thêm dĩa hạt dưa.'], steps:[
   {w:'', t:'Linh nhắn: “Chiều mai đi cà phê hông?” Lần đầu tiên sau mấy tháng. Hai đứa hẹn ở quán nhỏ trong hẻm, chỗ hồi đại học hay ngồi ôn thi.'},
   {w:'', t:'Linh tới trễ mười phút, cười tươi như trong ảnh. Gọi trà hoa cúc. Kể chuyện Đà Lạt, chuyện mấy đứa bạn. Rồi tự nhiên im bặt giữa câu.'},
   {w:'Linh', t:'Thật ra… tui mất việc ba tháng rồi. Tui với anh Tùng cũng chia tay. Tui bán máy ảnh, bán đàn để trả tiền phòng. Tui không dám nói với ai hết.'},
@@ -659,6 +673,7 @@ const CHAPTERS = [
   {w:'Linh', t:'Bà khác hồi xưa ghê. Hồi xưa hai đứa mình gồng dữ lắm, gặp nhau toàn khoe.'},
   {w:'Mây', t:'Tui cũng đang không ổn nè. Tui đi gặp nhà tham vấn được hai buổi rồi. Hông có gì xấu hổ đâu.'},
   {w:'Linh', t:'Thiệt hả? Vậy… cho tui xin số chị đó được không?'},
+  {vid:'tay-tra', tay:'rot', w:'', t:'Ly trà của Linh nguội ngắt từ hồi nào. Bạn rót thêm trà nóng giùm Mây. Rót chậm thôi.', xong:'Linh ôm cái ly bằng hai tay. Một lúc lâu, không ai nói gì.'},
   {w:'', t:'Hai đứa ngồi tới lúc quán lên đèn. Không ai giải quyết được chuyện của ai. Nhưng lúc về, Linh ôm Mây một cái thật lâu.'},
   {w:'', t:'Về tới phòng, Mây thấy lòng nặng. Nghe chuyện buồn của người mình thương, mình cũng thấm mệt theo.', scene:'balcony'},
   {breathe:3},
@@ -668,7 +683,7 @@ const CHAPTERS = [
     ['“Ăn rồi. Mà con gọi chi vậy, có chuyện gì hả?”','(Mây bật cười.) “Hông có gì mẹ. Con nhớ mẹ thôi.” Mẹ im một lúc, rồi nói khẽ: “Ừ… mẹ cũng nhớ.”',''],
     ['“Mẹ mới đăng ký lớp may buổi tối ở phường đó con.”','(Mây suýt làm rơi điện thoại.) “Thiệt hả mẹ?” “Ừ. Học cho vui. Bà ngoại xúi đó.”','']]},
   {w:'', t:'Tối đó Linh nhắn: “Cảm ơn bà vì không bảo tui cố lên.” Mây đặt điện thoại xuống, thấy thành phố bớt rộng đi một chút.'}]},
-{ title:'Buổi sáng không cần vội', feel:'Trưởng thành và bình yên', scene:'homecoming', seed:null, gift:'Cuốn sổ bìa xanh', steps:[
+{ title:'Buổi sáng không cần vội', feel:'Trưởng thành và bình yên', scene:'homecoming', seed:null, gift:'Cuốn sổ bìa xanh', kv:['Bà','Chữ bà xấu hoắc hà. Vậy mà con cũng đọc ra hết. Ông hồi đó còn đọc không nổi.'], steps:[
   {w:'', t:'Gần một năm sau ngày cơn mưa đầu hạ. Mây xin nghỉ ba ngày, về quê. Không phải để trốn. Lần này về vì nhớ.'},
   {w:'', t:'Mây vẫn chưa giàu. Việc vẫn là việc tập sự, lương vừa đủ. Khoa đã có người yêu mới. Linh vẫn đang tìm việc. Nhưng Mây không còn giấu ai những ngày khó nữa.'},
   {w:'Bà', t:'Ơi, về rồi hả con! Vô đây, bà mới pha ấm trà. Coi vườn nè, cây của con lớn hết rồi.'},
@@ -697,7 +712,7 @@ const CHAPTERS = [
     ['','Trong vườn, mấy bụi cây mọc sát vào nhau, cành này đỡ cành kia, như những lần Mây chịu mở lời. Bà nói: “Biết nương nhau thì gió lớn cũng đứng được.”'],
     ['','Khu vườn của Mây lớn chậm hơn vườn nhà người ta, mà rễ bám sâu. Bà nói: “Cây biết nghỉ mùa đông thì mùa xuân mới có sức ra bông.”']]},
   {w:'', t:'Sáng đó, Mây pha hai ly nước gừng, một cho bà, một cho mình. Mở trang trống đầu tiên. Ngoài vườn, nắng lên chậm rãi trên mấy lá sen.', scene:'morning'}]},
-{ title:'Câu không đầu tiên', feel:'Ranh giới', scene:'office', seed:null, gift:'Viên sỏi chặn giấy', steps:[
+{ title:'Câu không đầu tiên', feel:'Ranh giới', scene:'office', seed:null, gift:'Viên sỏi chặn giấy', kv:['Mây','Con nhặt viên này ở bến sông nhà bà. Nhỏ xíu, mà nặng vừa đủ.'], steps:[
   {w:'', t:'Sau chuyến về quê, Mây viết vào trang trống của cuốn sổ bìa xanh: “Chủ nhật này đi coi sông Sài Gòn. Một mình. Ngồi tới chán thì về.”'},
   {w:'', t:'Thứ Hai, sếp giao thêm một bộ ảnh. Thứ Ba, anh Phát bàn bên gửi qua hai cái banner, kèm mặt cười. Thứ Tư, chị họ nhờ làm cái thiệp cưới, “có chút xíu à em”.'},
   {w:'Mây', t:'Dạ được. Dạ để em. Dạ, có gì đâu.'},
@@ -722,7 +737,7 @@ const CHAPTERS = [
   {w:'', t:'Chủ nhật tuần sau, Mây ngồi ở bến Bạch Đằng bốn mươi phút, ăn hết một bịch bánh tráng trộn. Anh Phát gọi nhỡ hai cuộc. Mây thấy hết, và để tới thứ Hai.', scene:'citynight'},
   {w:'', t:'Về phòng, Mây đặt viên sỏi lên xấp giấy trên bàn. Quạt thổi, mấy tờ giấy lật phật cả đêm. Mà không tờ nào bay đi.'}
 ]},
-{ title:'Ghế nhựa ngoài hành lang', feel:'Sợ mất người thân', scene:'citynight', seed:null, gift:'Khăn rằn của bà', steps:[
+{ title:'Ghế nhựa ngoài hành lang', feel:'Sợ mất người thân', scene:'citynight', seed:null, gift:'Khăn rằn của bà', kv:['Mẹ','Khăn này bà đội từ hồi mẹ còn nhỏ. Giặt hoài mà mùi dầu gió không ra. Thôi, khỏi ra.'], steps:[
   {w:'', t:'Chương này kể chuyện bà nằm viện. Bà không mất. Nếu hôm nay bạn không muốn nghe chuyện bệnh viện, cứ về danh sách chương và đi tiếp chương mười lăm, không sao hết.'},
   {w:'', t:'Mười một giờ đêm thứ Sáu, điện thoại reo. Mẹ gọi. Mẹ không bao giờ gọi giờ này.'},
   {w:'Mẹ', t:'Con… bà té ngoài sàn nước. Đang ở bệnh viện huyện. Bà tỉnh rồi. Con đừng có chạy xe máy về nghe chưa.'},
@@ -750,7 +765,7 @@ const CHAPTERS = [
   {w:'', t:'Hơn một tháng sau, Mây về thăm. Từ nay bà đi chậm, một tay chống gậy, một tay vịn vai Mây. Từ hiên ra ao sen có ba mươi bước, bà đứng nghỉ hai lần, lần nào cũng kể chuyện con gà mái.', scene:'homecoming'},
   {w:'', t:'Hôm Mây đi, bà gỡ cái khăn rằn trên cổ mình, quấn cho Mây. Khăn có mùi dầu gió, mùi khói bếp. Lên tới Sài Gòn, Mây chưa chịu giặt.'}
 ]},
-{ title:'Bàn trà trên sân thượng', feel:'Thuộc về', scene:'balcony', seed:null, gift:'Chiếc áo lệch tay', steps:[
+{ title:'Bàn trà trên sân thượng', feel:'Thuộc về', scene:'balcony', seed:null, gift:'Chiếc áo lệch tay', kv:['Mẹ','Cái áo thứ hai mẹ may, hai tay bằng nhau rồi. Mà con cứ đòi mặc cái đầu tiên.'], steps:[
   {w:'', t:'Tháng Chạp, mẹ lên Sài Gòn thăm phòng trọ của Mây. Lần đầu tiên. Mẹ leo ba tầng cầu thang, tay xách bao gạo, bịch khô, và một gói giấy báo buộc dây thun.'},
   {w:'Mẹ', t:'Phòng có chút xíu vầy hả? Rồi nắng ở đâu vô? Có nấu nướng gì không mà cái nồi mới tinh vậy?'},
   {w:'', t:'Trong gói giấy báo là một cái áo vải hoa. Mẹ may ở lớp buổi tối, hết sáu tuần. Mây mặc vô, giơ hai tay ra. Một tay áo dài tới cổ tay. Tay kia mới tới khuỷu là hết.', scene:'sewing2'},
@@ -780,6 +795,75 @@ const CHAPTERS = [
   {write:'Nếu có một chỗ để ngồi chung mà không cần nói gì, bạn sẽ mang theo món gì? Muốn thì viết thêm tên người ngồi cạnh. Ngồi một mình cũng được.'},
   {w:'', t:'Khuya, mẹ ngủ trước, nằm sát vô tường, chừa hơn nửa cái giường cho Mây. Mây mở cuốn sổ bìa xanh, ghi: “Tháng sau nhớ mua thêm một cái ly.”', scene:'sewing2'},
   {w:'', t:'Mây mặc luôn cái áo lệch tay đi ngủ. Một bên ấm tới cổ tay, một bên mát rượi. Mây ngủ một giấc tới sáng.'}
+]},
+{ title:'Tờ giấy báo đậu', feel:'Chuyện của mẹ', scene:'demkhuya', seed:null, gift:'Viên phấn may', kv:['Mẹ','Viên phấn đó mẹ có để quên đâu. Mẹ để lại đó.'], steps:[
+  {w:'', t:'Khuya, sau bữa trà trên sân thượng. Hai mẹ con nằm chung cái giường một mét hai. Mây hỏi nhỏ: “Mẹ ơi, hồi đó trường may ra sao hả mẹ?”'},
+  {w:'Mẹ', t:'Có biết ra sao đâu. Mẹ đâu có được vô. Mẹ chỉ đứng trong đó có một bữa, bữa đi thi.'},
+  {w:'Mẹ', t:'Bữa đó mẹ bận cái áo bông, ủi bằng bàn ủi than. Người mẹ toàn mùi khói. Ngồi kế mấy đứa ở tỉnh, mẹ không dám nhúc nhích luôn.'},
+  {w:'Mẹ', t:'Vậy mà đậu. Giấy báo về trúng bữa cậu Út con nóng sốt. Bà bồng cậu trên tay, ngó tờ giấy, nói: “Đậu hả con? Giỏi.” Rồi bà quay vô nấu cháo.'},
+  {w:'Mẹ', t:'Tối, ông lấy tờ lịch cũ, lật mặt sau, cộng tiền trọ, tiền ăn, tiền xe. Cộng xong ông xóa, rồi cộng lại. Cũng ra bao nhiêu đó.'},
+  {ask:'Mẹ ngừng một chút. Mây nói gì?', o:[
+    ['“Rồi không ai cho mẹ đi hả?”','Đâu có ai cấm. Nhà hồi đó ra sao, ai cũng biết. Cả nhà ngồi im. Ngồi một hồi, mẹ nói: thôi, con ở nhà.','Mẹ'],
+    ['“Mẹ có khóc không?”','Có chớ. Mà khóc ngoài sàn nước, xối nước ào ào cho khỏi ai nghe. Hết nửa lu nước, bà rầy mẹ quá trời.','Mẹ'],
+    ['Nằm xích lại gần mẹ.','(Mẹ kéo mền qua cho Mây.) Lạnh hả? Nằm yên đó, mẹ kể tiếp cho.','Mẹ']]},
+  {w:'Mẹ', t:'Cậu Út lượm được viên phấn may của mẹ, tưởng cục đường phèn, bỏ vô miệng nhai. Nhè ra trắng cả cằm. Cả nhà cười. Bữa đó mẹ cũng cười.'},
+  {w:'', t:'Mẹ với tay lấy cái bóp, rút ra một tờ giấy ố vàng. Hai mươi mấy năm rồi, mẹ vẫn đem theo.'},
+  {vid:'tay-giay', tay:'giay', w:'', t:'Mây coi xong, đưa lại cho mẹ. Bạn gấp tờ giấy giùm mẹ, theo mấy nếp cũ.', xong:'Tờ giấy nhỏ lại, vừa lòng bàn tay. Mấy nếp gấp mềm như vải.'},
+  {ask:'Mẹ cất tờ giấy vô bóp. Mây muốn hỏi gì?', o:[
+    ['“Mẹ có giận bà không?”','Có. Giận lâu lắm. Giờ cũng còn chút chút. Mà bữa bà nằm viện, bà nắm tay mẹ, bà nói: hồi đó má biết con khóc.','Mẹ'],
+    ['“Sao mẹ không kể con nghe sớm?”','Mẹ sợ con nghe rồi thấy mắc nợ. Nợ gì đâu. Chuyện hồi đó của mẹ mà.','Mẹ'],
+    ['“Giờ tối nào cũng đi lớp may, mẹ vui không?”','Vui. Mà đau lưng. Vừa vui vừa đau lưng, cũng được.','Mẹ']]},
+  {w:'Mẹ', t:'Bữa đầu ở lớp may ngoài phường, cô biểu ai cũng viết tên lên hộp phấn. Mẹ cầm cây viết mà đứng hình. Lâu quá rồi, mẹ đâu có viết tên mình.'},
+  {breathe:3},
+  {write:'Có điều gì bạn từng muốn học, muốn làm, rồi để đó? Viết tên nó ra thôi, hoặc để trống cũng được.'},
+  {w:'', t:'Mây định nói một câu gì đó cho hay. Nhưng mẹ ngủ mất rồi, ngón tay còn móc hờ vô lai áo Mây.'},
+  {w:'', t:'Sáng ra, mẹ đã đi chuyến xe sớm. Trên bàn có một viên phấn may màu trắng, mòn một góc, đè lên một mẩu giấy nhỏ: “Mẹ để quên. Khỏi gửi.”', scene:'sewing2'}
+]},
+{ title:'Ba tấm hình', feel:'Chuyện của Linh', scene:'citynight', seed:null, gift:'Miếng gảy đàn', kv:['Linh','Khi nào tui mua lại được cây đàn, bà trả tui miếng gảy nghen. Mà không thì thôi, bà giữ luôn đi.'], steps:[
+  {w:'', t:'Bữa trà tháng sau, Thảo về trước. Trên sân thượng còn Mây với Linh. Linh lướt điện thoại, rồi tự nhiên bật cười.'},
+  {w:'Linh', t:'Bà nhớ tấm này hông? Chảo bánh mì, nắng đẹp, tui ghi “sáng nay chill”. Để tui kể bà nghe tấm này chụp sao.', scene:'phonglinh'},
+  {w:'Linh', t:'Bánh mì của hôm qua. Chảo mượn của phòng bên. Còn nắng là cái đèn kẹp bàn. Cửa sổ phòng tui ngó ra bức tường, làm gì có nắng.'},
+  {w:'Linh', t:'Chụp hai mươi phút, chỉnh màu mười phút. Xong, bánh mì nguội ngắt. Tui vừa ăn vừa coi ai thả tim.'},
+  {ask:'Linh cười, mà mắt không cười. Mây nói gì?', o:[
+    ['“Tui có thả tim tấm đó.”','Tui nhớ chớ. Bữa đó bà thả sớm nhất. Thấy tên bà, tui ăn hết ổ bánh mì luôn.','Linh'],
+    ['“Sao lúc đó bà không gọi tui?”','Gọi rồi nói gì? Nói tui đang ăn bánh mì nguội hả? Nghe nó nhỏ xíu, kể ra kỳ lắm.','Linh'],
+    ['Cầm điện thoại, coi kỹ tấm hình.','Thấy góc này hông? Cái áo phơi lọt vô hình đó. Áo đi phỏng vấn. Giặt hoài, có một cái hà.','Linh']]},
+  {w:'Linh', t:'Tấm thứ hai nè, ngồi quán máy lạnh, ghi “bận rộn”. Thiệt ra tui kêu ly rẻ nhất, ngồi từ tám giờ sáng tới bốn giờ chiều, gửi mười một cái đơn xin việc.'},
+  {w:'Linh', t:'Mẹ tui gọi, tui nói con đang họp. Đúng lúc đó, có ông bán bánh giò đi ngang, rao một tiếng thấu trời. Mẹ hỏi: “Công ty con bán bánh giò hả?”'},
+  {w:'Linh', t:'Tui nói dạ, công ty thực phẩm. Mẹ tin luôn. Tháng sau mẹ còn hỏi bánh giò bên con bán được không.'},
+  {ask:'Mây cười sặc trà. Rồi hai đứa cùng im. Mây làm gì?', o:[
+    ['Hỏi: “Giờ mẹ bà biết chưa?”','Biết rồi. Tháng trước tui nói thiệt. Mẹ im một hồi, rồi hỏi: vậy bữa đó con có mua cái bánh giò nào ăn không?','Linh'],
+    ['Hỏi: “Lúc đó bà sợ nhất cái gì?”','Sợ người ta hỏi rồi tui không biết nói sao. Mà bữa nào hông ai hỏi, tui cũng quạu.','Linh'],
+    ['Không hỏi. Châm thêm trà.','Ừ. Ngồi vầy là được rồi.','Linh']]},
+  {breathe:3},
+  {w:'Linh', t:'Tấm thứ ba tui chưa đăng. Chụp y chang cái phòng. Tô mì gói, cái áo phơi, nguyên cái bồn chén chưa rửa. Không chỉnh gì hết.'},
+  {vid:'tay-den', tay:'den', w:'', t:'Bóng đèn sân thượng hư, nên Linh đem theo cái đèn kẹp bàn, cục “nắng” hồi nãy đó. Khuya rồi, bạn kéo dây tắt giùm hai đứa.', xong:'Đèn tắt. Thành phố ở dưới còn sáng, đủ để thấy mặt nhau.', scene:'citynight'},
+  {write:'Có chuyện gì bạn hay nói “tui ổn” cho qua? Muốn thì viết một dòng, hoặc để trống cũng được.'},
+  {w:'Linh', t:'Nè, cho bà. Miếng gảy đàn. Đàn bán rồi, còn mỗi miếng này kẹt hoài trong túi quần.'},
+  {w:'', t:'Khuya đó, Linh gửi tấm hình thứ ba, chỉ gửi cho Mây. Kèm ba chữ: “Đói quá bà.” Mây nhắn lại: “Mai qua tui ăn cơm.”'}
+]},
+{ title:'Chuyến bắc cuối ngày', feel:'Chuyện của bà và ông', scene:'moon', seed:null, gift:'Tấm vé qua bắc', kv:['Bà','Vé đó hết xài được rồi, bến còn đâu nữa. Mà con cứ giữ. Lỡ nhớ ai thì có cái mà cầm.'], steps:[
+  {w:'', t:'Chuyện này có nhắc tới ông, người đã mất. Một đêm trăng, Mây về thăm. Bà ngồi ngoài hiên, Mây bóp chân cho bà. Tự nhiên bà kể.'},
+  {w:'Bà', t:'Hồi đó chưa có cầu, qua sông phải đi bắc. Bà gánh bánh ít lên bắc bán, từ chuyến đầu tới chuyến chót. Cái đòn gánh mòn đúng chỗ vai bà luôn.', scene:'benbac'},
+  {vid:'tay-banh', tay:'banh', w:'Bà', t:'Bánh ít gói lá chuối nè. Con phụ bà gói một cái coi. Gấp ba cái là xong.', xong:'Cái bánh hơi méo. Bà nói méo thì để nhà ăn.'},
+  {w:'Bà', t:'Có ông kia mua một cái bánh, đứng ăn ngay trước gánh. Bà nói: ông né ra giùm, che hết trơn rồi ai thấy mà mua. Ổng né qua một bước, rồi ăn tiếp.'},
+  {w:'Bà', t:'Bữa sau ổng lại mua, cũng một cái. Bà hỏi sao không mua hai cái luôn. Ổng nói: mua hai cái thì mai lấy cớ gì mà ra.'},
+  {ask:'Mây cười khúc khích. Mây hỏi gì?', o:[
+    ['“Rồi bà có thương ông liền không?”','Đâu có. Bà thấy ổng lãng xẹt. Mà bữa nào ổng không ra, bà cứ ngó lên bờ hoài. Chắc tại quen mặt.'],
+    ['“Mặt ông hồi đó ra sao hả bà?”','Bà nhớ đôi dép thôi. Dép dính bùn tùm lum, tại chạy cho kịp chuyến chót. Sau này bà mới biết, ổng có công chuyện gì bên kia sông đâu.'],
+    ['“Ông có nói thương bà không?”','Nói hồi nào đâu. Bữa đó ổng xách giùm bà đôi thúng, rồi quen tay, xách tới già.']]},
+  {w:'Bà', t:'Có lần sóng lớn, bắc chòng chành, bà níu đại tay người đứng kế. Níu xong nhìn lên, té ra cái cột sắt. Ổng đứng đằng sau cười muốn xỉu.'},
+  {w:'', t:'Bà cười một mình một hồi. Rồi bà thôi cười, lấy vạt khăn chấm khóe mắt. Dế kêu ran ngoài bụi chuối.', scene:'moon'},
+  {w:'Bà', t:'Ông mất rồi, có bữa bà qua bên kia sông ăn giỗ. Lần đầu bà đi một mình. Tới chỗ mua vé, bà nói quen miệng: cho hai vé.'},
+  {w:'Bà', t:'Người ta xé rồi, bà cầm luôn. Bà nhét hai cái vé vô túi áo, đứng ngó nước tới khi bắc cập bờ.'},
+  {ask:'Mây nắm bàn chân bà trong tay. Mây làm gì?', o:[
+    ['Hỏi: “Bà còn nhớ ông nhiều không?”','Nhớ chớ. Bữa nào nấu canh chua bà cũng nhớ. Ổng ăn chua dữ lắm, ăn mà nhăn mặt, nhăn mà cứ ăn.'],
+    ['Hỏi: “Rồi bà làm sao cho qua?”','Bà đâu có biết. Bà đi chợ, nấu cơm, cho gà ăn. Bữa nào mệt quá thì nằm. Giờ cũng vậy thôi con.'],
+    ['Không nói gì. Bóp chân cho bà tiếp.','Ừ, chỗ đó đó con. Mạnh tay chút.']]},
+  {breathe:3},
+  {write:'Có ai mà bạn hay nhớ tới, trong mấy chuyện rất thường không? Khỏi cần viết cũng được. Mình ngồi ngó trăng một chút.'},
+  {w:'Bà', t:'Giờ có cầu rồi, xe chạy cái vèo, khỏe re. Mà bữa nào đi ngang, bà cũng ngó xuống, coi cái bến cũ còn không.'},
+  {w:'', t:'Trước khi vô ngủ, bà đưa cho Mây một tấm vé nhỏ, giấy mỏng tang, mực tím phai gần hết. Tấm còn lại, bà để trong túi áo bà ba.'}
 ]}
 ];
 
@@ -802,10 +886,10 @@ const SCENES = {
 SCENES.tetme = {...SCENES.tet, show:['tet','me']};
 SCENES.counsel = {...SCENES.balcony};
 SCENES.laptop = {...SCENES.rain}; SCENES.river = {...SCENES.dusk}; SCENES.sewing = {...SCENES.night}; SCENES.market = {...SCENES.dusk};
-SCENES.moon = {...SCENES.night}; SCENES.notebook = {...SCENES.night}; SCENES.bamboo = {...SCENES.noon}; SCENES.stranger = {...SCENES.bus}; SCENES.pantry = {...SCENES.office}; SCENES.soup = {...SCENES.balcony}; SCENES.morning = {...SCENES.homecoming}; SCENES.cover = {...SCENES.homecoming}; SCENES.hospital = {...SCENES.counsel}; SCENES.sewing2 = {...SCENES.balcony}; SCENES.rooftop = {...SCENES.dusk};
+SCENES.moon = {...SCENES.night}; SCENES.notebook = {...SCENES.night}; SCENES.bamboo = {...SCENES.noon}; SCENES.stranger = {...SCENES.bus}; SCENES.pantry = {...SCENES.office}; SCENES.soup = {...SCENES.balcony}; SCENES.morning = {...SCENES.homecoming}; SCENES.cover = {...SCENES.homecoming}; SCENES.hospital = {...SCENES.counsel}; SCENES.sewing2 = {...SCENES.balcony}; SCENES.rooftop = {...SCENES.dusk}; SCENES.benbac = {...SCENES.dusk}; SCENES.demkhuya = {...SCENES.night}; SCENES.phonglinh = {...SCENES.counsel};
 /* Ảnh cảnh do Gemini vẽ (thư mục assets). Thiếu ảnh nào thì game tự dùng hình SVG vẽ tay ở trên. */
 const ART = {bad:{},pre:{}};
-['day','rain','dusk','night','noon','evening','tet','tetme','bus','office','balcony','citynight','cafe','counsel','homecoming','laptop','river','sewing','market','moon','notebook','bamboo','stranger','pantry','soup','morning','cover','hospital','sewing2','rooftop'].forEach(k=>{ART[k]='assets/scene-'+k+'.jpg'});
+['day','rain','dusk','night','noon','evening','tet','tetme','bus','office','balcony','citynight','cafe','counsel','homecoming','laptop','river','sewing','market','moon','notebook','bamboo','stranger','pantry','soup','morning','cover','hospital','sewing2','rooftop','benbac','demkhuya','phonglinh'].forEach(k=>{ART[k]='assets/scene-'+k+'.jpg'});
 function preloadScene(k){if(!k||!ART[k]||ART.pre[k]||ART.bad[k])return;ART.pre[k]=1;const i=new Image();i.src=ART[k]}
 /* Chân dung cắt từ assets/char-sheet.jpg: [x, y] tâm khuôn mặt trong ảnh gốc 1344×756 */
 const FACE = {'Mây':[348,112],'Bà':[672,168],'Mẹ':[996,118]};
@@ -1035,7 +1119,7 @@ const BG=(()=>{
   let ctx=null, master=null, bufs=null, on=false, wanted='day';
   let active=null, activeName='', stopT=0, visT=0, hidden=document.hidden, armed=false;
 
-  const norm=n=>n==='hospital'?'calm':n==='sewing2'?'day':n==='rooftop'?'dusk':n==='moon'||n==='notebook'?'night':n==='bamboo'?'noon':n==='stranger'||n==='pantry'?'calm':n==='soup'||n==='morning'||n==='cover'?'day':n==='laptop'?'rain':n==='river'||n==='market'?'dusk':n==='sewing'?'night':n==='tetme'?'tet':(n==='bus'||n==='office'||n==='citynight'||n==='cafe'||n==='counsel'?'calm':(n==='balcony'||n==='homecoming'?'day':(SCENES[n]||n==='calm'?n:'day')));
+  const norm=n=>n==='hospital'||n==='phonglinh'?'calm':n==='benbac'?'dusk':n==='demkhuya'?'night':n==='sewing2'?'day':n==='rooftop'?'dusk':n==='moon'||n==='notebook'?'night':n==='bamboo'?'noon':n==='stranger'||n==='pantry'?'calm':n==='soup'||n==='morning'||n==='cover'?'day':n==='laptop'?'rain':n==='river'||n==='market'?'dusk':n==='sewing'?'night':n==='tetme'?'tet':(n==='bus'||n==='office'||n==='citynight'||n==='cafe'||n==='counsel'?'calm':(n==='balcony'||n==='homecoming'?'day':(SCENES[n]||n==='calm'?n:'day')));
   const rnd=(a,b)=>a+Math.random()*(b-a);
 
   /* Nhạc Gemini viết: bản ngày và bản đêm, phát qua cùng nút Âm thanh */
@@ -1408,7 +1492,7 @@ function breath(host,cycles,done){
 }
 
 /* ====== CÂU CHUYỆN ====== */
-const unlocked=i=>i===0||S.done.includes(i-1)||(i===14&&S.done.includes(12)); // chương bệnh viện được phép bỏ qua
+const unlocked=i=>i>14?S.done.includes(14):i===0||S.done.includes(i-1)||(i===14&&S.done.includes(12)); // chương bệnh viện được phép bỏ qua
 const spk=w=>`<div class="spk">${face(w)}<span class="${whoCls(w)}">${w}</span></div>`;
 const whoCls=w=>w==='Bà'?'who':w==='Mây'?'who m':w==='Mẹ'?'who me':'who o';
 function sceneFor(c,step){let sc=c.scene;for(let i=0;i<=Math.min(step,c.steps.length-1);i++)if(c.steps[i].scene)sc=c.steps[i].scene;return sc}
@@ -1424,6 +1508,9 @@ function giftSvg(i){
     13:'<rect x="14" y="14" width="44" height="38" rx="2" fill="#fbf8ef" stroke="#33423a" stroke-width="2.2"/><path d="M14 23H58M14 33H58M14 43H58M25 14V52M36 14V52M47 14V52" stroke="#33423a" stroke-width="3.6"/><path d="M18 52V60M26 52V60M34 52V60M42 52V60M50 52V60" stroke="#33423a" stroke-width="2.2" stroke-linecap="round"/>',
     14:'<path d="M26 16 L8 26 L4 50 L12 52 L20 34 V60 H52 V34 L58 38 L64 30 L46 16 C42 22 30 22 26 16Z" fill="#f6d9d2" stroke="#b5776a" stroke-width="2.3" stroke-linejoin="round"/><g fill="#d9705f"><circle cx="29" cy="32" r="2.4"/><circle cx="43" cy="34" r="2.4"/><circle cx="35" cy="44" r="2.4"/><circle cx="27" cy="53" r="2.4"/><circle cx="45" cy="52" r="2.4"/><circle cx="11" cy="40" r="2"/></g>'
   };
+  icons[15]='<path d="M12 46L38 18L60 40L34 54Z" fill="#fffdf6" stroke="#b9ad93" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 54L60 40V46L34 60L12 52V46Z" fill="#e6dec9" stroke="#b9ad93" stroke-width="2.5" stroke-linejoin="round"/>';
+  icons[16]='<path d="M36 60C26 48 14 34 16 22C18 12 54 12 56 22C58 34 46 48 36 60Z" fill="#c98a4a" stroke="#8a5a2b" stroke-width="2.5"/><path d="M24 24C30 20 42 20 48 24" fill="none" stroke="#e8b880" stroke-width="3" stroke-linecap="round"/>';
+  icons[17]='<g transform="rotate(-8 36 36)"><path d="M10 24H62V32A4 4 0 0 0 62 40V48H10V40A4 4 0 0 0 10 32Z" fill="#f3e6c4" stroke="#8a6a48" stroke-width="2.3"/><path d="M46 25V47" stroke="#8a6a48" stroke-width="1.8" stroke-dasharray="3 3"/><path d="M16 40C20 36 24 44 28 40C32 36 36 44 40 40" fill="none" stroke="#7d6aa8" stroke-width="2.3" stroke-linecap="round"/><path d="M18 31H36" stroke="#b9a9d4" stroke-width="2.3" stroke-linecap="round"/></g>';
   return `<svg viewBox="0 0 72 72" aria-hidden="true">${icons[i]||'<circle cx="36" cy="36" r="22" fill="#dbead7" stroke="#2f6b3f" stroke-width="2.5"/>'}</svg>`;
 }
 
@@ -1438,6 +1525,55 @@ function lineOf(ch,k){
   if(st.nho){const p=st.nho==='ket'?tone():S.pick[st.nho],v=p!=null&&st.v[p];if(v)return {w:v[0],t:v[1],id:id+'-v'+p}}
   return st.t?{w:st.w,t:st.t,id}:null;
 }
+/* ====== CHẠM TAY ======  Bước nhỏ làm bằng tay, lúc nào cũng bấm Tiếp tục để bỏ qua được */
+const TAY={
+  giay:{nhan:'Vuốt để gấp giấy',n:4,ve:k=>{const w=[180,180,90,90][k],h=[120,62,62,34][k],x=150-w/2,y=78-h/2;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#efdfb6" stroke="#b89b62" stroke-width="2.5"/>${k===0?'<path d="M60 78H240M150 18V138" stroke="#d3bb85" stroke-width="2"/><path d="M84 42H150M84 56H206M84 98H198M84 112H176" stroke="#c4a973" stroke-width="3" stroke-linecap="round"/>':k<3?`<path d="M${x} ${y+h/2}H${x+w}" stroke="#d3bb85" stroke-width="2"/>`:''}`}},
+  den:{nhan:'Vuốt xuống để kéo dây tắt đèn',n:2,ve:k=>`<rect width="300" height="150" fill="${k?'#1d2b3c':'#f6ecd0'}"/>${k?'<g fill="#ffd98a"><circle cx="40" cy="104" r="2.5"/><circle cx="66" cy="116" r="2"/><circle cx="232" cy="110" r="2.5"/><circle cx="258" cy="98" r="2"/><circle cx="210" cy="122" r="2"/></g>':'<path d="M118 66L70 150H230L182 66Z" fill="#ffe08a" opacity=".75"/>'}<path d="M150 0V30" stroke="#5a6a5e" stroke-width="5"/><path d="M150 28C128 28 118 48 116 66H184C182 48 172 28 150 28Z" fill="${k?'#3a4a44':'#4f7a63'}"/><path d="M172 66V${k?104:92}" stroke="${k?'#8b98a5':'#8a6a48'}" stroke-width="2.5"/><circle cx="172" cy="${k?108:96}" r="5" fill="${k?'#8b98a5':'#8a6a48'}"/>`},
+  banh:{nhan:'Vuốt để gấp lá chuối',n:4,ve:k=>`${k<3?'<path d="M150 14L286 78L150 142L14 78Z" fill="#6aa858" stroke="#3f7a3a" stroke-width="2.5"/><path d="M14 78H286" stroke="#8cc276" stroke-width="3"/>':''}${k===0?'<ellipse cx="150" cy="78" rx="34" ry="22" fill="#fbf4dc" stroke="#d6c795" stroke-width="2.5"/>':''}${k===1?'<path d="M14 78L150 142V40Z" fill="#7db868" stroke="#3f7a3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M150 56A34 22 0 0 1 150 100Z" fill="#fbf4dc" stroke="#d6c795" stroke-width="2.5"/>':''}${k===2?'<path d="M100 40H200V116H100Z" fill="#7db868" stroke="#3f7a3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M150 40V116" stroke="#3f7a3a" stroke-width="2.5"/>':''}${k===3?'<path d="M96 122L150 34L204 122Z" fill="#5f9c4f" stroke="#3f7a3a" stroke-width="3" stroke-linejoin="round"/><path d="M150 34V122M112 96H188" stroke="#f0e2b0" stroke-width="3"/>':''}`},
+  may:{nhan:'Vuốt xuống để gập máy',n:4,ve:k=>{const h=[92,64,34,5][Math.min(k,3)];
+    return `<rect x="70" y="${116-h}" width="160" height="${h}" rx="6" fill="#33423a"/>${h>20?`<rect x="78" y="${122-h}" width="144" height="${h-12}" rx="3" fill="#cfe3ee"/><path d="M90 ${116-h*.62}H170M90 ${116-h*.42}H200" stroke="#8fb0c2" stroke-width="4" stroke-linecap="round"/>`:''}<path d="M58 116H242L252 130H48Z" fill="#5a6a5e"/>`}},
+  gap:{nhan:'Vuốt để gấp áo',n:4,ve:k=>{const a='fill="#b9d3e6" stroke="#5f87a3" stroke-width="2.5" stroke-linejoin="round"';
+    if(k===0)return `<path ${a} d="M120 22L60 48L72 84L104 72V140H196V72L228 84L240 48L180 22C168 36 132 36 120 22Z"/>`;
+    if(k===1)return `<path ${a} d="M120 22L104 32V140H196V72L228 84L240 48L180 22C168 36 132 36 120 22Z"/><path ${a} d="M104 38L142 58L136 92L104 80Z"/>`;
+    if(k===2)return `<path ${a} d="M120 22L104 32V140H196V32L180 22C168 36 132 36 120 22Z"/><path ${a} d="M104 38L142 58L136 92L104 80Z"/><path ${a} d="M196 38L158 58L164 92L196 80Z"/>`;
+    return `<path ${a} d="M104 70H196V128H104Z"/><path d="M104 99H196" stroke="#5f87a3" stroke-width="2"/><path ${a} d="M132 70C138 82 162 82 168 70Z"/>`}}
+};
+function tayLam(host,st,vid){
+  const loai=st.tay,cap=document.createElement('p');cap.className='tay-n';let xong=false;
+  const het=()=>{if(xong)return;xong=true;host.classList.add('xong');cap.className='tay-n txt';cap.textContent=st.xong;VOICE.play(vid+'-x');const g=$('go');if(g)g.focus({preventScroll:true})};
+  const vung=(html,nhan)=>{host.innerHTML=html;const v=host.firstElementChild;v.setAttribute('role','button');v.tabIndex=0;v.setAttribute('aria-label',nhan);cap.textContent=nhan;host.after(cap);return v};
+  if(loai==='lau'){
+    const cv=vung('<canvas class="tay-v" width="640" height="300"></canvas>','Lấy ngón tay lau kính'),x=cv.getContext('2d');
+    cv.style.backgroundImage=`url(assets/scene-${st.sau}.jpg)`;
+    const g=x.createLinearGradient(0,0,0,300);g.addColorStop(0,'#c3d0d6');g.addColorStop(1,'#9fb0b8');x.fillStyle=g;x.fillRect(0,0,640,300);
+    x.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<90;i++){x.beginPath();x.arc((i*197)%640,(i*113)%300,2+(i*7)%5,0,7);x.fill()}
+    const o=new Uint8Array(160);let mo=0,p=null;
+    const di=e=>{if(!p||xong)return;const r=cv.getBoundingClientRect(),q=[(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*300/r.height];
+      x.globalCompositeOperation='destination-out';x.lineWidth=74;x.lineCap='round';x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0]+.1,q[1]);x.stroke();
+      for(let t=0;t<=1;t+=.25){const cx=p[0]+(q[0]-p[0])*t,cy=p[1]+(q[1]-p[1])*t;for(let i=0;i<160;i++)if(!o[i]&&Math.hypot((i%16)*40+20-cx,(i/16|0)*30+15-cy)<44){o[i]=1;mo++}}
+      p=q;if(mo>80)sach()};
+    const sach=()=>{let k=0;const f=()=>{x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.12)';x.fillRect(0,0,640,300);if(++k<24)timers.push(setTimeout(f,40));else x.clearRect(0,0,640,300)};f();het()};
+    cv.onpointerdown=e=>{cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);const r=cv.getBoundingClientRect();p=[(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*300/r.height];di(e)};
+    cv.onpointermove=di;cv.onpointerup=cv.onpointercancel=()=>{p=null};
+    cv.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!xong){e.preventDefault();sach()}};
+  }else if(loai==='rot'){
+    const v=vung(`<svg class="tay-v" viewBox="0 0 300 150"><defs><clipPath id="ly"><path d="M112 70H188L180 126C178 134 122 134 120 126Z"/></clipPath></defs><g id="binh" style="transition:transform .5s;transform-origin:70px 40px"><path d="M30 34H86L92 62C92 74 24 74 24 62Z" fill="#8a6a48"/><path d="M88 44L112 32" stroke="#8a6a48" stroke-width="8" stroke-linecap="round"/><path d="M40 34C40 14 76 14 76 34" fill="none" stroke="#6b4f34" stroke-width="5"/></g><path id="dong" d="M130 38V120" stroke="#d9a94e" stroke-width="5" stroke-linecap="round" opacity="0"/><path d="M112 70H188L180 126C178 134 122 134 120 126Z" fill="#fff" stroke="#cfc6b0" stroke-width="3"/><rect id="tra" x="104" y="134" width="92" height="66" fill="#e3b45c" clip-path="url(#ly)"/><path d="M188 80C208 80 206 106 184 106" fill="none" stroke="#cfc6b0" stroke-width="5"/><g id="khoi" opacity="0" style="transition:opacity 1.2s" fill="none" stroke="#b9c4bd" stroke-width="3" stroke-linecap="round"><path d="M136 60C130 50 142 44 136 32"/><path d="M152 60C146 50 158 44 152 32"/><path d="M168 60C162 50 174 44 168 32"/></g></svg>`,'Giữ tay để rót, thả ra là ngừng');
+    let m=0,giu=false;
+    const f=()=>{if(!giu||xong)return;m+=.022;v.querySelector('#tra').setAttribute('y',134-m*54);if(m>=1){tha();v.querySelector('#khoi').setAttribute('opacity','1');het();return}timers.push(setTimeout(f,60))};
+    const nhan=()=>{if(giu||xong)return;giu=true;v.querySelector('#binh').style.transform='translate(38px,-6px) rotate(24deg)';v.querySelector('#dong').setAttribute('opacity','1');f()};
+    const tha=()=>{giu=false;v.querySelector('#binh').style.transform='';v.querySelector('#dong').setAttribute('opacity','0')};
+    v.onpointerdown=e=>{v.setPointerCapture&&v.setPointerCapture(e.pointerId);nhan()};v.onpointerup=v.onpointercancel=tha;v.oncontextmenu=e=>e.preventDefault();
+    v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nhan()}};v.onkeyup=v.onblur=tha;
+  }else{
+    const T=TAY[loai],v=vung('<svg class="tay-v" viewBox="0 0 300 150"></svg>',T.nhan);let k=0;v.innerHTML=T.ve(0);
+    const buoc=()=>{if(xong)return;k++;v.innerHTML=T.ve(k);if(k>=T.n-1)het()};
+    let s=null;v.onpointerdown=e=>{s=[e.clientX,e.clientY];v.setPointerCapture&&v.setPointerCapture(e.pointerId)};
+    v.onpointermove=e=>{if(s&&Math.hypot(e.clientX-s[0],e.clientY-s[1])>42){buoc();s=[e.clientX,e.clientY]}};
+    v.onpointerup=v.onpointercancel=()=>{s=null};
+    v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();buoc()}};
+  }
+}
 function renderStory(moveFocus){
   clearT();VOICE.stop();
   const box=$('box'),chip=$('chip');
@@ -1445,10 +1581,11 @@ function renderStory(moveFocus){
     paint('cover');
     chip.innerHTML='<b>Vườn Lòng</b>';
     if(!S.done.length)VOICE.play('chao');
-    const chBtn=(c,i)=>{const ok=unlocked(i),d=S.done.includes(i);return `<button class="ch" data-ch="${i}" ${ok?'':'disabled'}><span class="n">${i+1}</span><div><b>${c.title}</b><span>${c.feel} · ${c.seed?'nhận '+c.gift.toLowerCase():'kỷ vật: '+c.gift.toLowerCase()}</span></div><em class="${ok?'':'lock'}">${d?'Đã đi qua':ok?'Bắt đầu':'Chưa mở'}</em></button>`};
+    const chBtn=(c,i)=>{const ok=unlocked(i),d=S.done.includes(i);return `<button class="ch" data-ch="${i}" ${ok?'':'disabled'}><span class="n">${i>14?"+":i+1}</span><div><b>${c.title}</b><span>${c.feel} · ${c.seed?'nhận '+c.gift.toLowerCase():'kỷ vật: '+c.gift.toLowerCase()}</span></div><em class="${ok?'':'lock'}">${d?'Đã đi qua':ok?'Bắt đầu':'Chưa mở'}</em></button>`};
     const p1=CHAPTERS.slice(0,6).map((c,i)=>chBtn(c,i)).join('');
     const p2=CHAPTERS.slice(6,12).map((c,i)=>chBtn(c,i+6)).join('');
-    const p3=CHAPTERS.slice(12).map((c,i)=>chBtn(c,i+12)).join('');
+    const p3=CHAPTERS.slice(12,15).map((c,i)=>chBtn(c,i+12)).join('');
+    const p4=CHAPTERS.slice(15).map((c,i)=>chBtn(c,i+15)).join('');
     box.innerHTML=`<p class="txt">Mây, 22 tuổi, kiệt sức giữa Sài Gòn, về quê ở với bà rồi lại mang những gì đã học quay về thành phố. Đi qua từng chương, bạn nhận hạt giống hoặc giọt nước cho khu vườn.</p>
     <h2 class="part">Phần một · Về quê</h2>
     <div class="list">${p1}</div>
@@ -1456,6 +1593,9 @@ function renderStory(moveFocus){
     <div class="list">${p2}</div>
     <h2 class="part">Phần ba · Hiên nhà giữa phố</h2>
     <div class="list">${p3}</div>
+    <h2 class="part">Kể thêm · Chuyện chưa kể</h2>
+    <p class="note" style="margin:0 0 10px">Ba chuyện riêng, nghe chuyện nào trước cũng được. Chuyện của bà có nhắc tới người đã mất.</p>
+    <div class="list">${p4}</div>
     <p class="note">Mỗi chương khoảng 5 phút. Bạn có thể dừng lại bất cứ lúc nào.</p>`;
     box.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{S.mode='play';S.ch=+b.dataset.ch;S.step=0;S.sub=null;save();renderStory(true)});
     if(moveFocus){const f=box.querySelector('.ch:not(:disabled)')||box;f.focus()}
@@ -1463,7 +1603,7 @@ function renderStory(moveFocus){
   }
   const c=CHAPTERS[S.ch]||CHAPTERS[0], n=c.steps.length;
   while(S.step<n&&c.steps[S.step].vid&&!lineOf(S.ch,S.step)){S.step++;S.sub=null}
-  chip.innerHTML=`<b>Chương ${S.ch+1} · ${c.title}</b> · ${c.feel}`;
+  chip.innerHTML=`<b>${S.ch>14?'Kể thêm':'Chương '+(S.ch+1)} · ${c.title}</b> · ${c.feel}`;
   if(S.step>=n) return renderEnd(c,moveFocus);
   const curSc=sceneFor(c,S.step);
   paint(curSc);
@@ -1501,8 +1641,8 @@ function renderStory(moveFocus){
     $('skip').onclick=next;
     if(moveFocus)$('wt').focus();
   }else{
-    h+=`${ln.w?spk(ln.w):''}<p class="txt${ln.w?'':' nar'}">${ln.t}</p><div class="acts"><button class="btn" id="go">Tiếp tục</button></div>`;
-    box.innerHTML=h+backLink();$('go').onclick=next;
+    h+=`${ln.w?spk(ln.w):''}<p class="txt${ln.w?'':' nar'}">${ln.t}</p>${st.tay?'<div class="tay" id="tay"></div>':''}<div class="acts"><button class="btn${st.tay?' alt':''}" id="go">Tiếp tục</button></div>`;
+    box.innerHTML=h+backLink();$('go').onclick=next;if(st.tay)tayLam($('tay'),st,vid);
     if(moveFocus)$('go').focus();
   }
   const bk=$('bk');if(bk)bk.onclick=()=>{S.mode='menu';save();renderStory(true)};
@@ -1514,7 +1654,7 @@ function renderEnd(c,moveFocus){
   const first=!S.done.includes(S.ch);
   const dropsGain=c.seed?2:3;
   if(first){S.done.push(S.ch);if(c.seed&&S.plants[c.seed]==null)S.plants[c.seed]=0;S.drops+=dropsGain;save()}
-  const p=c.seed?PLANTS.find(x=>x.id===c.seed):null, isPart1End=S.ch===5, isPart2End=S.ch===11, last=S.ch===CHAPTERS.length-1;
+  const p=c.seed?PLANTS.find(x=>x.id===c.seed):null, isPart1End=S.ch===5, isPart2End=S.ch===11, last=S.ch===14, them=S.ch>14;
   const ch=CHANNEL.url?`Câu chuyện của Mây được kể tiếp trên kênh <a href="${esc(CHANNEL.url)}" target="_blank" rel="noopener">${esc(CHANNEL.name||'của mình')}</a>.`:'Câu chuyện của Mây sẽ được kể tiếp trên kênh chữa lành của mình, sắp ra mắt.';
   let rewArt, rewTxt;
   if(p){
@@ -1525,8 +1665,8 @@ function renderEnd(c,moveFocus){
     rewArt=giftSvg(S.ch);
     rewTxt=`<b>Kỷ vật: ${c.gift}</b>${first?'Bạn nhận thêm 3 giọt nước để chăm khu vườn.':'Kỷ vật này nằm lại trong hành trang của Mây.'}`;
   }
-  const endMsg=last
-    ?'Hết Phần ba. Mây không về quê để trốn nữa, cũng không cần gồng ở thành phố nữa. Cảm ơn bạn đã ngồi chung với Mây tới ấm trà này. Khu vườn vẫn ở đó, bạn ghé lúc nào cũng được.'
+  const endMsg=them?'Cảm ơn bạn đã ngồi nghe hết chuyện này.':last
+    ?'Hết Phần ba. Mây không về quê để trốn nữa, cũng không cần gồng ở thành phố nữa. Cảm ơn bạn đã ngồi chung với Mây tới ấm trà này. Khu vườn vẫn ở đó, bạn ghé lúc nào cũng được. Nếu còn muốn ngồi thêm, mẹ, Linh và bà mỗi người còn một chuyện chưa kể, ở cuối danh sách chương.'
     :isPart2End?'Hết Phần hai. Cảm ơn bạn đã đi cùng Mây từ hiên nhà quê ra tới thành phố, rồi lại bình yên quay về. Khu vườn ngoài kia vẫn luôn chờ bạn ghé thăm mỗi ngày.'
     :isPart1End
       ?'Bạn đã đi qua hết Phần một cùng Mây qua sáu mùa ở quê. Mời bạn sang Phần hai: Mây trở lại Sài Gòn, mang theo những gì đã học giữa thành phố.'
@@ -1535,12 +1675,12 @@ function renderEnd(c,moveFocus){
   $('box').innerHTML=`<div class="bar"><i style="width:100%"></i></div>
   <p class="txt">${endMsg}</p>
   <div class="reward">${rewArt}<div>${rewTxt}</div></div>
-  <div class="acts"><button class="btn" id="e-g">Ra vườn xem</button>${last?'':`<button class="btn alt" id="e-n">${nextLabel}</button>`}${last||isPart1End||isPart2End?'<button class="btn alt" id="e-c">Nhận thiệp</button>':''}<button class="link" id="e-m">Danh sách chương</button></div>
+  <div class="acts"><button class="btn" id="e-g">Ra vườn xem</button>${last||them?'':`<button class="btn alt" id="e-n">${nextLabel}</button>`}${last||isPart1End||isPart2End?'<button class="btn alt" id="e-c">Nhận thiệp</button>':''}<button class="${last||them?'btn alt':'link'}" id="e-m">${last||them?'Nghe chuyện khác':'Danh sách chương'}</button></div>
   <p class="note">${ch}</p>`;
   VOICE.play('het-'+S.ch);
   $('e-g').onclick=()=>show('garden');
   if($('e-c'))$('e-c').onclick=openCard;
-  if(!last)$('e-n').onclick=()=>{S.ch++;S.step=0;S.sub=null;S.mode='play';save();renderStory(true)};
+  if($('e-n'))$('e-n').onclick=()=>{S.ch++;S.step=0;S.sub=null;S.mode='play';save();renderStory(true)};
   $('e-m').onclick=()=>{S.mode='menu';save();renderStory(true)};
   if(moveFocus)$('e-g').focus();
 }
@@ -1607,7 +1747,14 @@ function reward(k,n,label,silent){
   save();renderGarden();
 }
 function addJournal(t,k){S.journal.unshift({d:today(),k,t});S.journal=S.journal.slice(0,200);save()}
+function moKyVat(i){
+  const c=CHAPTERS[i];
+  openModal(`<div class="kv-o">${giftSvg(i)}</div><h2 id="m-title">${c.gift}</h2>${spk(c.kv[0])}<p class="txt">${c.kv[1]}</p><p class="note">${i>14?'Kể thêm':'Chương '+(i+1)} · ${c.title}</p><div class="acts"><button class="btn alt" id="kv-n">Nghe lại</button><button class="link" id="m-x">Đặt lại lên kệ</button></div>`,{focus:'#m-x',onClose:()=>VOICE.stop()});
+  $('kv-n').onclick=()=>VOICE.say('kv-'+i);VOICE.play('kv-'+i);
+}
 function renderGarden(){
+  $('ke').innerHTML=CHAPTERS.map((c,i)=>!c.kv?'':S.done.includes(i)?`<button data-kv="${i}">${giftSvg(i)}<span>${c.gift}</span></button>`:`<button class="lock" data-kv="${i}"><b>?</b><span>${i>14?'Kể thêm':'Chương '+(i+1)}</span></button>`).join('');
+  $('ke').querySelectorAll('[data-kv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.kv;S.done.includes(i)?moKyVat(i):toast(i>14?`Nghe chuyện “${CHAPTERS[i].title}” để nhận kỷ vật này.`:`Đi qua chương ${i+1} để nhận kỷ vật này.`)});
   syncDay();
   drawGarden();
   $('lb-t').textContent=LOIBA[loiBa()];$('lb-n').onclick=()=>VOICE.say('ngay-'+loiBa());
@@ -1657,6 +1804,87 @@ function renderGarden(){
 /* ====== MODAL ====== */
 let lastFocus=null,modalOnClose=null;
 function setBgInert(on){document.querySelectorAll('header,main,footer').forEach(el=>{el.inert=on});document.body.style.overflow=on?'hidden':''}
+/* ====== BÀ GỬI GIÙM ======  Tên người nhận nằm sau dấu # của link, nên không gửi lên máy chủ nào */
+const THIEP=[
+ ["Ăn cơm chưa con? Đừng ăn mì hoài, cái bụng chớ phải cái thùng mì đâu.","evening"],
+ ["Trời mưa rồi đó. Có đem áo mưa hông, hay tính lấy cặp che đầu?","rain"],
+ ["Đồ phơi khô thì đem vô nghen. Để đó nữa là mưa nó giặt lại giùm cho.","soup"],
+ ["Chạy xe từ từ thôi. Nhà đâu có chạy đi đâu mà con gấp.","dusk"],
+ ["Khuya rồi còn thức hả? Sáng mai mặt con y như cái bánh bao chiều.","moon"],
+ ["Bữa trước con mang một chiếc vớ trắng, một chiếc vớ đen. Bà thấy mà bà không nói.","homecoming"],
+ ["Đói thì kiếm gì ăn đi. Ngó cái điện thoại hoài nó đâu có no.","market"],
+ ["Mưa lớn, nhớ coi cửa sổ. Để quên một bữa là nuôi cá trong phòng luôn.","rain"],
+ ["Bà để dành mấy trái ổi mềm. Con không về là bà ăn hết đó.","day"],
+ ["Dắt xe vô, khóa cổ đàng hoàng rồi hẵng lên ngủ nghen con.","night"],
+ ["Canh chua bữa nay bà quên bỏ rau om. Thôi, con tưởng tượng giùm bà.","river"],
+ ["Bữa nào mệt thì về đây. Có cơm, có trà, có cái võng hơi kêu một chút.","cover"]
+];
+const tenSach=t=>String(t||'').replace(/[^\p{L}\p{M}\p{N} .'-]/gu,'').replace(/\s+/g,' ').trim().slice(0,24);
+function moGui(){
+  let i=Math.floor(Math.random()*THIEP.length);
+  openModal(`<h2 id="m-title">Bà gửi giùm</h2><div class="gui-c"><img id="gu-i" alt=""><p id="gu-t" aria-live="polite"></p></div><div class="gui-d"><button class="link" id="gu-p">Câu trước</button><button class="link" id="gu-v">Nghe bà nói</button><button class="link" id="gu-n">Câu khác</button></div><label class="gui-l">Gửi cho ai? (bỏ trống cũng được)<input id="gu-ten" maxlength="24" autocomplete="off" placeholder="Tên hay biệt danh"></label><div class="acts"><button class="btn" id="gu-g">Gửi link có tiếng bà</button><button class="btn alt" id="gu-a">Lấy tấm ảnh</button><button class="link" id="m-x">Đóng</button></div><p class="note" id="gu-w">Người nhận mở link là nghe được câu này, không cần đăng ký gì.</p>`,{focus:'#gu-n',onClose:()=>VOICE.stop()});
+  const ve=()=>{$('gu-t').textContent=THIEP[i][0];$('gu-i').src='assets/scene-'+THIEP[i][1]+'.jpg'};ve();
+  const doi=d=>{VOICE.stop();i=(i+d+THIEP.length)%THIEP.length;ve()};
+  $('gu-n').onclick=()=>doi(1);$('gu-p').onclick=()=>doi(-1);$('gu-v').onclick=()=>VOICE.say('thiep-'+i);
+  const link=()=>{const t=tenSach($('gu-ten').value);return location.href.split('#')[0]+'#gui='+i+(t?'&ten='+encodeURIComponent(t):'')};
+  $('gu-g').onclick=async()=>{const u=link();
+    if(navigator.share){try{await navigator.share({text:'Có người nhờ bà nhắn câu này:',url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
+    try{await navigator.clipboard.writeText(u);toast('Đã chép link. Dán vô tin nhắn là gửi được.')}catch(e){const w=$('gu-w');if(w)w.textContent=u}};
+  $('gu-a').onclick=async()=>{const b=await veThiep(i,tenSach($('gu-ten').value)).catch(()=>null);if(!b){toast('Chưa vẽ được ảnh, bạn thử lại sau nhé.');return}
+    const f=new File([b],'ba-gui-gium.jpg',{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ba-gui-gium.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+}
+async function veThiep(i,ten){
+  try{await Promise.all([document.fonts.load('400 58px Lora',THIEP[i][0]),document.fonts.load('600 36px "Be Vietnam Pro"','Bà')])}catch(e){}
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fbf5e6';x.fillRect(0,0,W,H);
+  const bg=await imgOf('assets/scene-'+THIEP[i][1]+'.jpg');
+  if(bg){const h=720,w=h*bg.naturalWidth/bg.naturalHeight,le={evening:.68,rain:.72,soup:.3,dusk:.3,moon:.25,homecoming:.45,day:.72,night:.72,river:.25}[THIEP[i][1]]??.5;x.drawImage(bg,(W-w)*le,0,w,h);
+    const g=x.createLinearGradient(0,540,0,722);g.addColorStop(0,'rgba(251,245,230,0)');g.addColorStop(1,'#fbf5e6');x.fillStyle=g;x.fillRect(0,540,W,184)}
+  x.textAlign='center';x.fillStyle='#2f6b3f';x.font='600 36px "Be Vietnam Pro", sans-serif';x.fillText(ten?'Bà nhắn '+ten:'Bà nhắn con',W/2,806);
+  x.fillStyle='#23402d';x.font='400 58px Lora, Georgia, serif';const D=[''];THIEP[i][0].split(' ').forEach(t=>{const n=D.length-1,m=(D[n]+' '+t).trim();if(x.measureText(m).width>900)D.push(t);else D[n]=m});
+  D.forEach((d,k)=>x.fillText(d,W/2,905+k*82));
+  x.font='400 30px "Be Vietnam Pro", sans-serif';x.fillStyle='#5a6a5e';x.fillText('Vườn Lòng'+(location.hostname.endsWith('github.io')?' · '+(location.host+location.pathname).replace(/(index\.html)?$/,''):''),W/2,1296);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',.92));
+}
+function nhanThiep(){
+  const m=/^#gui=(\d{1,2})(?:&ten=([^&]*))?/.exec(location.hash);if(!m||!THIEP[+m[1]])return;
+  let ten='';try{ten=tenSach(decodeURIComponent(m[2]||''))}catch(e){}
+  const i=+m[1],h=$('tp'),kh=[...document.body.children].filter(e=>e!==h&&e.id!=='toast'&&e.tagName!=='SCRIPT'),cu=kh.map(e=>e.inert);
+  h.innerHTML=`<img src="assets/scene-${THIEP[i][1]}.jpg" alt=""><div class="tp-c"><h2 id="tp-h">${ten?esc(ten)+' ơi, có người nhờ bà nhắn':'Có người nhờ bà nhắn bạn'}</h2><p class="tp-t">${esc(THIEP[i][0])}</p><div class="acts"><button class="btn" id="tp-n">Nghe bà nói</button><button class="btn alt" id="tp-v">Vô ngồi chơi với bà</button></div><p class="note">Vườn Lòng là game kể chuyện miễn phí, có tiếng, không cần đăng ký.</p></div>`;
+  h.hidden=false;kh.forEach(e=>e.inert=true);$('tp-n').onclick=()=>VOICE.say('thiep-'+i);
+  $('tp-v').onclick=()=>{VOICE.stop();h.hidden=true;kh.forEach((e,k)=>e.inert=cu[k]);history.replaceState(null,'',location.pathname+location.search);const g=$('in-go');if(g)g.focus({preventScroll:true})};
+  $('tp-n').focus({preventScroll:true});
+}
+/* ====== ĐÊM KHÓ NGỦ ======  Mỗi chuyện là một file liền, nên khoá màn hình vẫn nghe tiếp được */
+const NGU=(()=>{
+  const DS=[['ech','Bà đi soi ếch','Đi một vòng bờ mương, rồi về.'],['xuong','Chiếc xuồng qua xóm','Nước đưa tới đâu thì tới.'],['mua','Mưa trên chái bếp','Bà dọn bếp, ngoài trời mưa nhỏ.']];
+  const a=new Audio();a.preload='none';let mo=false,t=0,cu=null;
+  const h=()=>$('ngu');
+  const sang=()=>{h().classList.remove('toi');clearTimeout(t);if(!a.paused)t=setTimeout(()=>{if(!a.paused)h().classList.add('toi')},7000)};
+  function ds(){
+    h().innerHTML=`<div class="ngu-t"><h2>Đêm khó ngủ</h2><p>Chọn một chuyện rồi nằm xuống. Màn hình sẽ tự tối, bà kể nhỏ dần, hết chuyện thì tự tắt. Ngủ giữa chừng cũng được.</p>${DS.map((d,i)=>`<button data-i="${i}"><b>${d[1]}</b>${d[2]}</button>`).join('')}<button class="ngu-x" id="ngu-x">Đóng</button></div>`;
+    h().querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>ke(+b.dataset.i));$('ngu-x').onclick=dong;h().querySelector('[data-i]').focus();
+  }
+  function ke(i){
+    const d=DS[i];a.src='assets/ngu/'+d[0]+'.m4a';
+    h().innerHTML=`<div class="ngu-t"><h2>${d[1]}</h2><p id="ngu-g" aria-live="polite">Để điện thoại xuống, úp màn hình lại cũng được. Chạm vào màn hình nếu cần nút.</p><div class="ngu-n"><button id="ngu-d">Tạm dừng</button><button id="ngu-k">Chuyện khác</button></div><button class="ngu-x" id="ngu-x">Đóng</button></div>`;
+    $('ngu-d').onclick=()=>{a.paused?phat():a.pause()};$('ngu-k').onclick=()=>{a.pause();ds()};$('ngu-x').onclick=dong;$('ngu-d').focus();
+    if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:d[1],artist:'Vườn Lòng'})}catch(e){}
+    phat();
+  }
+  function phat(){const p=a.play();if(p&&p.catch)p.catch(()=>{const g=$('ngu-g');if(g&&a.error)g.textContent='Chưa tải được chuyện này. Bạn kiểm tra mạng rồi bấm Nghe tiếp nhé.'})}
+  a.onplay=()=>{const b=$('ngu-d');if(b)b.textContent='Tạm dừng';sang()};
+  a.onpause=()=>{const b=$('ngu-d');if(b)b.textContent='Nghe tiếp';if(!a.ended)sang()};
+  a.onended=()=>{clearTimeout(t);if(mo)h().classList.add('toi')};
+  a.onerror=()=>{sang();const g=$('ngu-g');if(g&&mo)g.textContent='Chưa tải được chuyện này. Bạn kiểm tra mạng rồi bấm Nghe tiếp nhé.'};
+  function open(){cu=document.activeElement;mo=true;VOICE.stop();BG.onVis(true);h().hidden=false;h().classList.remove('toi');setBgInert(true);ds()}
+  function dong(){mo=false;a.pause();clearTimeout(t);h().hidden=true;h().classList.remove('toi');setBgInert(false);BG.onVis(document.hidden);if(cu&&cu.focus)cu.focus({preventScroll:true})}
+  function init(){document.querySelectorAll('[data-ngu]').forEach(b=>b.onclick=open);
+    h().addEventListener('click',e=>{if(h().classList.contains('toi')){e.stopPropagation();e.preventDefault()}sang()},true);
+    document.addEventListener('keydown',e=>{if(!mo)return;if(e.key==='Escape')dong();else sang()})}
+  return {init,open,get mo(){return mo}};
+})();
 function openModal(html,opts={}){
   lastFocus=document.activeElement;
   modalOnClose=opts.onClose||null;
@@ -1722,7 +1950,7 @@ $('b-giu').onclick=giuModal;
 $('a-breathe').onclick=breatheModal;
 $('a-write').onclick=()=>writeModal('write');
 $('a-thank').onclick=()=>writeModal('thank');
-$('h-breathe').onclick=breatheModal;
+$('h-breathe').onclick=breatheModal;NGU.init();$('gui-mo').onclick=moGui;
 
 /* ====== ĐIỀU HƯỚNG ====== */
 function show(v){
@@ -1735,7 +1963,7 @@ function show(v){
   window.scrollTo(0,0);
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
-document.addEventListener('visibilitychange',()=>{BG.onVis(document.hidden);if(!document.hidden&&syncDay()&&S.view==='garden')renderGarden()});
+document.addEventListener('visibilitychange',()=>{BG.onVis(document.hidden||NGU.mo);if(!document.hidden&&syncDay()&&S.view==='garden')renderGarden()});
 
 function renderCTA(){
   $('cta').innerHTML=CHANNEL.url
@@ -1748,18 +1976,20 @@ function start(data){
   sanitizeState();
   syncDay();
   BG.init();VOICE.init();
-  save();renderCTA();openIntro();
+  save();renderCTA();openIntro();nhanThiep();addEventListener('hashchange',nhanThiep);
 }
 function openIntro(){
   const el=$('intro'),rest=[document.querySelector('header'),document.querySelector('main')];
-  const mid=S.mode==='play'&&(S.step>0||S.ch>0||S.done.length), fresh=!mid&&!S.done.length, moi=!mid&&S.done.includes(11)&&!S.done.includes(12);
-  $('in-go').textContent=mid?`Đi tiếp chương ${S.ch+1}`:moi?'Xem Phần ba mới':fresh?'Bắt đầu':'Vào vườn';
+  const mid=S.mode==='play'&&(S.step>0||S.ch>0||S.done.length), fresh=!mid&&!S.done.length, moi=!mid&&S.done.includes(11)&&!S.done.includes(12)||!mid&&S.done.includes(14)&&![15,16,17].some(i=>S.done.includes(i));
+  $('in-go').textContent=mid?`${S.ch>14?'Nghe tiếp chuyện':'Đi tiếp chương '+(S.ch+1)}`:moi?(S.done.includes(14)?'Nghe chuyện mới':'Xem Phần ba mới'):fresh?'Bắt đầu':'Vào vườn';
   $('in-list').hidden=!mid;
   rest.forEach(x=>{if(x)x.inert=true});document.body.classList.add('has-intro');
   const close=f=>{rest.forEach(x=>{if(x)x.inert=false});document.body.classList.remove('has-intro');el.classList.add('out');setTimeout(()=>el.remove(),700);f()};
   $('in-go').onclick=()=>close(()=>{if(mid)show('story');else if(moi){S.mode='menu';show('story')}else if(fresh){S.mode='play';S.ch=0;S.step=0;S.sub=null;show('story')}else show('garden')});
   $('in-list').onclick=()=>close(()=>{S.mode='menu';show('story')});
   $('in-help').onclick=()=>close(()=>show('help'));
+  const bat=()=>['snd','vc'].filter(k=>$(k).getAttribute('aria-pressed')==='true');
+  $('in-im').hidden=!bat().length;$('in-im').onclick=()=>{bat().forEach(k=>$(k).click());$('in-go').click()};
   $('in-go').focus({preventScroll:true});
 }
 
@@ -1780,7 +2010,7 @@ async function makeCard(){
   const im=await Promise.all(own.map(p=>imgOf(`assets/plant-${p.id}-4.png`)));
   im.forEach((i,k)=>{if(!i)return;const m=Math.min(cw/i.naturalWidth,136/i.naturalHeight),w=i.naturalWidth*m,h=i.naturalHeight*m;x.drawImage(i,W/2-n*cw/2+k*cw+(cw-w)/2,1184-h,w,h)});
   x.font='400 32px "Be Vietnam Pro", sans-serif';x.fillStyle='#5a6a5e';
-  x.fillText(`${n} loài cây · ${S.done.length}/${CHAPTERS.length} chương đã đi qua`,W/2,1244);
+  x.fillText(`${n} loài cây · ${S.done.filter(i=>i<15).length}/15 chương đã đi qua`,W/2,1244);
   if(location.hostname.endsWith('github.io'))x.fillText((location.host+location.pathname).replace(/(index\.html)?$/,''),W/2,1294);
   return new Promise(r=>c.toBlob(r,'image/jpeg',.92));
 }
