@@ -434,24 +434,24 @@ const GROW = [0, 1, 3, 6, 10];
    scene:'...'        đổi cảnh từ bước này                         */
 const CHAPTERS = [
 { title:'Cơn mưa đầu hạ', feel:'Lo âu', scene:'rain', seed:'sen', gift:'Hạt sen', steps:[
-  {w:'', t:'Mây xin nghỉ phép hai tuần, về quê ở với bà. Nhưng cái laptop thì vẫn theo về, nằm mở trên bàn gỗ, cạnh rổ bông súng bà mới hái.', scene:'rain'},
+  {w:'', t:'Mây xin nghỉ phép hai tuần, về quê ở với bà. Vậy mà cái laptop cũng theo về, nằm chình ình trên bàn, cạnh rổ bông súng bà mới hái.', scene:'rain'},
   {w:'', t:'Mười một giờ đêm. Mưa đầu mùa gõ lộp độp trên mái tôn. Điện thoại rung: “Sáng mai em sửa lại toàn bộ bản thiết kế nha. Khách không chịu.”'},
-  {w:'', t:'Mây mở nhóm chat dự án để hỏi thêm thì thấy dòng chữ xám: “Bạn đã bị xóa khỏi nhóm.” Ba phút sau, một đồng nghiệp nhắn riêng: “Anh Hưng nói em làm chậm tiến độ cả team.”'},
-  {w:'Mây', t:'(Nghĩ thầm) Vậy là xong. Người ta đâu cần mình nữa. Giờ sửa cả đêm thì có kịp không, mà kịp để làm gì…'},
+  {w:'', t:'Mây mở nhóm chat dự án để hỏi thêm, thì thấy mình không còn trong nhóm nữa. Một lát sau, đồng nghiệp nhắn riêng: “Anh Hưng nói tại em mà cả team bị trễ.”'},
+  {w:'Mây', t:'(Nghĩ thầm) Thôi rồi. Chắc người ta hết cần mình rồi. Giờ sửa tới sáng, có kịp không ta…'},
   {w:'', t:'Tim đập thình thịch. Mây gõ, xóa, rồi gõ lại. Tiếng dép lẹp xẹp sau lưng. Bà đặt một ly nước gừng ấm cạnh máy tính, không hỏi gì, kéo ghế ngồi xuống bên cạnh.', scene:'laptop'},
   {w:'Bà', t:'Bà không rành máy móc. Bà ngồi đây chơi thôi. Con làm thì làm, mà nghỉ thì cũng được.'},
   {ask:'Mây nhìn ly nước, rồi nhìn màn hình. Mây chọn làm gì?', o:[
-    ['Thức tới sáng, sửa cho xong.','Ừ. Vậy bà ngồi đây với con. Mà cứ một tiếng con đứng dậy uống miếng nước nghe, cái lưng nó cũng là của con đó.'],
+    ['Thức tới sáng, sửa cho xong.','Ừ. Vậy bà ngồi đây với con. Chừng nào mỏi lưng thì đứng dậy uống miếng nước, đừng có lì quá nghen.'],
     ['Nhắn lại cho sếp xin thêm thời gian.','Con thấy sao khi bấm gửi? Run hả? Ừ, run mà vẫn nói được điều mình cần, vậy là giỏi rồi.'],
     ['Gập máy lại, chưa quyết gì hết.','Gập lại một chút đâu có mất gì. Chuyện còn đó, mai nó vẫn còn. Mà con thì đang cần nghỉ ngay bây giờ.']]},
   {w:'Bà', t:'Nghe mưa không con? Mình chưa cần nghĩ gì hết. Thở theo tiếng mưa với bà ba hơi thử coi.'},
   {breathe:3},
   {w:'Mây', t:'Con sợ lắm bà. Con sợ người ta nghĩ con vô dụng. Mà con cũng sợ chính con nghĩ vậy.'},
-  {w:'Bà', t:'Nỗi sợ nó hay nói lớn lúc nửa đêm. Đợi trời sáng, mình nghe lại coi nó nói có đúng không.'},
+  {w:'Bà', t:'Khuya rồi, chuyện gì nó cũng thấy lớn. Để sáng mai coi lại, nhiều khi nó còn có chút xíu hà.'},
   {w:'', t:'Cuối cùng Mây chỉ sửa phần quan trọng nhất, gửi kèm một dòng: “Phần còn lại em gửi trước trưa mai.” Rồi Mây gập máy.'},
   {vid:'tay-may', tay:'may', w:'', t:'Máy còn sáng một vệt ở mép. Bạn vuốt xuống, gập nó lại hẳn giùm Mây.', xong:'Đèn tắt. Trong phòng chỉ còn tiếng mưa.'},
   {w:'', t:'Lúc tắt đèn, Mây thấy bà ngồi bên ô cửa sổ, nắn nót viết gì đó vào một cuốn sổ bìa xanh đã sờn góc. Thấy Mây nhìn, bà gấp sổ lại, cười: “Chuyện của bà già, mai mốt kể.”'},
-  {w:'Bà', t:'Ngủ đi con. Hạt sen nè, mai gieo ngoài vườn sau. Sen nó lớn từ dưới bùn lên, chẳng cần ai cho phép.'}]},
+  {w:'Bà', t:'Ngủ đi con. Hạt sen nè, mai bà chỉ cho gieo ngoài vườn sau. Mà dậy sớm nghen, nắng lên là bà làm biếng à.'}]},
 { title:'Bến sông chiều', feel:'Cô đơn', scene:'dusk', seed:'tre', gift:'Mầm tre', steps:[
   {w:'', t:'Chiều thứ Bảy. Mây lướt điện thoại và khựng lại: Linh đăng ảnh cả nhóm bạn đại học đi Đà Lạt. Mười hai người, cười rạng rỡ. Không ai rủ Mây.'},
   {w:'Mây', t:'(Gõ cho Linh) “Vui ha. Đi mà không ai nhớ tới tui luôn.”'},
@@ -997,7 +997,21 @@ const LOIBA=[
  "Đêm nào khó ngủ, con nghe tiếng dế thử. Nó kêu hoài vậy đó, mà nghe riết lại thấy yên.",
  "Hôm nay con làm được chuyện gì nhỏ xíu không? Kể bà nghe. Chuyện nhỏ bà mới thích.",
  "Tưới cây thì tưới vừa thôi, nhiều quá nó úng. Thương mình cũng vậy, từ từ mỗi ngày một chút.",
- "Con không cần giỏi mới được về đây. Cổng nhà bà có khóa bao giờ đâu."
+ "Con không cần giỏi mới được về đây. Cổng nhà bà có khóa bao giờ đâu.",
+ "Sáng nay con gà mái dắt bầy con đi ngang, đếm hoài thiếu một con. Té ra nó đứng sau lưng bà.",
+ "Bà nấu nồi canh hơi mặn. Bà châm thêm nước. Xong rồi hơi lạt. Thôi kệ, chan cơm là vừa.",
+ "Trời nóng quá, bà ra hàng ba nằm. Con nóng thì cũng kiếm chỗ mát mà nằm, việc để đó.",
+ "Bữa nay bà kiếm cặp mắt kiếng cả buổi. Nó nằm trên đầu bà. Con cười đi, cười cho mát ruột.",
+ "Hồi nãy có con chim sẻ đậu ngoài cửa sổ. Nó ngó vô một chút rồi bay. Ghé vậy thôi cũng vui.",
+ "Con uống nước chưa? Uống một ly đi. Bà ngồi đây, bà chờ.",
+ "Có cái áo rách một đường, bà vá lại rồi. Đường vá hơi cong. Mà mặc vô có ai thấy đâu.",
+ "Bữa nào không muốn nói chuyện với ai thì khỏi nói. Ngồi lột đậu với bà cũng được.",
+ "Mấy trái ớt ngoài vườn chín đỏ hết rồi. Bà không ăn cay được nữa, mà bà vẫn trồng, ngó cho vui.",
+ "Mai tính chuyện mai. Bữa nay tính coi ăn cái gì trước đã.",
+ "Cái võng bà cột lại rồi, hết kêu. Mà hết kêu bà lại thấy thiếu thiếu, con biết hông.",
+ "Bà trồng cây xoài hồi con chưa biết đi. Giờ con lớn hơn nó rồi. Mà không, nó vẫn cao hơn.",
+ "Mệt thì nói mệt. Bà hỏi thăm cho có chuyện vậy thôi, chớ con khỏi cần trả lời là khỏe.",
+ "Con về trễ, bà chừa cơm trong nồi. Cơm nguội thì có nguội, mà có phần con."
 ];
 const loiBa=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%LOIBA.length};
 const STAGE=['Hạt giống','Nảy mầm','Cây non','Lớn dần'];
@@ -1858,12 +1872,12 @@ function nhanThiep(){
 }
 /* ====== ĐÊM KHÓ NGỦ ======  Mỗi chuyện là một file liền, nên khoá màn hình vẫn nghe tiếp được */
 const NGU=(()=>{
-  const DS=[['ech','Bà đi soi ếch','Đi một vòng bờ mương, rồi về.'],['xuong','Chiếc xuồng qua xóm','Nước đưa tới đâu thì tới.'],['mua','Mưa trên chái bếp','Bà dọn bếp, ngoài trời mưa nhỏ.']];
+  const DS=[['ech','Bà đi soi ếch','Đi một vòng bờ mương, rồi về.'],['xuong','Chiếc xuồng qua xóm','Nước đưa tới đâu thì tới.'],['mua','Mưa trên chái bếp','Bà dọn bếp, ngoài trời mưa nhỏ.'],['banh','Canh nồi bánh tét','Bà ngồi bên bếp, chờ bánh chín.'],['ao','Gom đồ phơi','Đồ khô rồi, bà gấp từng cái.'],['bong','Bông điên điển trôi','Ngồi ở bến, ngó bông vàng trôi.']];
   const a=new Audio();a.preload='none';let mo=false,t=0,cu=null;
   const h=()=>$('ngu');
   const sang=()=>{h().classList.remove('toi');clearTimeout(t);if(!a.paused)t=setTimeout(()=>{if(!a.paused)h().classList.add('toi')},7000)};
   function ds(){
-    h().innerHTML=`<div class="ngu-t"><h2>Đêm khó ngủ</h2><p>Chọn một chuyện rồi nằm xuống. Màn hình sẽ tự tối, bà kể nhỏ dần, hết chuyện thì tự tắt. Ngủ giữa chừng cũng được.</p>${DS.map((d,i)=>`<button data-i="${i}"><b>${d[1]}</b>${d[2]}</button>`).join('')}<button class="ngu-x" id="ngu-x">Đóng</button></div>`;
+    h().innerHTML=`<div class="ngu-t"><h2>Đêm khó ngủ</h2><p>Mỗi chuyện chừng năm phút. Chọn một chuyện rồi nằm xuống. Màn hình sẽ tự tối, bà kể nhỏ dần, hết chuyện thì tự tắt. Ngủ giữa chừng cũng được.</p>${DS.map((d,i)=>`<button data-i="${i}"><b>${d[1]}</b>${d[2]}</button>`).join('')}<button class="ngu-x" id="ngu-x">Đóng</button></div>`;
     h().querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>ke(+b.dataset.i));$('ngu-x').onclick=dong;h().querySelector('[data-i]').focus();
   }
   function ke(i){
