@@ -1,10 +1,11 @@
-const CACHE = 'vuonlong-v11';
+const CACHE = 'vuonlong-v12';
 
 const ASSETS = [
   'index.html',
   'manifest.webmanifest',
   'assets/icon.svg',
   'assets/char-sheet.jpg',
+  'assets/scene-vuon.jpg',
   'assets/scene-day.jpg',
   'assets/scene-dusk.jpg',
   'assets/scene-evening.jpg',

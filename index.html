@@ -108,7 +108,11 @@ textarea:focus{border-color:var(--leaf2)}
 .act span{font-size:13px;color:var(--leaf);font-weight:700;white-space:nowrap}
 .act.got span{color:var(--mute);font-weight:400}
 .gstage{border-radius:20px;overflow:hidden}
-.gstage svg{display:block;width:100%;height:auto}
+.gstage{position:relative}.gstage svg{display:block;width:100%;height:auto;position:relative}.gbg{position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;object-fit:cover}#garden .vec{display:none}#garden.ve .vec{display:block}
+.fly{animation:fly 3.6s ease-in-out infinite}@keyframes fly{50%{opacity:.1;transform:translate(6px,-9px)}}
+.loiba{background:var(--paper);color:#1e2a22;border-radius:18px;padding:14px 16px;margin:12px 0 0}.loiba h3{margin:0 0 6px;font-size:15px;color:#2f6b3f}.loiba p{margin:0;font-family:Lora,Georgia,serif;font-size:18px;line-height:1.55}.loiba button{margin-top:4px;min-height:44px;padding:0;color:#2f6b3f}
+nav button[aria-current=true]{transition:none}
+@media (prefers-reduced-motion:reduce){.fly{animation:none}}
 .gstage .hint{background:var(--bg2);color:#d6e6da;font-size:14px;padding:8px 14px;margin:0}
 .plant{cursor:pointer}
 .plant:focus{outline:none}
@@ -340,8 +344,9 @@ textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-grad
 <section class="view" id="v-garden" hidden>
   <div class="gwrap">
     <div>
-      <div class="gstage"><svg id="garden" viewBox="0 0 800 420" role="group" aria-label="Khu vườn sau nhà với các luống cây"></svg>
+      <div class="gstage"><img class="gbg" src="assets/scene-vuon.jpg" alt="" onerror="this.remove();document.getElementById('garden').classList.add('ve')"><svg id="garden" viewBox="0 0 800 450" role="group" aria-label="Khu vườn sau nhà với các luống cây"></svg>
         <p class="hint">Bấm vào một cây để tưới, mỗi lần tốn 1 giọt nước. Đi qua các chương để nhận thêm hạt giống.</p></div>
+      <div class="loiba"><h3>Lời bà hôm nay</h3><p id="lb-t"></p><button class="link" id="lb-n">Nghe bà nói</button></div>
       <div class="plist" id="plist" aria-label="Danh sách cây trong vườn"></div>
     </div>
     <div class="gside">
@@ -363,6 +368,7 @@ textarea{font-family:Lora,Georgia,serif;background:#fffefa repeating-linear-grad
       <div class="jtools" id="jtools" hidden></div>
       <div class="jr" id="jr"></div>
       <p class="note">Nhật ký chỉ lưu trên máy của bạn. Không ai khác đọc được.</p>
+      <button class="link" id="b-giu">Cất giữ hoặc lấy lại khu vườn</button>
     </div>
   </div>
 </section>
@@ -801,14 +807,31 @@ function lua(x,y,s){
   return o;
 }
 const PLANTS=[
-  {id:'tre',name:'Bụi tre',from:1,x:90,y:262,draw:tre,last:'Xanh um'},
-  {id:'khe',name:'Cây khế',from:4,x:300,y:262,draw:khe,last:'Ra trái'},
-  {id:'mai',name:'Cây mai',from:2,x:510,y:262,draw:mai,last:'Nở hoa'},
-  {id:'dao',name:'Cây đào',from:5,x:710,y:262,draw:dao,last:'Nở hoa'},
-  {id:'rau',name:'Rau húng',from:-1,x:120,y:368,draw:rau,last:'Trổ hoa'},
-  {id:'sen',name:'Khóm sen',from:0,x:350,y:370,draw:sen,last:'Nở hoa'},
-  {id:'lua',name:'Cây lúa',from:3,x:600,y:368,draw:lua,last:'Chín vàng'}
+  {id:'tre',name:'Bụi tre',from:1,x:100,y:264,draw:tre,last:'Xanh um'},
+  {id:'khe',name:'Cây khế',from:4,x:358,y:264,draw:khe,last:'Ra trái'},
+  {id:'mai',name:'Cây mai',from:2,x:510,y:264,draw:mai,last:'Nở hoa'},
+  {id:'dao',name:'Cây đào',from:5,x:712,y:264,draw:dao,last:'Nở hoa'},
+  {id:'rau',name:'Rau húng',from:-1,x:440,y:386,draw:rau,last:'Trổ hoa'},
+  {id:'sen',name:'Khóm sen',from:0,x:226,y:324,draw:sen,last:'Nở hoa'},
+  {id:'lua',name:'Cây lúa',from:3,x:632,y:326,draw:lua,last:'Chín vàng'}
 ];
+const LOIBA=[
+ "Hôm nay bà ra vườn, thấy cái mầm mới nhú bằng đầu tăm. Nhỏ vậy mà nó cũng ráng lắm đó con.",
+ "Con ăn gì chưa? Chưa thì đi ăn chút đi. Chuyện gì cũng để sau miếng cơm được hết.",
+ "Có bữa bà không làm gì ra hồn. Bà quét cái sân thôi. Mà nhìn cái sân sạch, bà cũng vui.",
+ "Con đi được tới hôm nay, chắc cũng mỏi rồi. Ngồi xuống đây, không cần kể gì đâu.",
+ "Cây khế nhà mình có năm không ra trái nào. Bà có giận nó đâu. Năm sau nó lại ra.",
+ "Con đang gồng vai kìa. Thả xuống. Đó, nhẹ hơn chút phải không.",
+ "Có ai làm con buồn hả? Buồn thì cứ buồn. Bà rót nước cho, uống xong rồi tính.",
+ "Hôm nay con thử nghỉ tay sớm mười phút coi. Trời chiều đẹp lắm, bỏ hoài uổng.",
+ "Bà già rồi, còn quên trước quên sau. Con quên một việc, có gì đâu mà tự rầy mình dữ vậy.",
+ "Nhớ ai thì nhắn người ta một câu. Hỏi ăn cơm chưa cũng được, không cần chuyện lớn.",
+ "Đêm nào khó ngủ, con nghe tiếng dế thử. Nó kêu hoài vậy đó, mà nghe riết lại thấy yên.",
+ "Hôm nay con làm được chuyện gì nhỏ xíu không? Kể bà nghe. Chuyện nhỏ bà mới thích.",
+ "Tưới cây thì tưới vừa thôi, nhiều quá nó úng. Thương mình cũng vậy, từ từ mỗi ngày một chút.",
+ "Con không cần giỏi mới được về đây. Cổng nhà bà có khóa bao giờ đâu."
+];
+const loiBa=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%LOIBA.length};
 const STAGE=['Hạt giống','Nảy mầm','Cây non','Lớn dần'];
 /* Cây do Gemini vẽ: assets/plant-<id>-<giai đoạn 0..4>.png. [chiều cao ảnh gốc, [rộng từng giai đoạn], chiều cao hiển thị] */
 const SPR={
@@ -830,7 +853,7 @@ const MOODS=[
   {id:'nang',n:'Nắng nhẹ',sk:['#86c9ea','#eaf7fb'],sun:1,say:'Nắng nhẹ thì mình phơi lòng ra cho ấm. Nhớ giữ lại chút nắng này cho những ngày mưa nghe con.'},
   {id:'may',n:'Nhiều mây',sk:['#a7b6bd','#e1e7e7'],cl:1,say:'Trời nhiều mây cũng không sao. Mây đâu có ở lại mãi.'},
   {id:'mua',n:'Mưa',sk:['#7c8f96','#b9c6c5'],cl:1,rain:40,say:'Mưa thì mình ngồi hiên, uống ly trà nóng. Buồn một chút cũng được, con không cần vui hoài.'},
-  {id:'giong',n:'Giông bão',sk:['#4b5664','#808b93'],cl:2,rain:90,say:'Giông lớn quá thì mình đi từng bước nhỏ thôi. Nếu nặng lòng quá, mở Góc bình yên, có người đang chờ để nghe con.'},
+  {id:'giong',n:'Giông bão',sk:['#4b5664','#808b93'],cl:2,rain:90,say:'Giông lớn quá thì mình đi từng bước nhỏ thôi. Nếu nặng lòng quá, con mở Góc bình yên, trong đó có số để con gọi.'},
   {id:'sau',n:'Sau cơn mưa',sk:['#93d1e6','#f3f8e6'],sun:1,bow:1,say:'Sau mưa đất mềm, cây dễ lớn. Con cũng đang lớn đó.'}
 ];
 const CRISIS_VI=/tự tử|tự sát|tự hại|muốn chết|chán sống|không muốn sống|chẳng muốn sống|không muốn tồn tại|kết thúc cuộc đời|kết liễu|tự làm hại|làm đau bản thân|rạch tay|nhảy lầu|uống thuốc ngủ|chết đi cho xong/i;
@@ -1264,6 +1287,7 @@ const VOICE=(()=>{
   function play(id){a.pause();wait=false;last=id||'';if(on&&last)start()}
   function next(id){if(on&&id)pre.src=url(id)}
   function again(){if(!on){on=true;save_();sync()}if(last)start()}
+  function say(id){last=id;again()}
   function save_(){try{localStorage.setItem(K,on?'1':'0')}catch(e){}}
   function init(){
     sync();
@@ -1273,9 +1297,9 @@ const VOICE=(()=>{
       if(e.target.closest&&e.target.closest('button,a'))return; // nút sẽ tự đọc câu mới
       if(on&&last)start();
     });
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause()});
+    let dut=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){dut=!a.paused&&!a.ended;a.pause()}else if(dut){dut=false;if(on&&last)start()}});
   }
-  return {init,play,stop,next,again};
+  return {init,play,stop,next,again,say};
 })();
 
 /* ====== HƠI THỞ ====== */
@@ -1434,15 +1458,19 @@ function renderEnd(c,moveFocus){
 const stageOf=w=>{let s=0;GROW.forEach((g,i)=>{if(w>=g)s=i});return s};
 function drawGarden(){
   const m=MOODS.find(x=>x.id===S.mood&&S.moodDay===today())||MOODS[0];
-  let o=`<defs><linearGradient id="gsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m.sk[0]}"/><stop offset="1" stop-color="${m.sk[1]}"/></linearGradient></defs><rect width="800" height="420" fill="url(#gsk)"/>`;
-  if(m.sun) o+=C(660,64,30,'#fff1b8')+C(660,64,22,'#ffe27a');
-  if(m.bow) [['#e8577a',150],['#f2c14e',138],['#6fbf73',126],['#5aa0d8',114]].forEach(([c,r])=>o+=`<path d="M${250-r} 190 A${r} ${r} 0 0 1 ${250+r} 190" fill="none" stroke="${c}" stroke-width="10" opacity=".55"/>`);
-  if(m.cl){const cc=m.cl===2?'#5d6873':'#eef1f2';[[160,70],[420,50],[640,80]].forEach(([x,y])=>o+=E(x,y,60,20,cc)+E(x+28,y-12,36,20,cc)+E(x-30,y-6,30,16,cc))}
-  o+=`<path d="M0 190 C120 150 240 170 360 150 C480 132 620 170 800 140 V420 H0Z" fill="#9cc49a" opacity=".7"/>`;
-  o+=`<path d="M0 230 C200 214 420 236 800 218 V420 H0Z" fill="#7fb06a"/>`;
+  const hr=new Date().getHours(),dem=hr>=19||hr<5;
+  let o=`<g class="vec">`+`<defs><linearGradient id="gsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m.sk[0]}"/><stop offset="1" stop-color="${m.sk[1]}"/></linearGradient></defs><rect width="800" height="450" fill="url(#gsk)"/>`;
+  o+=`<path d="M0 190 C120 150 240 170 360 150 C480 132 620 170 800 140 V450 H0Z" fill="#9cc49a" opacity=".7"/>`;
+  o+=`<path d="M0 230 C200 214 420 236 800 218 V450 H0Z" fill="#7fb06a"/>`;
   o+=`<g stroke="#8a6a48" stroke-width="5" stroke-linecap="round">${Array.from({length:17},(_,i)=>L(i*50+10,212,i*50+10,246,'#8a6a48',5)).join('')}${L(0,222,800,220,'#8a6a48',4)}${L(0,236,800,234,'#8a6a48',4)}</g>`;
-  o+=`<rect y="280" width="800" height="140" fill="#6a9e55"/><path d="M0 282 C200 270 500 292 800 276 V300 H0Z" fill="#5f9150"/>`;
-  if(S.plants.sen==null) o+=E(350,372,92,26,'#4d8fa0')+E(350,370,86,22,'#6fb3c4')+`<path d="M300 366 h30 M370 376 h34" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`;
+  o+=`<rect y="280" width="800" height="170" fill="#6a9e55"/><path d="M0 282 C200 270 500 292 800 276 V300 H0Z" fill="#5f9150"/>`;
+  o+=E(226,334,150,30,'#4d8fa0')+E(226,332,144,26,'#6fb3c4');
+  o+='</g>';
+  const phu=dem?['#33477e',.62]:m.cl===2?['#4a5866',.55]:m.rain?['#75899a',.42]:m.cl?['#a9b4bb',.4]:null;
+  if(phu)o+=`<rect width="800" height="450" fill="${phu[0]}" opacity="${phu[1]}" style="mix-blend-mode:multiply" pointer-events="none"/>`;
+  if(dem&&!m.cl)o+=C(640,62,34,'rgba(255,248,214,.25)')+C(640,62,22,'#fff6d2');
+  else if(m.sun)o+=C(640,62,38,'rgba(255,241,184,.6)')+C(640,62,23,'#ffe08a');
+  if(m.bow)[['#e8577a',250],['#f2c14e',238],['#6fbf73',226],['#5aa0d8',214]].forEach(([c,r])=>o+=`<path d="M${400-r} 214 A${r} ${r*.72} 0 0 1 ${400+r} 214" fill="none" stroke="${c}" stroke-width="12" opacity="${dem?.2:.38}"/>`);
   let labs='', cards='';
   PLANTS.forEach(p=>{
     const w=S.plants[p.id], lock=w==null, s=lock?0:stageOf(w);
@@ -1462,7 +1490,8 @@ function drawGarden(){
     cards+=`<button class="pcard${lock?' lock':''}" data-pc="${p.id}"><b>${esc(p.name)}</b><span>${esc(lock?`Chưa mở · Ch.${p.from+1}`:`${stName}${s<4?' · Tưới':''}`)}</span></button>`;
   });
   o+=labs;
-  if(m.rain) o+=`<g stroke="#eef4f6" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round">${rainG(m.rain,820,430)}</g>`;
+  if(dem&&!m.rain)o+=`<g fill="#ffe98a" pointer-events="none">${Array.from({length:14},(_,i)=>`<circle class="fly" cx="${40+(i*173)%720}" cy="${200+(i*71)%200}" r="2.6" style="animation-delay:-${(i*.47).toFixed(2)}s"/>`).join('')}</g>`;
+  if(m.rain) o+=`<g stroke="#eef4f6" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round">${rainG(m.rain,820,460)}</g>`;
   const g=$('garden');g.innerHTML=o;
   g.querySelectorAll('.plant').forEach(el=>{el.onclick=()=>water(el.dataset.p,false);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();water(el.dataset.p,false)}}});
   const pl=$('plist');pl.innerHTML=cards;
@@ -1490,12 +1519,13 @@ function addJournal(t,k){S.journal.unshift({d:today(),k,t});S.journal=S.journal.
 function renderGarden(){
   syncDay();
   drawGarden();
+  $('lb-t').textContent=LOIBA[loiBa()];$('lb-n').onclick=()=>VOICE.say('ngay-'+loiBa());
   if(S.view==='garden'){const gm=MOODS.find(x=>x.id===S.mood&&S.moodDay===today())||MOODS[0];BG.set(gm.id==='mua'||gm.id==='giong'?'rain':'day')}
   $('s-drop').textContent=S.drops;$('s-day').textContent=S.streak;
   $('s-plant').textContent=Object.keys(S.plants).length;
   const md=S.moodDay===today()?S.mood:'';
   $('moods').innerHTML=MOODS.map(m=>`<button class="mood" data-m="${m.id}" aria-pressed="${m.id===md}">${m.n}</button>`).join('');
-  $('moods').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mood=b.dataset.m;S.moodDay=today();save();renderGarden()});
+  $('moods').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mood=b.dataset.m;S.moodDay=today();save();renderGarden();VOICE.play('troi-'+S.mood);const k=$('moods').querySelector(`[data-m="${S.mood}"]`);if(k)k.focus()});
   const m=MOODS.find(x=>x.id===md);
   const say=$('say');say.hidden=!m;if(m)say.innerHTML=`<b>Bà nói:</b> ${m.say}`;
   const got=(S.got[today()]||{});
@@ -1584,6 +1614,20 @@ function writeModal(kind){
   openModal(`<h2 id="m-title">${W[0]}</h2><label class="m-lbl" for="mt">${W[1]}</label><textarea id="mt" placeholder="Viết vài dòng ngắn thôi cũng được…"></textarea><div class="acts"><button class="btn" id="m-ok">Lưu lại</button><button class="link" id="m-x">Đóng</button></div>`);
   $('m-ok').onclick=()=>{const t=$('mt').value.trim();if(!t){$('mt').focus();return}addJournal(t,W[2]);closeModal();const crisis=isCrisis(t);reward(kind,W[3],W[4],crisis);if(crisis)support()};
 }
+/* Bản sao: người chơi tự giữ, không gửi đi đâu */
+function giuModal(){
+  openModal(`<h2 id="m-title">Cất giữ khu vườn</h2><p>Khu vườn và nhật ký chỉ nằm trong trình duyệt này. Riêng Safari trên iPhone có thể tự xóa nếu khoảng một tuần bạn không ghé. Lưu một bản sao để lỡ mất thì lấy lại, hoặc để mang sang máy khác.</p><p class="note">Bản sao có cả nhật ký của bạn. Hãy cất ở nơi chỉ mình bạn mở được.</p><p id="g-loi" role="status" hidden></p><input type="file" id="g-f" accept=".json,application/json" hidden><div class="acts"><a class="btn" id="g-luu" download="vuon-long-ban-sao.json">Lưu bản sao</a><button class="btn alt" id="g-lay">Lấy lại từ bản sao</button><button class="link" id="m-x">Đóng</button></div>`,{focus:'#g-luu'});
+  $('g-luu').href=URL.createObjectURL(new Blob([JSON.stringify({game:'vuon-long',luc:today(),data:S})],{type:'application/json'}));
+  $('g-lay').onclick=()=>$('g-f').click();
+  $('g-f').onchange=async()=>{
+    const f=$('g-f').files[0];if(!f)return;let d=null;
+    try{const j=JSON.parse(await f.text());if(j&&j.game==='vuon-long'&&j.data&&typeof j.data==='object'&&!Array.isArray(j.data))d=j.data}catch(e){}
+    if(!d){const l=$('g-loi');if(l){l.hidden=false;l.textContent='Tệp này không phải bản sao của Vườn Lòng. Bạn chọn lại nhé.'}return}
+    openModal(`<h2 id="m-title">Thay khu vườn đang có?</h2><p>Khu vườn và nhật ký trên máy này sẽ được thay bằng bản sao, không hoàn lại được.</p><div class="acts"><button class="btn pink" id="m-ok">Thay bằng bản sao</button><button class="link" id="m-x">Giữ như cũ</button></div>`,{focus:'#m-x'});
+    $('m-ok').onclick=()=>{S={...S,...d};sanitizeState();syncDay();save();closeModal({noRestore:true});show('garden');toast('Khu vườn của bạn đã về rồi.')};
+  };
+}
+$('b-giu').onclick=giuModal;
 $('a-breathe').onclick=breatheModal;
 $('a-write').onclick=()=>writeModal('write');
 $('a-thank').onclick=()=>writeModal('thank');
@@ -1595,7 +1639,7 @@ function show(v){
   clearT();VOICE.stop();S.view=v;save();
   ['story','garden','help'].forEach(k=>{$('v-'+k).hidden=k!==v;$('nav-'+k).setAttribute('aria-current',k===v)});
   if(v==='story')renderStory(false);
-  if(v==='garden')renderGarden();
+  if(v==='garden'){renderGarden();if(S.nghe!==today()){S.nghe=today();save();VOICE.play('ngay-'+loiBa())}}
   if(v==='help')BG.set('calm');
   window.scrollTo(0,0);
 }
