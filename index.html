@@ -11,7 +11,7 @@
 <meta name="description" content="Truyện tương tác và khu vườn nhỏ cho những ngày mệt. Có giọng đọc, chơi miễn phí trên trình duyệt.">
 <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Vườn Lòng: về quê ở với bà, chậm lại và thương mình">
-<meta property="og:description" content="Có những ngày mệt quá, mình chỉ muốn về nhà. 15 chương truyện có giọng đọc, chơi miễn phí.">
+<meta property="og:description" content="Có những ngày mệt quá, mình chỉ muốn về nhà. 21 chương truyện có giọng đọc, chơi miễn phí.">
 <meta property="og:url" content="https://doanhhien8386-glitch.github.io/vuon-long/"><meta property="og:image" content="https://doanhhien8386-glitch.github.io/vuon-long/assets/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -916,8 +916,172 @@ const CHAPTERS = [
   {write:'Có chuyện gì bạn vừa làm xong, mà trong lòng vẫn chưa thấy nhẹ không? Viết một dòng, hoặc để đó cũng được.'},
   {w:'Thảo', t:'Mai em nghỉ nguyên ngày. Em tính ngủ tới trưa. Mà sợ năm giờ sáng con mắt nó tự mở.'},
   {w:'', t:'Hôm sau, Thảo gửi cho Mây tấm hình cái trần nhà, kèm mấy chữ: “Chín giờ bốn mươi em mới dậy. Trần phòng em có vết nứt giống con mèo, giờ em mới biết.”', scene:'citynight'}
+]},
+/* Phần bốn: vị trí 20-25 trong mảng, hiện là chương 16-21 (15-19 là Kể thêm, không được đổi chỗ vì tiến độ lưu theo vị trí) */
+{ title:'Phong bì', feel:'Chạnh lòng', scene:'balcony', seed:null, gift:'Cái phong bì dư', kv:['Linh','Bà còn giữ cái phong bì đó hả? Thôi để dành đi. Mai mốt tui đám cưới, bà khỏi mua.'], steps:[
+  {w:'', t:'Ra Giêng, Mây nhận được thiệp cưới của Ngân, bạn hồi đại học. Thiệp gửi qua điện thoại, có nhạc, có bông rơi, và một cái mã để chuyển tiền mừng.'},
+  {w:'', t:'Nhóm chat cũ mười hai người, im re từ hồi đi Đà Lạt, tự nhiên sống dậy. Cả nhóm bàn bốn mươi phút coi đi bao nhiêu thì vừa.'},
+  {w:'Linh', t:'Năm trăm thì ngại, một triệu thì nhịn ăn. Tui bỏ phiếu cho sáu trăm, mà không ai theo tui hết.'},
+  {w:'', t:'Mây mở sổ chi tiêu. Gửi mẹ rồi, đóng tiền phòng rồi. Còn chín trăm ngàn, mà mới ngày mười hai.'},
+  {ask:'Mây tính sao với cái đám cưới này?', o:[
+    ['Đi, mừng năm trăm.','(Mây bỏ tiền vô phong bì, rồi ghi vô sổ: “Nửa tháng tới ăn trứng.”)',''],
+    ['Rủ Linh đi chung một phong bì.','Duyệt. Hai đứa một bao. Bà ghi tên đi, chữ bà đẹp hơn.','Linh'],
+    ['Nhắn thiệt với Ngân là tháng này kẹt.','(Ngân trả lời liền: “Đi người không cũng được. Tui cần người ngồi cười với tui.”)','']]},
+  {w:'', t:'Đám cưới bốn mươi bàn. Mây với Linh ngồi bàn “Bạn cô dâu”, toàn người lâu rồi không gặp.', scene:'tieccuoi'},
+  {w:'', t:'Người này mới mua nhà trả góp. Người kia có em bé. Người nọ lên trưởng phòng. Rồi có người quay qua: “Còn Mây, dạo này sao rồi?”'},
+  {ask:'Cả bàn nhìn Mây, đũa còn gắp dở miếng gỏi. Mây nói gì?', o:[
+    ['“Tui đi làm lại rồi. Lương thấp hơn hồi trước.”','(Có người “ừ” một tiếng. Rồi anh mới mua nhà nói nhỏ: “Tui nợ ngân hàng hai mươi năm lận đó.”)',''],
+    ['“Tui có trồng một chậu trầu bà.”','Nó nói thiệt đó. Nó gửi hình cái lá non cho tui coi, một tuần hai lần.','Linh'],
+    ['“Tui chưa biết kể sao. Để bữa khác nha.”','(Người kia “ừ” một tiếng, rồi hỏi qua người khác. Dưới gầm bàn, Linh đá nhẹ vô chân Mây một cái.)','']]},
+  {w:'Mây', t:'(Nghĩ thầm) Mình mừng cho tụi nó thiệt mà. Sao trong bụng cứ nhoi nhói.'},
+  {w:'', t:'Tới lúc chú rể hát, chú rể lạc tông từ câu đầu tới câu cuối. Cô dâu đứng kế bên cười, lấy khăn giấy chậm mồ hôi cho chú rể.'},
+  {w:'', t:'Tan tiệc, hai đứa đi bộ ra bãi xe, tay xách giày cao gót.', scene:'citynight'},
+  {w:'Linh', t:'Hồi nãy ai cũng mắc khoe, có tui với bà là mắc ăn. Tui đếm rồi, tui ăn bảy con tôm.'},
+  {w:'Mây', t:'Tui thấy chạnh lòng bà ơi. Kỳ ghê, đám cưới người ta mà.'},
+  {w:'Linh', t:'Kỳ gì. Tui chạnh lòng từ món khai vị lận.'},
+  {breathe:3},
+  {vid:'tay-phongbi', tay:'giay', w:'', t:'Về phòng, trong túi Mây còn một cái phong bì dư, tại người ta chỉ bán nguyên xấp. Bạn gấp nó lại giùm Mây.', xong:'Mây kẹp cái phong bì vô sổ, kế bên trang ghi tiền ăn.'},
+  {write:'Có chuyện gì của người khác làm bạn vừa mừng, vừa chạnh lòng không? Viết ra cũng được. Không ai chấm điểm đâu.'},
+  {w:'', t:'Mười một giờ đêm, Ngân nhắn: “Cưới xong đói muốn xỉu, hai vợ chồng đang ngồi ăn mì gói.” Mây cười, đứng dậy nấu nước. Mình cũng ăn một gói.', scene:'balcony'}
+]},
+{ title:'Cái ghế màu xanh', feel:'Vừa thương vừa bực', scene:'homecoming', seed:null, gift:'Con ốc dư', kv:['Bà','Người ta cho dư thiệt hả con? Bà ngồi mấy tháng rồi, mà lâu lâu bà cũng ngó coi nó rớt ra từ đâu.'], steps:[
+  {w:'', t:'Tháng Ba, trời bắt đầu nóng. Mẹ gọi, nói nhỏ như sợ ai nghe: “Bà tắm mà không chịu cho ai vô phụ. Hôm qua mẹ nghe cái rầm, chạy vô, hóa ra rớt cái gáo.”'},
+  {w:'', t:'Tối đó Mây lên mạng, đặt cho bà một cái ghế ngồi tắm, có tay vịn, chân cao su chống trơn. Màu xanh.'},
+  {w:'', t:'Cuối tuần Mây về quê, thùng hàng còn nguyên ngoài hiên. Bà để lên đó một nia củ cải phơi nắng.'},
+  {w:'Bà', t:'Ghế đó của người bệnh. Bà có bệnh đâu. Bà già có chút xíu hà.'},
+  {ask:'Mây đứng giữa cái thùng và nia củ cải. Mây nói gì?', o:[
+    ['“Lỡ bà té nữa thì sao?”','Thì bà cũng sợ chớ. Mà cái ghế đó nằm chình ình trong nhà, ngày nào bà cũng phải nhớ là bà sợ.','Bà'],
+    ['“Con mua rồi, bà ngồi thử đi mà.”','Con mua thì con ngồi đi. Cái đòn nhỏ của bà bốn chục năm nay, nó quen cái mông bà rồi.','Bà'],
+    ['Không nói gì, ngồi xuống trở củ cải phụ bà.','(Bà liếc Mây một cái.) Im vậy là đang giận bà hả? Giận thì giận, trở cho đều tay nghen.','Bà']]},
+  {w:'Mây', t:'(Nghĩ thầm) Sao mình thương bà dữ vậy, mà cũng bực bà dữ vậy trời.'},
+  {w:'', t:'Chiều, Mây ngồi bệt ngoài hiên, tự ráp cái ghế. Tờ hướng dẫn không có chữ tiếng Việt nào, hình thì nhỏ như con kiến.', scene:'ghexanh'},
+  {vid:'tay-oc', tay:'oc', w:'', t:'Bạn vặn con ốc cuối cùng giùm Mây.', xong:'Cái ghế đứng vững. Mà trong bịch còn dư một con ốc.'},
+  {w:'Bà', t:'Ủa, còn dư con ốc hả? Vậy mà con biểu bà ngồi.'},
+  {w:'', t:'Mây dò lại từng hình trong tờ hướng dẫn, vặn lại từng chỗ. Đủ hết. Con ốc đó người ta cho dư, để dành thay. Mới ngước lên, con gà mái đã nhảy lên ghế ngồi trước.'},
+  {ask:'Bà vẫn chưa chịu. Mây làm gì?', o:[
+    ['Hỏi bà ngại chuyện gì.','(Bà vặn cái khăn một hồi lâu.) Bà ngại… để cái ghế đó trong nhà, ai vô cũng biết là bà yếu rồi.','Bà'],
+    ['Đem ghế ra vườn cho bà ngồi hái rau.','Ừ, ngồi hái rau thì được. (Một lát sau, bà nhích nhích cái lưng.) Cũng êm hén.','Bà'],
+    ['Để ghế ở góc nhà tắm, không nhắc nữa.','(Mây đi nấu cơm. Bà đi ngang nhà tắm hai lần, lần nào cũng ngó vô một cái.)','']]},
+  {breathe:3},
+  {w:'Bà', t:'Hồi đó bà tắm cho con, con cũng la làng, không chịu. Con nói con lớn rồi. Lúc đó con bốn tuổi.'},
+  {w:'Mây', t:'Rồi bà làm sao?'},
+  {w:'Bà', t:'Bà quay mặt đi chỗ khác, đứng canh. Con xối ba gáo nước là chạy ra, xà bông còn nguyên trên đầu.'},
+  {write:'Có ai mà bạn vừa thương vừa bực không? Viết cả hai thứ ra đây cũng được. Viết mỗi cái bực thôi cũng được.'},
+  {w:'', t:'Tối đó, bà vô tắm, dặn vọng ra: “Đứng đó cũng được, mà quay mặt đi nghen.” Mây quay mặt ra vườn. Nghe tiếng gáo, tiếng nước, rồi tiếng chân ghế kéo một cái rột.', scene:'night'},
+  {w:'Bà', t:'Bà để cái thau lên ghế thôi nghen. Chớ bà không có ngồi đâu.'},
+  {w:'', t:'Bà tắm xong, kêu Mây vô dọn giùm. Cái thau nằm dưới đất. Còn mặt ghế thì ướt nhẹp, ấm ấm.'}
+]},
+{ title:'Báo giá', feel:'Thấy mình không xứng', scene:'banhtrang', seed:null, gift:'Tờ giấy tạm tính', kv:['Mây','Tờ này gạch xóa tới bốn lần. Lần nào cũng là mình tự bớt của mình, chớ cô Bảy đã nói tiếng nào đâu.'], steps:[
+  {w:'', t:'Cô Bảy đầu hẻm bán bánh tráng trộn hai mươi năm, nay tính đóng bịch bán trên mạng. Cô hỏi Mây: “Con vẽ cho cô cái nhãn, lấy nhiêu?”'},
+  {w:'Mây', t:'Dạ… để con tính rồi con gửi cô nha.'},
+  {w:'', t:'Lần đầu có người tự tìm tới Mây, không qua công ty nào. Mây vui tới nỗi bưng lộn chén nước me lên húp.'},
+  {w:'', t:'Về phòng, Mây ghi ra giấy: ba triệu. Nhìn một hồi, Mây gạch đi, ghi hai triệu. Rồi một triệu rưỡi. Rồi tám trăm.', scene:'notebook'},
+  {w:'Mây', t:'(Nghĩ thầm) Mình là ai mà đòi ba triệu. Lỡ cô chê. Lỡ mình vẽ dở. Hay thôi, vẽ giùm luôn cho rồi.'},
+  {ask:'Cây viết dừng ở số tám trăm. Mây làm gì?', o:[
+    ['Hỏi Thảo coi ba triệu có mắc không.','Chị tính coi chị làm mấy bữa. Tám trăm mà làm nguyên tuần, rồi tuần đó chị ăn gì?','Thảo'],
+    ['Gọi cho mẹ.','Hồi mẹ mới nhận may lại, người ta hỏi nhiêu, mẹ nói “dạ tùy chị”. Người ta đưa hai chục. Bữa sau mẹ viết giá ra giấy, dán lên tường.','Mẹ'],
+    ['Đếm số giờ mình sẽ làm.','(Sáu buổi tối với một ngày Chủ nhật. Chia ra, một giờ được hai mươi lăm ngàn, mà chưa trừ tiền in thử.)','']]},
+  {w:'', t:'Mây lấy tờ giấy mới, viết lại từ đầu. Vẽ nháp mấy bữa, sửa mấy lần, in thử hết bao nhiêu, mỗi thứ một dòng. Cộng lại: hai triệu bảy.'},
+  {breathe:3},
+  {w:'', t:'Sáng hôm sau, Mây ra xe cô Bảy, đưa tờ giấy. Cái miệng tự nhiên muốn nói thêm: “Mà cô cho nhiêu cũng được.”', scene:'banhtrang'},
+  {ask:'Cô Bảy nheo mắt coi tờ giấy. Mây làm gì?', o:[
+    ['Đứng im, không nói thêm.','(Im được bảy giây. Với Mây, dài bằng một bài hát. Rồi cô Bảy hỏi: “Tiền in thử có trong này chưa con?”)',''],
+    ['“Dạ, con giải thích từng khoản nha cô.”','(Mây nói một hơi, tay chỉ lung tung. Cô Bảy gật gù: “Nói vậy cô mới hiểu. Chớ ghi một cục, cô tưởng con nói đại.”)',''],
+    ['“Nếu hơi nhiều thì mình bớt việc lại, cô.”','(Cô Bảy gạch liền một khoản: “Vậy khỏi vẽ trái ớt biết cười. Cô thấy nó ghê ghê.”)','']]},
+  {w:'', t:'Cô tính nhẩm, ngón tay gõ gõ lên hũ muối tôm. “Nhiều hơn cô tưởng đó con. Thôi, cô đưa trước một triệu, còn lại cuối tháng cô đưa.”'},
+  {w:'Mây', t:'Dạ. Mà cô ghi giùm con chữ “cuối tháng” đó vô giấy nha cô.'},
+  {w:'', t:'Cô Bảy cười ha hả, ghi liền. Chữ cô bự như chữ trên bảng hiệu.'},
+  {write:'Nếu muốn, bạn ghi lại một việc mình đã làm, mà chưa ai thấy là nó cực. Một dòng thôi cũng được.'},
+  {w:'', t:'Ba tuần sau, trên xe bánh tráng treo một dãy bịch mới. Nhãn màu vàng nghệ, không có trái ớt nào cười.'},
+  {w:'', t:'Có hai đứa học sinh đứng mua. Một đứa nói: “Cái bịch dễ thương ghê.” Mây đứng kế bên, giả bộ coi điện thoại, nghe hết.'}
+]},
+{ title:'Hết chuyện để kể', feel:'Trống rỗng', scene:'baixe', seed:null, gift:'Vé giữ xe', kv:['Chị An','Vé này em bỏ quên trên ghế. Chị cất giùm. Bữa đó chắc em phải năn nỉ chú giữ xe dữ lắm hả?'], steps:[
+  {w:'', t:'Tháng Năm. Mây tới gặp chị An, lần thứ chín. Trước khi vô, Mây đứng ngoài bãi xe, ráng nghĩ coi bữa nay kể chuyện gì.'},
+  {w:'Chị An', t:'Tuần này của em sao rồi?', scene:'counsel'},
+  {w:'Mây', t:'Dạ… bình thường. Em đi làm, em nấu cơm, em ngủ. Hết rồi chị.'},
+  {w:'', t:'Hai chị em ngồi im. Cái quạt quay qua, rồi quay lại. Tự nhiên Mây thấy kỳ kỳ, y như quên làm chuyện gì.'},
+  {ask:'Mây nói tiếp sao?', o:[
+    ['“Em thấy hơi… chán, chị.”','Ừ. Mà em nói chữ đó nhỏ xíu, giống như sợ nó nghe.','Chị An'],
+    ['“Vậy là em ổn rồi hả chị?”','Cái đó chị không chấm điểm được. Em thấy sao? Chưa biết cũng được.','Chị An'],
+    ['“Để em ráng nhớ coi có gì buồn không.”','Khỏi ráng. Ở đây đâu có điểm danh chuyện buồn.','Chị An']]},
+  {w:'Mây', t:'Hồi đó ngày nào em cũng lo. Giờ bớt rồi, em như đứng giữa cái phòng mới dọn xong, nói gì cũng nghe vang.'},
+  {w:'Chị An', t:'Ừ. Phòng đó em mới dọn mà, chưa quen đâu.'},
+  {w:'Mây', t:'Mà em mắc cỡ lắm chị. Tới lúc yên rồi, lại ngồi càm ràm.'},
+  {w:'Chị An', t:'Than thì cứ than. Còn bữa nào em thấy trống tới mức không muốn làm gì nữa, em nhắn chị liền nghen. Đừng đợi tới hẹn.'},
+  {breathe:3},
+  {w:'', t:'Còn mười lăm phút. Không ai nói gì quan trọng. Hai chị em bàn coi trầu bà có nên thay chậu không.'},
+  {w:'', t:'Ra tới bãi xe, Mây lục hết túi không thấy vé. Chú giữ xe nhìn Mây từ đầu tới chân: “Vậy trong cốp xe con có gì?”', scene:'baixe'},
+  {ask:'Mây trả lời sao?', o:[
+    ['“Dạ, cái áo mưa với hai trái quýt.”','(Chú mở cốp. Ba trái quýt, một trái đã mốc. Chú gật đầu: “Ừ, xe của con.”)',''],
+    ['“Dạ… con không nhớ nữa.”','(Hai chú cháu cùng mở cốp ra coi. Một cái áo mưa, ba trái quýt, một chiếc vớ. “Của con hả?” “Dạ. Chắc của con.”)',''],
+    ['“Chú ơi, con tới đây chín lần rồi.”','(Chú cười: “Chú nhớ mặt con mà. Ai cũng quên hết, bữa trước chú còn quên xe của chú.” Rồi chú dắt xe ra giùm.)','']]},
+  {w:'', t:'Còn cả buổi chiều, Mây không biết làm gì. Mây ghé bờ kênh coi người ta thả diều. Con diều lên chừng ba thước thì rớt. Lên lại, rồi rớt nữa.', scene:'citynight'},
+  {write:'Bữa nay của bạn có gì? Viết một chuyện nhỏ xíu, chán cũng được. Không có gì thì viết “không có gì”.'},
+  {w:'Bà', t:'A lô, Mây hả? Bữa nay có gì vui không con?', scene:'balcony'},
+  {w:'Mây', t:'Dạ, bữa nay con không có gì hết, bà ơi.'},
+  {w:'Bà', t:'Ừ, bà cũng vậy. Ngồi ngó con gà từ sáng tới giờ. Thôi khoan cúp máy nghen. Hai bà cháu mình ngồi không với nhau chút.'}
+]},
+{ title:'Mười giờ rưỡi đêm', feel:'Quá tải', scene:'tinnhan', seed:null, gift:'Cọng dây sạc', kv:['Linh','Trời, dây này quấn băng keo ba lớp rồi đó. Bà bỏ đi, tui mua cho bà cọng mới.'], steps:[
+  {w:'', t:'Tháng Sáu, mười giờ rưỡi đêm. Mây vừa nằm xuống thì điện thoại rung. Rồi rung nữa. Rồi rung hoài.'},
+  {w:'', t:'Sếp: “Em sửa giùm anh mấy trang trình chiếu, mai họp.” Mẹ: “Con ơi, Zalo của mẹ nó đi đâu mất tiêu rồi.” Thảo: “Chị ngủ chưa chị.”'},
+  {w:'', t:'Linh thì gửi hình tô hủ tiếu: “Đi không?” Pin còn bốn phần trăm. Cọng dây sạc phải cầm đúng một kiểu, nó mới chịu vô điện.'},
+  {w:'Mây', t:'(Nghĩ thầm) Ai cũng cần mình một chút. Mà mình thì còn có chút xíu à.'},
+  {ask:'Điện thoại sắp tắt. Mây trả lời ai trước?', o:[
+    ['Mẹ. Sợ mẹ lo.','Mẹ kiếm ra rồi. Nó chui vô chỗ tên “Tiện ích”. Mẹ có cất nó vô đó đâu. Mà sao giờ này con chưa ngủ?','Mẹ'],
+    ['Linh. Trả lời bằng một cái mặt khóc.','Mặt đó là đói hay mệt? Mệt thì thôi nằm đi, tui ăn giùm phần bà.','Linh'],
+    ['Không ai hết. Úp điện thoại xuống.','(Căn phòng im được hai phút. Rồi Mây lật máy lên lại. Tò mò quá, chịu không nổi.)','']]},
+  {w:'', t:'Rồi máy tắt. Màn hình đen thui, thấy rõ mặt mình trong đó.'},
+  {breathe:3},
+  {w:'', t:'Mây cắm sạc, lấy cuốn sổ, viết bốn cái tên xuống. Kế bên mỗi tên, Mây ghi một chữ: “nay”, hoặc “mai”.'},
+  {w:'', t:'Chuyện của sếp: mai. Chuyện của mẹ: mai. Hủ tiếu: thèm, mà mai. Tới Thảo, Mây dừng lại. Thảo ít khi nhắn giờ này. Mây ghi: “nay”.'},
+  {w:'Thảo', t:'Em đang ngồi trước phòng trọ nè chị. Chủ nhà đòi thêm tiền cọc, không có thì mai dọn. Em soạn đồ rồi, có hai bịch à.'},
+  {ask:'Mây nói gì với Thảo?', o:[
+    ['“Em qua chị ngủ đi. Rồi mai tính.”','Dạ. Mà phòng chị có chút xíu… Thôi, em nằm dưới đất, em dễ ngủ lắm.','Thảo'],
+    ['“Chờ chút, chị kêu Linh qua chở em.”','Hủ tiếu để đó. Gửi địa chỉ đây, tui chạy liền. Nói con nhỏ đứng chỗ nào có đèn nghen.','Linh'],
+    ['“Chị cũng đang rối lắm. Mà em qua đây đi.”','Dạ… nghe chị nói vậy, em đỡ ngại ghê. Em qua liền nghen.','Thảo']]},
+  {w:'', t:'Mười hai giờ, Linh chở Thảo tới, tay lái treo hai bịch đồ, thêm ba bịch hủ tiếu mua dọc đường. Phòng có chút xíu, ba đứa ngồi, ai quay người là đụng cái nồi.', scene:'hutieu'},
+  {w:'Linh', t:'Rồi mai bà nói với sếp sao?'},
+  {w:'Mây', t:'Tui nhắn rồi. Tám giờ tui vô làm. Có mười trang hà, mười giờ ổng mới họp.'},
+  {vid:'tay-tatden', tay:'den', w:'', t:'Một giờ sáng. Bạn tắt đèn giùm ba đứa.', xong:'Trong bóng tối, có tiếng Linh: “Ai đạp trúng chân tui vậy?”'},
+  {write:'Bây giờ có mấy thứ đang đòi bạn? Viết hết ra đây. Cái nào để mai được thì ghi chữ “mai” kế bên.'},
+  {w:'', t:'Sáng hôm sau, mười trang xong lúc chín giờ rưỡi. Sếp trả lời bằng hình một ngón tay cái. Mây ngủ gật trong buổi họp, may mà ngồi hàng cuối.', scene:'office'},
+  {w:'', t:'Còn Thảo xin ở ké “chừng một tuần”. Tối đó, trong cái ly trên bồn rửa mặt có thêm một cây bàn chải.', scene:'balcony'}
+]},
+{ title:'Một ngày không có gì', feel:'Bình thường', scene:'balcony', seed:null, gift:'Cái ly thứ tư', kv:['Linh','Ly đó của tui nha. Mẻ một chút cũng là của tui.'], steps:[
+  {w:'', t:'Chủ nhật. Tám giờ sáng Mây mới dậy. Không phải vì chuông báo thức, mà vì Thảo chiên trứng khét.'},
+  {w:'Thảo', t:'Khét có một bên thôi chị. Bên kia ăn được.'},
+  {w:'', t:'Thảo nói ở ké một tuần. Nay là tuần thứ tư, hai chị em chia gạo, chia tiền điện. Trong phòng có thêm một cái nệm xếp, một chậu hành, và rất nhiều tóc rụng.'},
+  {w:'', t:'Linh nhắn: “Nay có gì mới không?” Mây gõ “không”, xóa đi, rồi gõ lại: “Có con mèo lạ qua nằm lên đồ mới giặt.”'},
+  {w:'Linh', t:'Vậy mà kêu không có gì. Chụp hình con mèo gửi tui coi.'},
+  {ask:'Cả buổi trưa trống trơn. Mây làm gì?', o:[
+    ['Ngủ.','(Mây ngủ một giấc tới ba giờ chiều, dậy còn hằn lằn chiếu trên má. Không bỏ lỡ cái gì hết.)',''],
+    ['Gội đầu, ngồi cho tóc tự khô.','(Mây ngồi ngoài ban công, tóc nhỏ nước xuống chậu trầu bà. Coi như tưới luôn.)',''],
+    ['Vẽ chơi, không cho ai coi.','(Mây vẽ con mèo nằm trên đống đồ. Vẽ xấu hơn mọi bữa. Mây để nguyên, không sửa.)','']]},
+  {w:'', t:'Chiều, Mây ra chợ mua cái ly thứ tư, cái ly đã ghi trong sổ từ hồi tháng Chạp. Cô bán hàng bớt năm ngàn, vì cái quai mẻ một chút.'},
+  {w:'', t:'Bà gọi hình lên. Bà đang ngồi hái rau, ngồi trên cái ghế màu xanh.'},
+  {w:'Mây', t:'Ủa, bà nói bà không ngồi ghế đó mà?'},
+  {w:'Bà', t:'Bà có ngồi đâu. Bà giữ chỗ cho con gà.'},
+  {breathe:3},
+  {vid:'n-thao', nho:'c24-s10', v:[
+    ['Thảo','Chị nhớ bữa chị nói “qua ngủ đi rồi mai tính” không? Em tính hoài chưa ra, nên em còn ở đây nè.'],
+    ['Thảo','Chị nhớ bữa chị kêu chị Linh qua chở em không? Lúc đó em ngồi đếm đồ. Có hai bịch mà em đếm tới bốn lần.'],
+    ['Thảo','Chị nhớ bữa chị nói chị cũng đang rối không? Em nhớ câu đó hoài. Em cứ tưởng mấy chị lớn là hết rối rồi chớ.']]},
+  {w:'', t:'Mười một giờ đêm. Mưa gõ lộp độp trên mái tôn. Điện thoại của Thảo rung. Thảo ngồi dậy, mở máy tính, mặt xanh lè dưới ánh màn hình.', scene:'nuocgung'},
+  {w:'Thảo', t:'Anh Phát nói em làm sai hết cái file rồi chị. Mai khách coi rồi. Chắc người ta hết cần em quá.'},
+  {w:'', t:'Mây nhìn cái lưng còng của Thảo. Tự nhiên Mây nhớ cái đêm mình ngồi y vậy, ở nhà bà.'},
+  {vid:'tay-gung', tay:'rot', w:'', t:'Mây đập củ gừng, nấu nước. Bạn rót giùm Mây một ly.', xong:'Khói bay lên, thơm cay cay. Đúng cái ly mẻ quai mới mua.'},
+  {w:'', t:'Mây đặt ly nước gừng cạnh máy tính, không hỏi gì, kéo ghế ngồi xuống bên cạnh.'},
+  {w:'Mây', t:'Chị ngồi đây chơi thôi. Em làm thì làm, mà nghỉ thì cũng được.'},
+  {ask:'Thảo hỏi: “Rồi chị không ngủ hả?” Mây nói gì?', o:[
+    ['“Chút nữa. Mưa nghe đã quá.”','(Hai chị em ngồi nghe mưa. Thảo sửa được ba dòng, rồi ngủ gục trên vai Mây.)',''],
+    ['“Đưa chị coi phụ một trang.”','(Hóa ra anh Phát mở nhầm bản cũ. Thảo tức tới chảy nước mắt. Hai chị em ngồi nói xấu anh Phát một hồi, rồi mới đi ngủ.)',''],
+    ['“Để sáng mai coi lại, em.”','Dạ. Mà sao câu đó nghe giống bà quá vậy chị?','Thảo']]},
+  {write:'Nếu bữa nay bạn là người kéo cái ghế, bạn muốn ngồi xuống cạnh ai? Ngồi cạnh chính mình cũng được.'},
+  {w:'', t:'Khuya, mưa ngớt. Mây tắt đèn, nằm xuống. Mai thứ Hai, có cái áo chưa ủi, có chậu hành phải tưới.'},
+  {w:'', t:'Bữa sau, Mây kể cho bà nghe về ngày Chủ nhật đó. Không có gì đáng kể hết. Mà hai bà cháu nói chuyện gần một tiếng.'}
 ]}
 ];
+const laThem=i=>i>14&&i<20, soCh=i=>i>19?i-4:i+1, nhanCh=i=>laThem(i)?'Kể thêm':'Chương '+soCh(i), CHUOI=[...Array(15).keys(),...Array(CHAPTERS.length-20).fill(0).map((_,i)=>i+20)];
 
 /* ====== CẢNH ====== */
 const SCENES = {
@@ -938,10 +1102,10 @@ const SCENES = {
 SCENES.tetme = {...SCENES.tet, show:['tet','me']};
 SCENES.counsel = {...SCENES.balcony};
 SCENES.laptop = {...SCENES.rain}; SCENES.river = {...SCENES.dusk}; SCENES.sewing = {...SCENES.night}; SCENES.market = {...SCENES.dusk};
-SCENES.moon = {...SCENES.night}; SCENES.bengoi = {...SCENES.dusk}; SCENES.tramxe = {...SCENES.citynight}; SCENES.notebook = {...SCENES.night}; SCENES.bamboo = {...SCENES.noon}; SCENES.stranger = {...SCENES.bus}; SCENES.pantry = {...SCENES.office}; SCENES.soup = {...SCENES.balcony}; SCENES.morning = {...SCENES.homecoming}; SCENES.cover = {...SCENES.homecoming}; SCENES.hospital = {...SCENES.counsel}; SCENES.sewing2 = {...SCENES.balcony}; SCENES.rooftop = {...SCENES.dusk}; SCENES.benbac = {...SCENES.dusk}; SCENES.demkhuya = {...SCENES.night}; SCENES.phonglinh = {...SCENES.counsel};
+SCENES.moon = {...SCENES.night}; SCENES.bengoi = {...SCENES.dusk}; SCENES.tramxe = {...SCENES.citynight}; SCENES.tieccuoi = {...SCENES.evening}; SCENES.ghexanh = {...SCENES.homecoming}; SCENES.banhtrang = {...SCENES.market}; SCENES.baixe = {...SCENES.day}; SCENES.tinnhan = {...SCENES.citynight}; SCENES.hutieu = {...SCENES.citynight}; SCENES.nuocgung = {...SCENES.night}; SCENES.notebook = {...SCENES.night}; SCENES.bamboo = {...SCENES.noon}; SCENES.stranger = {...SCENES.bus}; SCENES.pantry = {...SCENES.office}; SCENES.soup = {...SCENES.balcony}; SCENES.morning = {...SCENES.homecoming}; SCENES.cover = {...SCENES.homecoming}; SCENES.hospital = {...SCENES.counsel}; SCENES.sewing2 = {...SCENES.balcony}; SCENES.rooftop = {...SCENES.dusk}; SCENES.benbac = {...SCENES.dusk}; SCENES.demkhuya = {...SCENES.night}; SCENES.phonglinh = {...SCENES.counsel};
 /* Ảnh cảnh do Gemini vẽ (thư mục assets). Thiếu ảnh nào thì game tự dùng hình SVG vẽ tay ở trên. */
 const ART = {bad:{},pre:{}};
-['day','rain','dusk','night','noon','evening','tet','tetme','bus','office','balcony','citynight','cafe','counsel','homecoming','laptop','river','sewing','market','moon','notebook','bamboo','stranger','pantry','soup','morning','cover','hospital','sewing2','rooftop','benbac','demkhuya','phonglinh','bengoi','tramxe'].forEach(k=>{ART[k]='assets/scene-'+k+'.jpg'});
+['day','rain','dusk','night','noon','evening','tet','tetme','bus','office','balcony','citynight','cafe','counsel','homecoming','laptop','river','sewing','market','moon','notebook','bamboo','stranger','pantry','soup','morning','cover','hospital','sewing2','rooftop','benbac','demkhuya','phonglinh','bengoi','tramxe','tieccuoi','ghexanh','banhtrang','baixe','tinnhan','hutieu','nuocgung'].forEach(k=>{ART[k]='assets/scene-'+k+'.jpg'});
 function preloadScene(k){if(!k||!ART[k]||ART.pre[k]||ART.bad[k])return;ART.pre[k]=1;const i=new Image();i.src=ART[k]}
 /* Chân dung cắt từ assets/char-sheet.jpg: [x, y] tâm khuôn mặt trong ảnh gốc 1344×756 */
 const FACE = {'Mây':[348,112],'Bà':[672,168],'Mẹ':[996,118]};
@@ -1185,7 +1349,7 @@ const BG=(()=>{
   let ctx=null, master=null, bufs=null, on=false, wanted='day';
   let active=null, activeName='', stopT=0, visT=0, hidden=document.hidden, armed=false;
 
-  const norm=n=>n==='hospital'||n==='phonglinh'?'calm':n==='benbac'||n==='bengoi'||n==='tramxe'?'dusk':n==='demkhuya'?'night':n==='sewing2'?'day':n==='rooftop'?'dusk':n==='moon'||n==='notebook'?'night':n==='bamboo'?'noon':n==='stranger'||n==='pantry'?'calm':n==='soup'||n==='morning'||n==='cover'?'day':n==='laptop'?'rain':n==='river'||n==='market'?'dusk':n==='sewing'?'night':n==='tetme'?'tet':(n==='bus'||n==='office'||n==='citynight'||n==='cafe'||n==='counsel'?'calm':(n==='balcony'||n==='homecoming'?'day':(SCENES[n]||n==='calm'?n:'day')));
+  const norm=n=>n==='hospital'||n==='phonglinh'?'calm':n==='tinnhan'||n==='hutieu'||n==='nuocgung'?'night':n==='tieccuoi'?'evening':n==='ghexanh'||n==='banhtrang'||n==='baixe'?'day':n==='benbac'||n==='bengoi'||n==='tramxe'?'dusk':n==='demkhuya'?'night':n==='sewing2'?'day':n==='rooftop'?'dusk':n==='moon'||n==='notebook'?'night':n==='bamboo'?'noon':n==='stranger'||n==='pantry'?'calm':n==='soup'||n==='morning'||n==='cover'?'day':n==='laptop'?'rain':n==='river'||n==='market'?'dusk':n==='sewing'?'night':n==='tetme'?'tet':(n==='bus'||n==='office'||n==='citynight'||n==='cafe'||n==='counsel'?'calm':(n==='balcony'||n==='homecoming'?'day':(SCENES[n]||n==='calm'?n:'day')));
   const rnd=(a,b)=>a+Math.random()*(b-a);
 
   /* Nhạc Gemini viết: bản ngày và bản đêm, phát qua cùng nút Âm thanh */
@@ -1558,7 +1722,7 @@ function breath(host,cycles,done){
 }
 
 /* ====== CÂU CHUYỆN ====== */
-const unlocked=i=>i>14?S.done.includes(14):i===0||S.done.includes(i-1)||(i===14&&S.done.includes(12)); // chương bệnh viện được phép bỏ qua
+const unlocked=i=>laThem(i)||i===20?S.done.includes(14):i===0||S.done.includes(i-1)||(i===14&&S.done.includes(12)); // chương bệnh viện được phép bỏ qua
 const spk=w=>`<div class="spk">${face(w)}<span class="${whoCls(w)}">${w}</span></div>`;
 const whoCls=w=>w==='Bà'?'who':w==='Mây'?'who m':w==='Mẹ'?'who me':'who o';
 function sceneFor(c,step){let sc=c.scene;for(let i=0;i<=Math.min(step,c.steps.length-1);i++)if(c.steps[i].scene)sc=c.steps[i].scene;return sc}
@@ -1579,11 +1743,17 @@ function giftSvg(i){
   icons[17]='<g transform="rotate(-8 36 36)"><path d="M10 24H62V32A4 4 0 0 0 62 40V48H10V40A4 4 0 0 0 10 32Z" fill="#f3e6c4" stroke="#8a6a48" stroke-width="2.3"/><path d="M46 25V47" stroke="#8a6a48" stroke-width="1.8" stroke-dasharray="3 3"/><path d="M16 40C20 36 24 44 28 40C32 36 36 44 40 40" fill="none" stroke="#7d6aa8" stroke-width="2.3" stroke-linecap="round"/><path d="M18 31H36" stroke="#b9a9d4" stroke-width="2.3" stroke-linecap="round"/></g>';
   icons[18]='<g transform="rotate(-14 36 36)"><path d="M8 28L12 25L10 31H62L60 35L64 38L60 42L62 46H10L13 41L8 38L12 34Z" fill="#d9584a" stroke="#9c3a30" stroke-width="2.3" stroke-linejoin="round"/><path d="M18 35H46" stroke="#f0998d" stroke-width="3" stroke-linecap="round"/></g>';
   icons[19]='<path d="M18 10H54V60L48 55L42 60L36 55L30 60L24 55L18 60Z" fill="#fffdf6" stroke="#b9ad93" stroke-width="2.4" stroke-linejoin="round"/><path d="M25 21H47M25 29H47M25 37H39" stroke="#b9ad93" stroke-width="2.4" stroke-linecap="round"/><path d="M36 45L40 49L48 40" fill="none" stroke="#2f6b3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+  icons[20]='<rect x="8" y="18" width="56" height="38" rx="3" fill="#d9584a" stroke="#9c3a30" stroke-width="2.4"/><path d="M8 21L36 42L64 21" fill="none" stroke="#9c3a30" stroke-width="2.4" stroke-linejoin="round"/><circle cx="36" cy="40" r="6" fill="#f2c14e" stroke="#b5862a" stroke-width="1.8"/>';
+  icons[21]='<path d="M31 32H41V60L36 65L31 60Z" fill="#c3ccce" stroke="#6f7b7e" stroke-width="2.2" stroke-linejoin="round"/><path d="M31 40L41 43M31 47L41 50M31 54L41 57" stroke="#6f7b7e" stroke-width="2"/><path d="M16 22L26 9H46L56 22L46 34H26Z" fill="#dfe5e6" stroke="#6f7b7e" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 22H44M36 14V30" stroke="#55615f" stroke-width="3.4" stroke-linecap="round"/>';
+  icons[22]='<path d="M15 9H57V63H15Z" fill="#fffdf6" stroke="#b9ad93" stroke-width="2.3" stroke-linejoin="round"/><path d="M23 20H45M23 31H43M23 42H41" stroke="#8a7f68" stroke-width="2.6" stroke-linecap="round"/><path d="M20 24L48 16M20 35L46 27M20 46L44 38" stroke="#c4483a" stroke-width="2.4" stroke-linecap="round"/><path d="M23 54H49" stroke="#2f6b3f" stroke-width="3.4" stroke-linecap="round"/>';
+  icons[23]='<g transform="rotate(-8 36 36)"><path d="M9 22H63V31A5 5 0 0 0 63 41V50H9V41A5 5 0 0 0 9 31Z" fill="#a9cbd8" stroke="#4f7d8e" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 24V48" stroke="#4f7d8e" stroke-width="2" stroke-dasharray="3 3"/><circle cx="36" cy="41" r="4" fill="none" stroke="#2f5563" stroke-width="2.4"/><circle cx="52" cy="41" r="4" fill="none" stroke="#2f5563" stroke-width="2.4"/><path d="M36 41L42 32H49L52 41M42 32L46 41H36" fill="none" stroke="#2f5563" stroke-width="2.2" stroke-linejoin="round"/></g>';
+  icons[24]='<path d="M20 14V26C20 40 52 30 52 44C52 58 20 50 20 62" fill="none" stroke="#e9ebe6" stroke-width="6" stroke-linecap="round"/><path d="M20 14V26C20 40 52 30 52 44C52 58 20 50 20 62" fill="none" stroke="#8b958f" stroke-width="2" stroke-linecap="round"/><rect x="14" y="6" width="12" height="13" rx="2.5" fill="#fff" stroke="#6f7b7e" stroke-width="2.2"/><path d="M28 33L45 36" stroke="#d9584a" stroke-width="9" stroke-linecap="round"/>';
+  icons[25]='<path d="M16 20H50V50A9 9 0 0 1 41 59H25A9 9 0 0 1 16 50Z" fill="#fbf8ef" stroke="#8a6a48" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 28H55A8 8 0 0 1 55 44H50" fill="none" stroke="#8a6a48" stroke-width="4"/><path d="M59 31L63 27L64 34Z" fill="#fff" stroke="#8a6a48" stroke-width="1.4"/><path d="M17 27H49" stroke="#e0b45a" stroke-width="6"/><path d="M27 14Q24 9 28 5M39 14Q36 9 40 5" fill="none" stroke="#b5a38d" stroke-width="2.2" stroke-linecap="round"/>';
   return `<svg viewBox="0 0 72 72" aria-hidden="true">${icons[i]||'<circle cx="36" cy="36" r="22" fill="#dbead7" stroke="#2f6b3f" stroke-width="2.5"/>'}</svg>`;
 }
 
 /* Câu chuyện nhớ lựa chọn: S.pick['c{chương}-s{bước}'] = lựa chọn. 0 gồng, 1 chia sẻ, 2 lắng lại */
-const NEO={'c0-s6':[0,1,2],'c1-s2':[1,0,2],'c4-s4':[0,1,2],'c5-s2':[0,1,2],'c6-s3':[0,1,2],'c7-s4':[0,1,2],'c8-s3':0,'c9-s8':[1,1,1],'c10-s4':[0,1,2],'c12-s9':0};
+const NEO={'c0-s6':[0,1,2],'c1-s2':[1,0,2],'c4-s4':[0,1,2],'c5-s2':[0,1,2],'c6-s3':[0,1,2],'c7-s4':[0,1,2],'c8-s3':0,'c9-s8':[1,1,1],'c10-s4':[0,1,2],'c12-s9':0,'c24-s10':0};
 const sid=(ch,k)=>{const st=CHAPTERS[ch].steps;if(st[k].vid)return st[k].vid;let n=0;for(let i=0;i<k;i++)if(!st[i].vid)n++;return `c${ch}-s${n}`};
 function tone(){const t=[0,0,0];for(const k in NEO){const p=S.pick[k];if(NEO[k]&&p!=null)t[NEO[k][p]]++}
   const m=Math.max(...t);return m?[1,2,0].find(i=>t[i]===m):null}
@@ -1595,6 +1765,7 @@ function lineOf(ch,k){
 }
 /* ====== CHẠM TAY ======  Bước nhỏ làm bằng tay, lúc nào cũng bấm Tiếp tục để bỏ qua được */
 const TAY={
+  oc:{nhan:'Vuốt vòng vòng để vặn ốc',n:5,ve:k=>`<rect x="40" y="98" width="220" height="30" rx="8" fill="#5fa08a" stroke="#3b7362" stroke-width="2.5"/><rect x="143" y="${58+k*10}" width="14" height="40" fill="#b9c2c4" stroke="#6f7b7e" stroke-width="2"/><path d="M143 ${68+k*10}l14 5M143 ${78+k*10}l14 5M143 ${88+k*10}l14 5" stroke="#6f7b7e" stroke-width="1.6"/><rect x="40" y="98" width="220" height="30" rx="8" fill="#5fa08a" stroke="#3b7362" stroke-width="2.5"/><g transform="translate(150 ${54+k*10}) rotate(${k*60})"><path d="M-20 0L-10 -14H10L20 0L10 14H-10Z" fill="#d5dcdd" stroke="#6f7b7e" stroke-width="2.5" stroke-linejoin="round"/><path d="M-9 0H9M0 -9V9" stroke="#55615f" stroke-width="3.5" stroke-linecap="round"/></g>`},
   chuong:{nhan:'Vuốt trên phím chuông để mở tiếng',n:3,ve:k=>`<rect x="92" y="6" width="116" height="138" rx="14" fill="#4a5b63" stroke="#2f3c42" stroke-width="2.5"/><rect x="104" y="18" width="92" height="58" rx="5" fill="${k>1?'#fdf0c4':'#cfdde0'}"/><path d="M134 60C138 56 138 50 138 44C138 34 162 34 162 44C162 50 162 56 166 60Z" fill="#33423a"/><circle cx="150" cy="65" r="4" fill="#33423a"/>${k<2?`<path d="M130 32L${k?150:170} ${k?51:70}" stroke="#c4483a" stroke-width="5" stroke-linecap="round"/>`:'<path d="M126 38C121 44 121 52 126 58M174 38C179 44 179 52 174 58M118 32C110 42 110 54 118 64M182 32C190 42 190 54 182 64" fill="none" stroke="#c98a2b" stroke-width="3" stroke-linecap="round"/>'}<g fill="#dfe7e6"><rect x="104" y="86" width="26" height="13" rx="4"/><rect x="137" y="86" width="26" height="13" rx="4"/><rect x="170" y="86" width="26" height="13" rx="4"/><rect x="104" y="104" width="26" height="13" rx="4"/><rect x="137" y="104" width="26" height="13" rx="4"/><rect x="170" y="104" width="26" height="13" rx="4"/><rect x="104" y="122" width="26" height="13" rx="4"/><rect x="137" y="122" width="26" height="13" rx="4"/></g><rect x="170" y="122" width="26" height="13" rx="4" fill="#e8b23f"/>`},
   giay:{nhan:'Vuốt để gấp giấy',n:4,ve:k=>{const w=[180,180,90,90][k],h=[120,62,62,34][k],x=150-w/2,y=78-h/2;
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#efdfb6" stroke="#b89b62" stroke-width="2.5"/>${k===0?'<path d="M60 78H240M150 18V138" stroke="#d3bb85" stroke-width="2"/><path d="M84 42H150M84 56H206M84 98H198M84 112H176" stroke="#c4a973" stroke-width="3" stroke-linecap="round"/>':k<3?`<path d="M${x} ${y+h/2}H${x+w}" stroke="#d3bb85" stroke-width="2"/>`:''}`}},
@@ -1650,11 +1821,12 @@ function renderStory(moveFocus){
     paint('cover');
     chip.innerHTML='<b>Vườn Lòng</b>';
     if(!S.done.length)VOICE.play('chao');
-    const chBtn=(c,i)=>{const ok=unlocked(i),d=S.done.includes(i);return `<button class="ch" data-ch="${i}" ${ok?'':'disabled'}><span class="n">${i>14?"+":i+1}</span><div><b>${c.title}</b><span>${c.feel} · ${c.seed?'nhận '+c.gift.toLowerCase():'kỷ vật: '+c.gift.toLowerCase()}</span></div><em class="${ok?'':'lock'}">${d?'Đã đi qua':ok?'Bắt đầu':'Chưa mở'}</em></button>`};
+    const chBtn=(c,i)=>{const ok=unlocked(i),d=S.done.includes(i);return `<button class="ch" data-ch="${i}" ${ok?'':'disabled'}><span class="n">${laThem(i)?"+":soCh(i)}</span><div><b>${c.title}</b><span>${c.feel} · ${c.seed?'nhận '+c.gift.toLowerCase():'kỷ vật: '+c.gift.toLowerCase()}</span></div><em class="${ok?'':'lock'}">${d?'Đã đi qua':ok?'Bắt đầu':'Chưa mở'}</em></button>`};
     const p1=CHAPTERS.slice(0,6).map((c,i)=>chBtn(c,i)).join('');
     const p2=CHAPTERS.slice(6,12).map((c,i)=>chBtn(c,i+6)).join('');
     const p3=CHAPTERS.slice(12,15).map((c,i)=>chBtn(c,i+12)).join('');
-    const p4=CHAPTERS.slice(15).map((c,i)=>chBtn(c,i+15)).join('');
+    const p4=CHAPTERS.slice(15,20).map((c,i)=>chBtn(c,i+15)).join('');
+    const p5=CHAPTERS.slice(20).map((c,i)=>chBtn(c,i+20)).join('');
     box.innerHTML=`<p class="txt">Mây, 22 tuổi, kiệt sức giữa Sài Gòn, về quê ở với bà rồi lại mang những gì đã học quay về thành phố. Đi qua từng chương, bạn nhận hạt giống hoặc giọt nước cho khu vườn.</p>
     <h2 class="part">Phần một · Về quê</h2>
     <div class="list">${p1}</div>
@@ -1662,8 +1834,10 @@ function renderStory(moveFocus){
     <div class="list">${p2}</div>
     <h2 class="part">Phần ba · Hiên nhà giữa phố</h2>
     <div class="list">${p3}</div>
+    <h2 class="part">Phần bốn · Ngày thường</h2>
+    <div class="list">${p5}</div>
     <h2 class="part">Kể thêm · Chuyện chưa kể</h2>
-    <p class="note" style="margin:0 0 10px">Ba chuyện riêng, nghe chuyện nào trước cũng được. Chuyện của bà có nhắc tới người đã mất.</p>
+    <p class="note" style="margin:0 0 10px">Năm chuyện riêng, mở ra sau chương 15, nghe chuyện nào trước cũng được. Chuyện của bà có nhắc tới người đã mất.</p>
     <div class="list">${p4}</div>
     <p class="note">Mỗi chương khoảng 5 phút. Bạn có thể dừng lại bất cứ lúc nào.</p>`;
     box.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{S.mode='play';S.ch=+b.dataset.ch;S.step=0;S.sub=null;save();renderStory(true)});
@@ -1672,7 +1846,7 @@ function renderStory(moveFocus){
   }
   const c=CHAPTERS[S.ch]||CHAPTERS[0], n=c.steps.length;
   while(S.step<n&&c.steps[S.step].vid&&!lineOf(S.ch,S.step)){S.step++;S.sub=null}
-  chip.innerHTML=`<b>${S.ch>14?'Kể thêm':'Chương '+(S.ch+1)} · ${c.title}</b> · ${c.feel}`;
+  chip.innerHTML=`<b>${nhanCh(S.ch)} · ${c.title}</b> · ${c.feel}`;
   if(S.step>=n) return renderEnd(c,moveFocus);
   const curSc=sceneFor(c,S.step);
   paint(curSc);
@@ -1723,7 +1897,7 @@ function renderEnd(c,moveFocus){
   const first=!S.done.includes(S.ch);
   const dropsGain=c.seed?2:3;
   if(first){S.done.push(S.ch);if(c.seed&&S.plants[c.seed]==null)S.plants[c.seed]=0;S.drops+=dropsGain;save()}
-  const p=c.seed?PLANTS.find(x=>x.id===c.seed):null, isPart1End=S.ch===5, isPart2End=S.ch===11, last=S.ch===14, them=S.ch>14;
+  const p=c.seed?PLANTS.find(x=>x.id===c.seed):null, isPart1End=S.ch===5, isPart2End=S.ch===11, isPart3End=S.ch===14, last=S.ch===CHAPTERS.length-1, them=laThem(S.ch);
   const ch=CHANNEL.url?`Câu chuyện của Mây được kể tiếp trên kênh <a href="${esc(CHANNEL.url)}" target="_blank" rel="noopener">${esc(CHANNEL.name||'của mình')}</a>.`:'Câu chuyện của Mây sẽ được kể tiếp trên kênh chữa lành của mình, sắp ra mắt.';
   let rewArt, rewTxt;
   if(p){
@@ -1735,21 +1909,22 @@ function renderEnd(c,moveFocus){
     rewTxt=`<b>Kỷ vật: ${c.gift}</b>${first?'Bạn nhận thêm 3 giọt nước để chăm khu vườn.':'Kỷ vật này nằm lại trong hành trang của Mây.'}`;
   }
   const endMsg=them?'Cảm ơn bạn đã ngồi nghe hết chuyện này.':last
-    ?'Hết Phần ba. Mây không về quê để trốn nữa, cũng không cần gồng ở thành phố nữa. Cảm ơn bạn đã ngồi chung với Mây tới ấm trà này. Khu vườn vẫn ở đó, bạn ghé lúc nào cũng được. Nếu còn muốn ngồi thêm, mẹ, Linh, bà, bà Tư và Thảo mỗi người còn một chuyện chưa kể, ở cuối danh sách chương.'
+    ?'Hết Phần bốn. Hồi đầu truyện, có người kéo ghế ngồi xuống cạnh Mây. Giờ Mây biết kéo ghế cho người khác rồi. Cảm ơn bạn đã đi cùng tới một ngày không có gì đáng kể. Khu vườn vẫn ở đó, bạn ghé lúc nào cũng được.'
+    :isPart3End?'Hết Phần ba. Mây không về quê để trốn nữa, cũng không cần gồng ở thành phố nữa. Mời bạn sang Phần bốn, khi mọi chuyện đã đỡ hơn, và Mây học sống với những ngày bình thường. Mẹ, Linh, bà, bà Tư và Thảo cũng mỗi người còn một chuyện chưa kể, ở cuối danh sách chương.'
     :isPart2End?'Hết Phần hai. Cảm ơn bạn đã đi cùng Mây từ hiên nhà quê ra tới thành phố, rồi lại bình yên quay về. Khu vườn ngoài kia vẫn luôn chờ bạn ghé thăm mỗi ngày.'
     :isPart1End
       ?'Bạn đã đi qua hết Phần một cùng Mây qua sáu mùa ở quê. Mời bạn sang Phần hai: Mây trở lại Sài Gòn, mang theo những gì đã học giữa thành phố.'
-      :`Bạn đã đi qua chương ${S.ch+1}: ${c.title}.`;
-  const nextLabel=isPart1End?'Sang Phần hai · Chương 7':isPart2End?'Sang Phần ba · Chương 13':`Chương ${S.ch+2}`;
+      :`Bạn đã đi qua chương ${soCh(S.ch)}: ${c.title}.`;
+  const nextLabel=isPart1End?'Sang Phần hai · Chương 7':isPart2End?'Sang Phần ba · Chương 13':isPart3End?'Sang Phần bốn · Chương 16':`Chương ${soCh(S.ch)+1}`;
   $('box').innerHTML=`<div class="bar"><i style="width:100%"></i></div>
   <p class="txt">${endMsg}</p>
   <div class="reward">${rewArt}<div>${rewTxt}</div></div>
-  <div class="acts"><button class="btn" id="e-g">Ra vườn xem</button>${last||them?'':`<button class="btn alt" id="e-n">${nextLabel}</button>`}${last||isPart1End||isPart2End?'<button class="btn alt" id="e-c">Nhận thiệp</button>':''}<button class="${last||them?'btn alt':'link'}" id="e-m">${last||them?'Nghe chuyện khác':'Danh sách chương'}</button></div>
+  <div class="acts"><button class="btn" id="e-g">Ra vườn xem</button>${last||them?'':`<button class="btn alt" id="e-n">${nextLabel}</button>`}${last||isPart1End||isPart2End||isPart3End?'<button class="btn alt" id="e-c">Nhận thiệp</button>':''}<button class="${last||them?'btn alt':'link'}" id="e-m">${last||them?'Nghe chuyện khác':'Danh sách chương'}</button></div>
   <p class="note">${ch}</p>`;
   VOICE.play('het-'+S.ch);
   $('e-g').onclick=()=>show('garden');
   if($('e-c'))$('e-c').onclick=openCard;
-  if($('e-n'))$('e-n').onclick=()=>{S.ch++;S.step=0;S.sub=null;S.mode='play';save();renderStory(true)};
+  if($('e-n'))$('e-n').onclick=()=>{S.ch=S.ch===14?20:S.ch+1;S.step=0;S.sub=null;S.mode='play';save();renderStory(true)};
   $('e-m').onclick=()=>{S.mode='menu';save();renderStory(true)};
   if(moveFocus)$('e-g').focus();
 }
@@ -1818,12 +1993,12 @@ function reward(k,n,label,silent){
 function addJournal(t,k){S.journal.unshift({d:today(),k,t});S.journal=S.journal.slice(0,200);save()}
 function moKyVat(i){
   const c=CHAPTERS[i];
-  openModal(`<div class="kv-o">${giftSvg(i)}</div><h2 id="m-title">${c.gift}</h2>${spk(c.kv[0])}<p class="txt">${c.kv[1]}</p><p class="note">${i>14?'Kể thêm':'Chương '+(i+1)} · ${c.title}</p><div class="acts"><button class="btn alt" id="kv-n">Nghe lại</button><button class="link" id="m-x">Đặt lại lên kệ</button></div>`,{focus:'#m-x',onClose:()=>VOICE.stop()});
+  openModal(`<div class="kv-o">${giftSvg(i)}</div><h2 id="m-title">${c.gift}</h2>${spk(c.kv[0])}<p class="txt">${c.kv[1]}</p><p class="note">${nhanCh(i)} · ${c.title}</p><div class="acts"><button class="btn alt" id="kv-n">Nghe lại</button><button class="link" id="m-x">Đặt lại lên kệ</button></div>`,{focus:'#m-x',onClose:()=>VOICE.stop()});
   $('kv-n').onclick=()=>VOICE.say('kv-'+i);VOICE.play('kv-'+i);
 }
 function renderGarden(){
-  $('ke').innerHTML=CHAPTERS.map((c,i)=>!c.kv?'':S.done.includes(i)?`<button data-kv="${i}">${giftSvg(i)}<span>${c.gift}</span></button>`:`<button class="lock" data-kv="${i}"><b>?</b><span>${i>14?'Kể thêm':'Chương '+(i+1)}</span></button>`).join('');
-  $('ke').querySelectorAll('[data-kv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.kv;S.done.includes(i)?moKyVat(i):toast(i>14?`Nghe chuyện “${CHAPTERS[i].title}” để nhận kỷ vật này.`:`Đi qua chương ${i+1} để nhận kỷ vật này.`)});
+  $('ke').innerHTML=CHAPTERS.map((c,i)=>!c.kv?'':S.done.includes(i)?`<button data-kv="${i}">${giftSvg(i)}<span>${c.gift}</span></button>`:`<button class="lock" data-kv="${i}"><b>?</b><span>${nhanCh(i)}</span></button>`).join('');
+  $('ke').querySelectorAll('[data-kv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.kv;S.done.includes(i)?moKyVat(i):toast(laThem(i)?`Nghe chuyện “${CHAPTERS[i].title}” để nhận kỷ vật này.`:`Đi qua chương ${soCh(i)} để nhận kỷ vật này.`)});
   syncDay();
   drawGarden();
   $('lb-t').textContent=LOIBA[loiBa()];$('lb-n').onclick=()=>VOICE.say('ngay-'+loiBa());
@@ -2049,8 +2224,8 @@ function start(data){
 }
 function openIntro(){
   const el=$('intro'),rest=[document.querySelector('header'),document.querySelector('main')];
-  const mid=S.mode==='play'&&(S.step>0||S.ch>0||S.done.length), fresh=!mid&&!S.done.length, moi=!mid&&S.done.includes(11)&&!S.done.includes(12)||!mid&&S.done.includes(14)&&![15,16,17,18,19].every(i=>S.done.includes(i));
-  $('in-go').textContent=mid?`${S.ch>14?'Nghe tiếp chuyện':'Đi tiếp chương '+(S.ch+1)}`:moi?(S.done.includes(14)?'Nghe chuyện mới':'Xem Phần ba mới'):fresh?'Bắt đầu':'Vào vườn';
+  const mid=S.mode==='play'&&(S.step>0||S.ch>0||S.done.length), fresh=!mid&&!S.done.length, moi=!mid&&S.done.includes(11)&&!S.done.includes(12)||!mid&&S.done.includes(14)&&!CHAPTERS.every((c,i)=>i<15||S.done.includes(i));
+  $('in-go').textContent=mid?`${laThem(S.ch)?'Nghe tiếp chuyện':'Đi tiếp chương '+soCh(S.ch)}`:moi?(S.done.includes(14)?(S.done.includes(25)?'Nghe chuyện mới':'Xem Phần bốn mới'):'Xem Phần ba mới'):fresh?'Bắt đầu':'Vào vườn';
   $('in-list').hidden=!mid;
   rest.forEach(x=>{if(x)x.inert=true});document.body.classList.add('has-intro');
   const close=f=>{rest.forEach(x=>{if(x)x.inert=false});document.body.classList.remove('has-intro');el.classList.add('out');setTimeout(()=>el.remove(),700);f()};
@@ -2079,7 +2254,7 @@ async function makeCard(){
   const im=await Promise.all(own.map(p=>imgOf(`assets/plant-${p.id}-4.png`)));
   im.forEach((i,k)=>{if(!i)return;const m=Math.min(cw/i.naturalWidth,136/i.naturalHeight),w=i.naturalWidth*m,h=i.naturalHeight*m;x.drawImage(i,W/2-n*cw/2+k*cw+(cw-w)/2,1184-h,w,h)});
   x.font='400 32px "Be Vietnam Pro", sans-serif';x.fillStyle='#5a6a5e';
-  x.fillText(`${n} loài cây · ${S.done.filter(i=>i<15).length}/15 chương đã đi qua`,W/2,1244);
+  x.fillText(`${n} loài cây · ${S.done.filter(i=>!laThem(i)).length}/${CHUOI.length} chương đã đi qua`,W/2,1244);
   if(location.hostname.endsWith('github.io'))x.fillText((location.host+location.pathname).replace(/(index\.html)?$/,''),W/2,1294);
   return new Promise(r=>c.toBlob(r,'image/jpeg',.92));
 }
