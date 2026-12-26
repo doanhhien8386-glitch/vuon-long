@@ -1,4 +1,4 @@
-const CACHE = 'vuonlong-v20';
+const CACHE = 'vuonlong-v21';
 
 const ASSETS = [
   'index.html',
