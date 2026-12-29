@@ -1286,7 +1286,7 @@ function isCrisis(t){
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const yday=()=>{const d=new Date();const y=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);return y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0')};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S={mode:'menu',ch:0,step:0,sub:null,done:[],plants:{rau:0},drops:3,lastDay:'',streak:0,mood:'',moodDay:'',journal:[],got:{},pick:{},viec:{n:0,d:''},thu:[],view:'story'};
+let S={mode:'menu',ch:0,step:0,sub:null,done:[],plants:{rau:0},drops:3,lastDay:'',streak:0,mood:'',moodDay:'',journal:[],got:{},pick:{},viec:{n:0,d:''},thu:[],ghe:{},view:'story'};
 let jrLimit=30,jrFilter='all';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let timers=[];
@@ -1334,6 +1334,7 @@ function sanitizeState(){
   S.got=S.got&&typeof S.got==='object'&&!Array.isArray(S.got)?S.got:{};
   S.view=VIEWS.includes(S.view)?S.view:'story';
   const vk=S.viec&&typeof S.viec==='object'?S.viec:{};S.viec={n:Number.isInteger(vk.n)&&vk.n>=0?vk.n:0,d:typeof vk.d==='string'?vk.d:''};
+  const gh=S.ghe&&typeof S.ghe==='object'?S.ghe:{};S.ghe={};GHE.forEach(g=>{const n=gh[g.id];if(Number.isInteger(n)&&n>0)S.ghe[g.id]=n});
   S.thu=Array.isArray(S.thu)?S.thu.filter(t=>t&&typeof t.t==='string'&&typeof t.d==='string'&&typeof t.khi==='string').map(t=>({d:t.d,khi:t.khi,t:t.t})).slice(0,50):[];
   const pk={};if(S.pick&&typeof S.pick==='object')for(const k in NEO){const v=S.pick[k];if(v===0||v===1||v===2)pk[k]=v}
   S.pick=pk;
@@ -2264,6 +2265,27 @@ const GA=["Bữa nay con gà mái đứng canh cửa bếp. Bà muốn vô phả
 /* NGĂN KÉO THƯ */
 const THU={mo:"Con viết cho con đi. Cho con của bữa khác đó. Bà bỏ vô tủ, khóa lại. Mà chìa khóa bà để ngay trên nóc tủ.",cat:"Bà cất rồi. Thư của con, bà không có mở đâu nghen.",co:"Có lá thư của con nè. Muốn coi thì coi. Chưa muốn thì bà cất tiếp cho.",xong:"Thư của con mà. Con muốn giữ, hay để bà cất tiếp, đều được."};
 
+/* Đoạn thêm của "Ngồi với bà": mỗi tâm trạng hai đoạn, lần sau ghé thì đổi đoạn. Mã giọng: ghe-<id>2-a, ghe-<id>3-a... */
+const GHE_THEM={
+ met:[
+  {b:["Ngồi xuống đi con. Dép bỏ đâu cũng được, lát bà kiếm cho.","Bữa nay bà nấu cơm mà quên bấm nút. Tới giờ ăn mở ra, gạo còn nguyên. Vậy mà cũng qua một bữa."],tay:'vong',m:"Con đưa võng giùm bà vài cái. Nhẹ thôi nghen.",x:"Êm quá. Bà tính nhắm mắt một chút, mà suýt ngủ luôn.",c:"Mệt thì cứ ngồi đó. Bà cũng ngồi, hai bà cháu khỏi làm gì hết nghen."},
+  {b:["Con đi đường xa hả? Thôi, khỏi chào hỏi, ngồi đi.","Cái ghế này nó kêu cót két vậy chớ chắc lắm. Hai chục năm nay nó kêu, mà chưa sập bữa nào."],tay:'gap',m:"Bà có mấy cái áo mới rút vô, còn ấm nắng. Con gấp chậm chậm thôi.",x:"Được rồi. Tay áo hơi lệch, mà mặc vô có ai thấy đâu.",c:"Con ngồi tới chừng nào cũng được. Bà còn ngồi đây mà."}],
+ ngu:[
+  {b:["Con chưa ngủ hả? Bà cũng mới trở dậy uống miếng nước.","Bà nằm đếm tiếng ếch. Đếm tới hai mươi mấy thì lộn, mà đếm lại thì làm biếng."],tay:'ga',m:"Bữa nay bầy gà chưa chịu vô chuồng, còn đứng ngoài sân kìa. Con lùa giùm bà.",x:"Vô hết rồi. Mà nghe kìa, tụi nó còn rục rịch rỉa lông.",c:"Con thức cũng được. Có muốn nghe thì bà kể chuyện, nghe khúc nào hay khúc đó."},
+  {b:["Thức giờ này thấy đêm nó dài dữ hen. Có bà thức chung nè.","Hồi nãy có tiếng cào cửa, bà tưởng ai. Ra mở, con mèo bên nhà bà Tư. Nó ngó bà rồi đi luôn."],tay:'may',m:"Trong nhà còn cái máy sáng kìa. Con gập giùm bà, cho nó ngủ trước.",x:"Đó, nó ngủ rồi. Còn mình thì từ từ, không gấp.",c:"Bà kể chuyện nghen. Con ngủ lúc nào thì ngủ, bà kể một mình cũng quen."}],
+ buon:[
+  {b:["Lại đây ngồi với bà nè. Bà xích qua một bên rồi.","Có bữa bà đang lặt rau, tự nhiên nước mắt rớt xuống rổ. Bà cũng đâu biết tại sao. Bà lặt tiếp."],tay:'va',m:"Cái áo này sứt một đường. Con may với bà, chậm chậm thôi.",x:"Còn thấy đường chỉ đó. Không sao, áo này bà mặc ở nhà.",c:"Con ngồi vầy là được rồi. Bà ngồi may tiếp, có gì con kêu bà."},
+  {b:["Con khỏi nói gì hết. Bà ngồi kế bên nè.","Con gà mái bữa nay đứng một mình dưới gốc khế. Bà đem cho nó nắm gạo, rồi đứng đó coi nó ăn."],tay:'banh',m:"Bà đang gói bánh. Con gói với bà một cái nghen.",x:"Méo chút mà ăn vẫn ngon. Cái này bà để phần con.",c:"Thôi, mình ngồi đây chút. Bà chưa có đi đâu hết."}],
+ nghi:[
+  {b:["Cái đầu nó chạy hoài hả con? Ừ, ngồi đây với bà.","Hồi trưa bà xuống bếp lấy cái gì đó. Đứng một hồi không nhớ ra, bà cầm đại trái cà đi lên."],tay:'dau',m:"Con lột đậu với bà. Một trái thôi cũng được, đếm hột chơi.",x:"Mấy hột vậy con? Bà cũng quên đếm. Thôi kệ, bỏ vô rổ.",c:"Chuyện đó chưa xong hả con? Ừ. Bà cũng chưa biết tính sao, bà ngồi đây với con."},
+  {b:["Con đang lo chuyện chưa tới, hay chuyện qua rồi? Khỏi trả lời bà cũng được.","Bà thì đang nghĩ mai nấu canh gì. Nghĩ từ hồi trưa tới giờ, mà trong nhà có mỗi trái bầu."],tay:'quet',m:"Sân đầy lá kìa. Con muốn thì quét với bà vài chổi, sót lá cũng kệ.",x:"Sạch một khúc rồi. Khúc kia để gió nó quét.",c:"Bà ngồi nãy giờ, vẫn chưa nghĩ ra nấu canh gì. Con muốn ngồi thêm thì ngồi."}],
+ buc:[
+  {b:["Có chuyện rồi phải không? Ngồi xuống đây. Bà không hỏi ai đúng ai sai đâu.","Bà Tư mượn cái thau của bà ba tháng chưa trả. Bữa nay bả còn đem cái thau đó ra phơi trước sân. Bà đang tức nè."],tay:'oc',m:"Cái ghế này lỏng ốc. Con siết giùm bà, siết mạnh vô.",x:"Chắc ngắc. Giờ mình ngồi xuống cái rầm cũng không sao.",c:"Bà còn để phần cơm. Chừng nào con muốn ăn thì ăn nghen."},
+  {b:["Ừ, bực thì bực. Ở đây không ai biểu con phải hiền.","Con gà mái làm bể cái chén của bà. Bà rượt nó một vòng sân, rồi đứng thở. Nó cũng đứng thở."],tay:'giay',m:"Bà có tờ giấy đây. Con gấp chơi cũng được, mạnh tay cũng được.",x:"Đưa bà cất cho. Bữa nào con muốn lấy ra xé thì xé.",c:"Chưa nguôi thì ngồi thêm. Bà còn nguyên bình trà."}],
+ ngoi:[
+  {b:["Ghé chơi hả con? Vô đi, nhà không có gì, có bà thôi.","Bà Tư mới qua. Bả nói ngồi chút xíu thôi, mà ăn hết dĩa chuối của bà rồi mới về."],tay:'lau',sau:'moon',m:"Con lau giùm bà cái cửa sổ, đặng bà coi ai đi ngang.",x:"Đó, thấy rõ rồi. Mà nãy giờ có ai đi ngang đâu, có ông trăng.",c:"Chừng nào về thì về nghen. Con gà nó ngủ rồi, khỏi chào nó."},
+  {b:["Con tới đúng lúc. Bà đang ngồi không, mà ngồi không một mình thì hơi kỳ.","Bà tính kể con nghe chuyện này hay lắm. Mà ngồi xuống cái, bà quên mất tiêu."],tay:'rot',m:"Rót trà đi con. Bà nửa ly thôi, uống nhiều đêm mắc công dậy.",x:"Con rót khéo hơn bà. Bà rót, cái bàn uống hết phân nửa.",c:"À, bà nhớ ra chuyện hồi nãy rồi. Mà thôi, để bữa nào con ghé, bà kể."}]
+};
 const NGOI=(()=>{
   let mo=false,cu=null;const h=()=>$('ngoi');
   const ve=(html,tranh)=>{clearT();const b=h();if(tranh)b.style.setProperty('--tr',`url(assets/scene-${tranh}.jpg)`);b.innerHTML=`<div class="ng-t"></div><div class="ng-b" id="ng-b" tabindex="-1" aria-live="polite">${html}</div><button class="ng-x" id="ng-x">Đóng</button>`;$('ng-x').onclick=()=>dong();b.scrollTop=0};
@@ -2274,13 +2296,13 @@ const NGOI=(()=>{
   const vao=(t,id,n)=>{VOICE.play(id);const f=$(n);if(f)f.focus({preventScroll:true})};
   /* --- Ngồi với bà --- */
   function ghe(){BG.set('night');ve(`${noi(GHE_MO)}<p class="ng-h">Bạn đang sao?</p><div class="ng-ds">${GHE.map((g,i)=>`<button data-g="${i}">${g.n}</button>`).join('')}<button class="ng-sos" id="ng-sos">Nặng quá, mình sợ mình không an toàn</button></div>`,'ghehien');
-    h().querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>noiGhe(+b.dataset.g,0));
+    h().querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=GHE[+b.dataset.g],n=S.ghe[g.id]||0,k=n%3;S.ghe[g.id]=n+1;save();noiGhe(k?{...g,sau:undefined,...GHE_THEM[g.id][k-1],vid:`ghe-${g.id}${k+1}`}:{...g,vid:'ghe-'+g.id},0)});
     $('ng-sos').onclick=()=>dong(()=>{show('help');support()});vao(0,'ghe-mo');$('ng-b').focus({preventScroll:true})}
-  function noiGhe(i,k){const g=GHE[i];
-    if(k<2){ve(noi(g.b[k],`<div class="acts">${nut('ng-n','Ngồi nghe tiếp')}</div>`));$('ng-n').onclick=()=>noiGhe(i,k+1);return vao(0,`ghe-${g.id}-${'ab'[k]}`,'ng-n')}
-    if(k===2)return lam({tay:g.tay,sau:g.sau,xong:g.x},g.m,'ghe-'+g.id,'Khỏi làm, ngồi thôi',()=>noiGhe(i,3));
+  function noiGhe(g,k){
+    if(k<2){ve(noi(g.b[k],`<div class="acts">${nut('ng-n','Ngồi nghe tiếp')}</div>`));$('ng-n').onclick=()=>noiGhe(g,k+1);return vao(0,`${g.vid}-${'ab'[k]}`,'ng-n')}
+    if(k===2)return lam({tay:g.tay,sau:g.sau,xong:g.x},g.m,g.vid,'Khỏi làm, ngồi thôi',()=>noiGhe(g,3));
     ve(noi(g.c,`<div class="acts">${g.id==='ngu'?nut('ng-ngu','Nghe bà kể chuyện ngủ'):nut('ng-them','Ngồi thêm chút nữa')}${nut('ng-ve','Nghỉ ở đây thôi','alt')}</div><p class="note"><button class="link" id="ng-ch" style="padding:0"></button></p>`));
-    ketGhe(g);vao(0,`ghe-${g.id}-c`,g.id==='ngu'?'ng-ngu':'ng-them')}
+    ketGhe(g);vao(0,g.vid+'-c',g.id==='ngu'?'ng-ngu':'ng-them')}
   function ketGhe(g){const c=$('ng-ch'),ch=unlocked(g.ch)?g.ch:0;c.textContent=`Có một chương giống vậy: “${CHAPTERS[ch].title}”`;
     c.onclick=()=>dong(()=>{S.mode='play';S.ch=ch;S.step=0;S.sub=null;show('story')});
     if($('ng-ngu'))$('ng-ngu').onclick=()=>dong(NGU.open);
